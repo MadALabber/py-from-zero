@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Zero to Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1F8; --paper-2:#FBFAFE; --ink:#13131A; --ink-soft:#4A4A57;
+  --ink-faint:#8A8A98; --line:#E2E5F0; --line-soft:#EDEFF7;
+  --indigo:#4F46E5; --indigo-deep:#3730A3; --cyan:#06B6D4; --violet:#7C3AED;
+  --lime:#4D9A2A; --lime-bg:#EAF6E2; --rose:#D6336C; --rose-bg:#FBE8EF;
+  --amber:#B5790B; --amber-bg:#FBF2DD;
+  --glass:rgba(255,255,255,.72);
+  --glass-2:rgba(255,255,255,.55);
+  --glass-border:rgba(255,255,255,.85);
+  --shadow-sm:0 1px 2px rgba(30,27,75,.05),0 2px 6px rgba(30,27,75,.05);
+  --shadow:0 6px 16px rgba(30,27,75,.08),0 2px 6px rgba(30,27,75,.05);
+  --shadow-lg:0 24px 56px rgba(30,27,75,.16),0 8px 20px rgba(30,27,75,.08);
+  --shadow-3d:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -12px rgba(49,46,129,.32),0 6px 14px -6px rgba(49,46,129,.22);
+  --glow:0 0 0 1px rgba(79,70,229,.22),0 10px 34px rgba(79,70,229,.28);
+  --r:16px; --r-sm:11px; --r-lg:22px;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--body);color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 84% -12%,rgba(124,58,237,.16),transparent 58%),
+    radial-gradient(1000px 620px at -8% 4%,rgba(79,70,229,.16),transparent 55%),
+    radial-gradient(900px 560px at 50% 116%,rgba(6,182,212,.16),transparent 60%),
+    linear-gradient(165deg,#EEF1F8 0%,#E8ECF6 48%,#EAEAF6 100%);
+  background-attachment:fixed;
+  font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  letter-spacing:-0.003em;position:relative;
+}
+/* animated 3D background layers */
+.bg-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-fx .grid{
+  position:absolute;inset:-2px;
+  background-image:linear-gradient(rgba(79,70,229,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(1100px 700px at 50% 30%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(1100px 700px at 50% 30%,#000 0%,transparent 78%);
+  transform:perspective(800px) rotateX(54deg) scale(1.8) translateY(-8%);
+  transform-origin:50% 0;opacity:.7;
+}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;mix-blend-mode:multiply;will-change:transform}
+.orb.o1{width:520px;height:520px;background:radial-gradient(circle at 30% 30%,#8B7CF6,#4F46E5 60%,transparent 72%);top:-130px;left:-90px;animation:float1 22s ease-in-out infinite}
+.orb.o2{width:460px;height:460px;background:radial-gradient(circle at 35% 35%,#4DD9F0,#06B6D4 58%,transparent 72%);bottom:-150px;right:-80px;animation:float2 26s ease-in-out infinite}
+.orb.o3{width:380px;height:380px;background:radial-gradient(circle at 40% 30%,#C4B5FD,#7C3AED 60%,transparent 74%);top:38%;right:24%;animation:float3 30s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.08)}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,-46px) scale(1.1)}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-40px,30px) scale(1.06)}66%{transform:translate(30px,-30px) scale(.96)}}
+.app,.bg-fx~*{position:relative;z-index:1}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+::selection{background:rgba(79,70,229,.16)}
+
+/* ---------- App shell ---------- */
+.app{display:grid;grid-template-columns:288px 1fr;min-height:100vh;position:relative;z-index:1}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.62));
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  border-right:1px solid var(--glass-border);
+  box-shadow:1px 0 0 rgba(255,255,255,.6) inset,8px 0 30px -18px rgba(49,46,129,.25);
+  padding:22px 16px 32px;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:6px 8px 18px}
+.brand-mark{
+  width:44px;height:44px;border-radius:13px;flex:none;
+  background:linear-gradient(140deg,#6366F1,#4F46E5 45%,#06B6D4);
+  display:grid;place-items:center;color:#fff;font-family:var(--display);
+  font-weight:700;font-size:20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 22px -6px rgba(79,70,229,.6),0 3px 8px rgba(49,46,129,.3);
+  transform:perspective(400px) rotateX(8deg) rotateY(-12deg);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.brand:hover .brand-mark{transform:perspective(400px) rotateX(0) rotateY(0) scale(1.05)}
+.brand-name{font-family:var(--display);font-weight:700;font-size:16px;line-height:1.15;letter-spacing:-0.02em}
+.brand-sub{font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+
+.progress-card{
+  margin:4px 8px 20px;padding:14px 15px;border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.7));
+  border:1px solid var(--glass-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 20px -10px rgba(49,46,129,.3);
+}
+.progress-card .lbl{font-size:11.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;font-weight:600;display:flex;justify-content:space-between}
+.progress-card .lbl b{color:var(--indigo);font-family:var(--mono);font-weight:600}
+.bar{height:8px;border-radius:99px;background:rgba(79,70,229,.1);margin-top:9px;overflow:hidden;box-shadow:0 1px 2px rgba(49,46,129,.15) inset}
+.bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--indigo),var(--cyan));box-shadow:0 0 12px rgba(79,70,229,.6);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+.mod{margin:0 4px 6px}
+.mod-head{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-sm);
+  font-family:var(--display);font-weight:600;font-size:13px;color:var(--ink-soft);letter-spacing:.01em;
+}
+.mod-num{font-family:var(--mono);font-size:11px;color:var(--indigo);background:rgba(79,70,229,.1);padding:2px 7px;border-radius:6px;font-weight:600}
+.lesson-link{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:9px 11px;border-radius:var(--r-sm);color:var(--ink-soft);
+  font-size:13.5px;transition:all .18s cubic-bezier(.2,.8,.2,1);position:relative;
+}
+.lesson-link:hover{background:rgba(255,255,255,.6);color:var(--ink);transform:translateX(2px)}
+.lesson-link.active{
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.82));color:var(--ink);font-weight:500;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 16px -8px rgba(49,46,129,.4);
+  transform:translateX(2px);
+}
+.lesson-link.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--violet),var(--cyan));box-shadow:0 0 8px rgba(79,70,229,.6)}
+.tick{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.6px solid var(--line);font-size:11px;color:transparent;transition:all .2s}
+.lesson-link.done .tick{background:linear-gradient(135deg,#5CB733,var(--lime));border-color:var(--lime);color:#fff;box-shadow:0 2px 6px rgba(77,154,42,.4)}
+.mode-dot{margin-left:auto;font-size:10px;font-family:var(--mono);color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em}
+
+/* ---------- Main ---------- */
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+  padding:13px 30px;background:rgba(248,249,254,.7);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--glass-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 20px -14px rgba(49,46,129,.3);
+}
+.crumb{font-size:12.5px;color:var(--ink-faint);font-weight:500}
+.crumb b{color:var(--ink-soft);font-weight:600}
+.topbar .spacer{flex:1}
+.navbtn{
+  display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:99px;
+  font-size:13px;font-weight:500;color:var(--ink-soft);border:1px solid var(--glass-border);
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.75));
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 3px 8px -3px rgba(49,46,129,.25);
+  transition:all .18s cubic-bezier(.2,.8,.2,1);
+}
+.navbtn:hover:not(:disabled){color:var(--indigo);transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 18px -6px rgba(79,70,229,.4)}
+.navbtn:disabled{opacity:.4;cursor:default}
+.navbtn.primary{
+  background:linear-gradient(140deg,var(--violet),var(--indigo) 55%,var(--indigo-deep));color:#fff;border-color:transparent;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 20px -6px rgba(79,70,229,.55);
+}
+.navbtn.primary:hover:not(:disabled){color:#fff;transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 12px 26px -6px rgba(79,70,229,.7)}
+
+.scroll{flex:1;overflow-y:auto}
+.lesson{
+  max-width:860px;margin:30px auto 60px;padding:38px 38px 56px;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.66));
+  backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid var(--glass-border);border-radius:var(--r-lg);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -24px rgba(49,46,129,.3),0 10px 24px -12px rgba(49,46,129,.18);
+}
+
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.chip{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;
+  padding:5px 11px;border-radius:8px;text-transform:uppercase;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 5px rgba(49,46,129,.12);
+}
+.chip.mode{background:linear-gradient(180deg,rgba(124,58,237,.16),rgba(79,70,229,.12));color:var(--indigo-deep)}
+.chip.mode[data-m="coding"]{background:linear-gradient(180deg,rgba(6,182,212,.2),rgba(6,182,212,.12));color:#0E7490}
+.chip.mode[data-m="debug"]{background:linear-gradient(180deg,rgba(214,51,108,.18),rgba(214,51,108,.1));color:var(--rose)}
+.chip.mode[data-m="quiz"]{background:linear-gradient(180deg,rgba(181,121,11,.18),rgba(181,121,11,.1));color:var(--amber)}
+.chip.time{background:rgba(255,255,255,.7);color:var(--ink-faint)}
+h1.title{font-family:var(--display);font-weight:700;font-size:35px;line-height:1.08;letter-spacing:-0.028em;margin:2px 0 6px;background:linear-gradient(120deg,var(--ink),#3A3550);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.src{font-size:12px;color:var(--ink-faint)}
+
+.section{margin-top:28px}
+.section > h2{
+  font-family:var(--display);font-size:13px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--ink-faint);margin-bottom:12px;display:flex;align-items:center;gap:9px;
+}
+.section > h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.goals{list-style:none;display:grid;gap:8px}
+.goals li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft)}
+.goals li .g-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));margin-top:9px;flex:none;box-shadow:0 0 0 4px rgba(79,70,229,.1),0 2px 5px rgba(79,70,229,.4)}
+
+.prose p{font-size:15.5px;color:var(--ink-soft);margin-bottom:10px}
+.prose p:last-child{margin-bottom:0}
+.why{
+  border-left:3px solid var(--cyan);background:linear-gradient(100deg,rgba(6,182,212,.1),rgba(255,255,255,.3));
+  padding:14px 17px;border-radius:0 var(--r) var(--r) 0;
+  box-shadow:0 6px 16px -10px rgba(6,182,212,.5);
+}
+.why .why-lbl{font-family:var(--display);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#0E7490;margin-bottom:4px}
+.why p{font-size:14.5px;color:var(--ink-soft);margin:0}
+
+/* code block (read-only example) */
+.codeblock{
+  position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--glass-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 14px 30px -16px rgba(49,46,129,.4);
+}
+.codeblock .cb-head{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(180deg,#fbfaff,#f3f4fb);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.15) inset}
+.dots i:nth-child(1){background:#FF6058}.dots i:nth-child(2){background:#FFBD2E}.dots i:nth-child(3){background:#28C840}
+.cb-name{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint)}
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.7;padding:15px 16px;overflow-x:auto;background:#fff;color:var(--ink);tab-size:4}
+.expected{padding:11px 16px;background:var(--lime-bg);border-top:1px solid #D4E9C6;font-family:var(--mono);font-size:12.5px;color:#2F5E1A;white-space:pre-wrap}
+.expected b{font-family:var(--body);font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.05em;color:var(--lime);display:block;margin-bottom:3px}
+
+/* ---------- Quiz ---------- */
+.quiz-q{font-size:15.5px;font-weight:500;margin-bottom:14px;color:var(--ink)}
+.opts{display:grid;gap:11px}
+.opt{
+  display:flex;align-items:center;gap:13px;padding:15px 17px;border-radius:var(--r);
+  border:1.5px solid var(--glass-border);
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.62));
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 12px -8px rgba(49,46,129,.3);
+  transition:all .18s cubic-bezier(.2,.8,.2,1);text-align:left;width:100%;font-size:14.5px;color:var(--ink-soft);
+}
+.opt:hover:not(.locked){border-color:var(--indigo);transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 22px -8px rgba(79,70,229,.45)}
+.opt .box{width:23px;height:23px;border-radius:8px;border:1.8px solid var(--line);flex:none;display:grid;place-items:center;transition:all .15s;color:transparent;font-size:13px;background:#fff}
+.opt.sel{border-color:var(--indigo);background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--indigo),0 8px 20px -8px rgba(79,70,229,.5)}
+.opt.sel .box{background:linear-gradient(135deg,var(--violet),var(--indigo));border-color:var(--indigo);color:#fff}
+.opt.correct{border-color:var(--lime);background:var(--lime-bg);color:#2F5E1A}
+.opt.correct .box{background:var(--lime);border-color:var(--lime);color:#fff}
+.opt.wrong{border-color:var(--rose);background:var(--rose-bg);color:#8A1C40}
+.opt.wrong .box{background:var(--rose);border-color:var(--rose);color:#fff}
+.opt.locked{cursor:default}
+.opt .missed{margin-left:auto;font-size:11px;font-weight:600;color:var(--lime);font-family:var(--mono)}
+
+/* ---------- Workbench ---------- */
+.workbench{
+  border-radius:var(--r-lg);border:1px solid var(--glass-border);background:#fff;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -22px rgba(49,46,129,.45),0 10px 22px -12px rgba(49,46,129,.25);
+}
+.wb-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(180deg,#23222E,#1A1A24);border-bottom:1px solid rgba(255,255,255,.08)}
+.wb-head .dots{margin-right:4px}
+.wb-title{font-family:var(--mono);font-size:12px;color:#9A9AAE}
+.wb-pill{margin-left:auto;font-size:11px;font-family:var(--mono);color:#9A9AAE;display:flex;align-items:center;gap:6px}
+.wb-pill .pulse{width:7px;height:7px;border-radius:50%;background:#6B6B7B}
+.wb-pill.ready .pulse{background:#4DE07A;box-shadow:0 0 8px #4DE07A;animation:pulse 2s infinite}
+.wb-pill.boot .pulse{background:var(--amber);animation:blink 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(77,224,122,.5)}70%{box-shadow:0 0 0 7px rgba(77,224,122,0)}100%{box-shadow:0 0 0 0 rgba(77,224,122,0)}}
+@keyframes blink{50%{opacity:.3}}
+
+.editor-wrap{position:relative;background:#1E1E28;display:grid;grid-template-columns:auto 1fr}
+.gutter{
+  font-family:var(--mono);font-size:13.5px;line-height:1.7;
+  padding:16px 10px 16px 14px;text-align:right;color:#56566A;
+  background:#191923;border-right:1px solid rgba(255,255,255,.06);user-select:none;
+  white-space:pre;overflow:hidden;min-width:38px;
+}
+.editor{
+  font-family:var(--mono);font-size:13.5px;line-height:1.7;tab-size:4;
+  width:100%;min-height:140px;padding:16px;border:none;outline:none;resize:vertical;
+  color:#E8E8F2;background:transparent;white-space:pre;overflow-wrap:normal;overflow-x:auto;caret-color:#7C9CFF;
+}
+.editor:focus{box-shadow:inset 0 0 0 2px rgba(124,156,255,.3)}
+.editor::placeholder{color:#56566A}
+
+.wb-actions{display:flex;align-items:center;gap:9px;padding:13px 16px;border-top:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,#23222E,#1C1B26);flex-wrap:wrap}
+.btn{display:flex;align-items:center;gap:7px;padding:10px 17px;border-radius:11px;font-size:13.5px;font-weight:600;transition:all .18s cubic-bezier(.2,.8,.2,1)}
+.btn.run{background:linear-gradient(180deg,#3A3A48,#2A2A36);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 4px 10px -3px rgba(0,0,0,.5)}
+.btn.run:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 18px -4px rgba(0,0,0,.6)}
+.btn.submit{background:linear-gradient(140deg,var(--violet),var(--indigo) 55%,var(--indigo-deep));color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 16px -4px rgba(79,70,229,.7)}
+.btn.submit:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 12px 26px -4px rgba(79,70,229,.9)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#C8C8D6;border:1px solid rgba(255,255,255,.12)}.btn.ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none;transform:none}
+.btn .spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.console{font-family:var(--mono);font-size:13px;line-height:1.65;padding:14px 16px;background:#121219;color:#E4E4EC;white-space:pre-wrap;min-height:48px;border-top:1px solid rgba(255,255,255,.06);max-height:280px;overflow:auto}
+.console .muted{color:#6B6B7B}
+.console .err{color:#FF8FA8}
+.console .ok{color:#9EE6A0}
+.console .warn{color:#FFCF8F}
+.btn.stop{background:var(--rose);color:#fff}.btn.stop:hover{background:#b82a5b}
+
+/* result strip — the signature element */
+.results{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(248,249,254,.8))}
+.results .r-head{display:flex;align-items:center;gap:9px;padding:12px 16px;font-family:var(--display);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint)}
+.results .r-tally{margin-left:auto;font-family:var(--mono);font-weight:600;padding:3px 9px;border-radius:7px}
+.results .r-tally.pass{color:#2F5E1A;background:var(--lime-bg)}.results .r-tally.fail{color:#8A1C40;background:var(--rose-bg)}
+.test-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line-soft);font-size:13.5px}
+.test-row .ic{
+  width:25px;height:25px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;
+  background:var(--line-soft);color:var(--ink-faint);transition:all .35s cubic-bezier(.2,.8,.2,1);
+}
+.test-row.pass .ic{background:linear-gradient(135deg,#5CB733,var(--lime));color:#fff;box-shadow:0 0 0 4px var(--lime-bg),0 4px 10px -2px rgba(77,154,42,.5)}
+.test-row.fail .ic{background:linear-gradient(135deg,#E8497F,var(--rose));color:#fff;box-shadow:0 0 0 4px var(--rose-bg),0 4px 10px -2px rgba(214,51,108,.5)}
+.test-row .desc{color:var(--ink-soft)}
+.test-row.pass .desc{color:var(--ink)}
+.test-row .tag{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em}
+.test-row.flash{animation:flash .6s}
+@keyframes flash{0%{background:rgba(79,70,229,.12)}100%{background:transparent}}
+
+/* ---------- Hints ---------- */
+.hints-lock{
+  display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:var(--r);
+  border:1.6px dashed var(--line);background:var(--paper-2);color:var(--ink-faint);font-size:14px;
+}
+.hints-lock .lk{width:34px;height:34px;border-radius:10px;background:var(--line-soft);display:grid;place-items:center;flex:none}
+.hint{
+  border:1px solid var(--glass-border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.62));
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 4px 12px -8px rgba(49,46,129,.3);
+}
+.hint-head{display:flex;align-items:center;gap:11px;padding:13px 16px;width:100%;text-align:left;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
+.hint-head .n{width:25px;height:25px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff;font-family:var(--mono);font-size:12px;display:grid;place-items:center;flex:none;box-shadow:0 3px 8px -2px rgba(79,70,229,.5)}
+.hint-head .chev{margin-left:auto;transition:transform .2s;color:var(--ink-faint)}
+.hint.open .hint-head .chev{transform:rotate(90deg)}
+.hint-body{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.hint.open .hint-body{max-height:220px}
+.hint-body p{padding:0 16px 15px;font-size:14px;color:var(--ink-soft);margin:0}
+.hint.locked .hint-head{color:var(--ink-faint);cursor:default}
+.hint.locked .hint-head .n{background:var(--line-soft);color:var(--ink-faint);box-shadow:none}
+
+/* mistakes / practice / extension */
+.list-card{display:grid;gap:9px}
+.mistake{display:flex;gap:11px;align-items:flex-start;padding:13px 16px;border-radius:var(--r-sm);background:linear-gradient(180deg,rgba(251,232,239,.9),rgba(251,232,239,.7));border:1px solid rgba(214,51,108,.18);font-size:14px;color:#7A2348;box-shadow:0 4px 12px -8px rgba(214,51,108,.4)}
+.mistake .x{color:var(--rose);font-weight:700;flex:none;margin-top:1px}
+.pset{display:grid;gap:9px}
+.pitem{display:flex;gap:12px;padding:14px 16px;border-radius:var(--r-sm);background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));border:1px solid var(--glass-border);font-size:14px;color:var(--ink-soft);box-shadow:0 4px 12px -9px rgba(49,46,129,.3)}
+.pitem .pn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--indigo);background:rgba(79,70,229,.1);padding:3px 8px;border-radius:6px;height:fit-content;white-space:nowrap;text-transform:uppercase}
+.ext{display:flex;gap:13px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(120deg,rgba(124,58,237,.1),rgba(6,182,212,.1));border:1px solid var(--glass-border);font-size:14.5px;color:var(--ink-soft);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 20px -12px rgba(79,70,229,.4)}
+.ext .star{font-size:18px;flex:none;color:var(--violet)}
+
+/* completion banner */
+.complete{
+  display:none;align-items:center;gap:14px;padding:17px 21px;border-radius:var(--r);
+  background:linear-gradient(120deg,rgba(234,246,226,.95),rgba(220,242,208,.8));border:1px solid #CDE8BD;margin-top:24px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 28px -12px rgba(77,154,42,.5);
+}
+.complete.show{display:flex;animation:rise .4s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.complete .badge{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#5CB733,var(--lime));color:#fff;display:grid;place-items:center;font-size:20px;flex:none;box-shadow:0 6px 14px -4px rgba(77,154,42,.6)}
+.complete b{font-family:var(--display);color:#2F5E1A}
+.complete span{font-size:13.5px;color:#4A6B36}
+
+/* ---------- Section switcher + home button ---------- */
+.home-btn{
+  display:flex;align-items:center;gap:9px;width:calc(100% - 16px);margin:0 8px 10px;padding:10px 13px;
+  border-radius:var(--r-sm);font-size:13.5px;font-weight:600;color:var(--ink-soft);
+  background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.55));
+  border:1px solid var(--glass-border);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 12px -8px rgba(49,46,129,.3);
+  transition:all .18s cubic-bezier(.2,.8,.2,1);
+}
+.home-btn:hover{color:var(--indigo);transform:translateX(2px)}
+.home-btn.active{color:var(--indigo);box-shadow:0 0 0 1px var(--indigo),0 6px 16px -8px rgba(79,70,229,.4)}
+.sec-tabs{display:flex;gap:4px;margin:0 8px 14px;padding:4px;border-radius:var(--r-sm);background:rgba(79,70,229,.07)}
+.sec-tab{flex:1;padding:7px 4px;border-radius:8px;font-size:11.5px;font-weight:600;color:var(--ink-faint);transition:all .18s;letter-spacing:.01em}
+.sec-tab:hover{color:var(--ink-soft)}
+.sec-tab.active{background:linear-gradient(180deg,#fff,rgba(255,255,255,.85));color:var(--indigo);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 3px 8px -3px rgba(49,46,129,.3)}
+
+/* ---------- Home view ---------- */
+.home{max-width:980px;margin:0 auto;padding:8px 4px 40px}
+.hero-head{text-align:center;padding:26px 20px 30px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--indigo-deep);
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.65));border:1px solid var(--glass-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 6px 16px -8px rgba(79,70,229,.35);margin-bottom:20px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 0 8px rgba(79,70,229,.6)}
+.hero-title{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-0.03em;
+  background:linear-gradient(115deg,#1A1726 10%,var(--indigo) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+.hero-sub{font-size:17px;color:var(--ink-soft);max-width:600px;margin:0 auto 26px;line-height:1.55}
+.hero-cta{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:14px;font-size:15px;font-weight:600;color:#fff;
+  background:linear-gradient(140deg,var(--violet),var(--indigo) 55%,var(--indigo-deep));
+  box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 12px 30px -8px rgba(79,70,229,.6);transition:all .2s cubic-bezier(.2,.8,.2,1)}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 18px 40px -8px rgba(79,70,229,.8)}
+.hero-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hstat{padding:16px 22px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));
+  border:1px solid var(--glass-border);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 20px -12px rgba(49,46,129,.3);min-width:120px}
+.hstat .num{font-family:var(--display);font-weight:700;font-size:26px;background:linear-gradient(120deg,var(--indigo),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hstat .lab{font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-top:3px}
+.home-sec-title{font-family:var(--display);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);margin:38px 0 16px;display:flex;align-items:center;gap:10px}
+.home-sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.nav-card{text-align:left;padding:20px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.62));
+  border:1px solid var(--glass-border);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 24px -14px rgba(49,46,129,.35);
+  transition:all .2s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:8px}
+.nav-card:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 38px -14px rgba(49,46,129,.5)}
+.nav-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;flex:none;
+  box-shadow:0 6px 14px -4px rgba(49,46,129,.4)}
+.nav-card .ct{font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink);letter-spacing:-0.01em}
+.nav-card .cd{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.nav-card .cmeta{font-size:11.5px;color:var(--indigo);font-family:var(--mono);font-weight:600;margin-top:auto;padding-top:6px}
+
+/* ---------- Algorithm view ---------- */
+.algo-card{margin-bottom:14px;border-radius:var(--r);overflow:hidden;border:1px solid var(--glass-border);
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.62));box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 20px -12px rgba(49,46,129,.3)}
+.algo-head{display:flex;align-items:center;gap:12px;padding:15px 18px;width:100%;text-align:left}
+.algo-head .ax{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 4px 10px -3px rgba(79,70,229,.5)}
+.algo-head .an{font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink)}
+.algo-head .acat{font-size:11px;font-family:var(--mono);color:var(--indigo);text-transform:uppercase;letter-spacing:.03em;background:rgba(79,70,229,.1);padding:2px 8px;border-radius:6px;margin-top:2px;display:inline-block}
+.algo-head .chev{margin-left:auto;color:var(--ink-faint);transition:transform .2s}
+.algo-card.open .algo-head .chev{transform:rotate(90deg)}
+.algo-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.algo-card.open .algo-body{max-height:2400px}
+.algo-inner{padding:0 18px 20px}
+.algo-block{margin-top:16px}
+.algo-block .bl{font-family:var(--display);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);margin-bottom:7px}
+.algo-block p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0}
+.algo-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.algo-pill{font-size:11.5px;font-family:var(--mono);padding:5px 11px;border-radius:8px;background:rgba(79,70,229,.08);color:var(--indigo-deep);font-weight:600}
+.algo-pill.cx{background:var(--amber-bg);color:var(--amber)}
+.algo-paths{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.algo-pathtag{font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(6,182,212,.1);color:#0E7490;font-weight:600}
+.algo-ex{padding:12px 15px;border-radius:var(--r-sm);background:rgba(255,255,255,.55);border:1px solid var(--line-soft);margin-top:8px;font-size:14px;color:var(--ink-soft)}
+.algo-ex b{font-weight:600;color:var(--ink)}
+.algo-try{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;
+  background:linear-gradient(140deg,var(--violet),var(--indigo));box-shadow:0 6px 14px -4px rgba(79,70,229,.5)}
+.cat-filter{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.cat-chip{font-size:12px;padding:6px 13px;border-radius:99px;font-weight:600;color:var(--ink-soft);
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.6));border:1px solid var(--glass-border);transition:all .15s}
+.cat-chip:hover{color:var(--indigo)}
+.cat-chip.active{color:#fff;background:linear-gradient(140deg,var(--violet),var(--indigo));border-color:transparent}
+
+/* ---------- Hero path view ---------- */
+.hp-hero{padding:24px 26px;border-radius:var(--r-lg);margin-bottom:22px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 20px 44px -16px rgba(49,46,129,.5)}
+.hp-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 88% -20%,rgba(255,255,255,.25),transparent 70%);pointer-events:none}
+.hp-hero .hpi{font-size:32px;margin-bottom:10px}
+.hp-hero h2{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-0.02em;margin-bottom:8px}
+.hp-hero p{font-size:14.5px;opacity:.94;line-height:1.55;max-width:640px}
+.layer{margin-bottom:12px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.62));
+  border:1px solid var(--glass-border);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 6px 16px -10px rgba(49,46,129,.3)}
+.layer .lh{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.layer .ln{font-family:var(--display);font-weight:600;font-size:15px;color:var(--ink)}
+.layer .lt{font-size:10.5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:6px;font-weight:600}
+.layer .lt.base{background:var(--lime-bg);color:#2F5E1A}.layer .lt.advanced{background:rgba(79,70,229,.12);color:var(--indigo-deep)}.layer .lt.professional{background:var(--amber-bg);color:var(--amber)}
+.layer p{font-size:14px;color:var(--ink-soft);margin-bottom:8px}
+.skill-tags{display:flex;gap:6px;flex-wrap:wrap}
+.skill-tag{font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(6,182,212,.1);color:#0E7490;font-weight:600}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.proj{padding:15px 17px;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));
+  border:1px solid var(--glass-border);box-shadow:0 4px 12px -9px rgba(49,46,129,.3);transition:all .18s}
+.proj:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(49,46,129,.45)}
+.proj .pn{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--indigo);background:rgba(79,70,229,.1);padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.proj .pt{font-family:var(--display);font-weight:600;font-size:14.5px;color:var(--ink);margin-bottom:5px;line-height:1.25}
+.proj .pb{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.deliv{display:grid;gap:9px}
+.deliv-item{display:flex;gap:11px;align-items:flex-start;padding:13px 16px;border-radius:var(--r-sm);font-size:14px;color:var(--ink-soft);
+  background:linear-gradient(120deg,rgba(124,58,237,.07),rgba(6,182,212,.07));border:1px solid var(--glass-border)}
+.deliv-item .dc{color:var(--lime);font-weight:700;flex:none}
+
+/* mobile */
+.scrim{display:none}
+.menu-btn,.mobile-nav{display:none}
+@media(max-width:880px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:60;transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(19,19,26,.4);z-index:50}
+  .scrim.show{display:block}
+  .menu-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(255,255,255,.8)}
+  .lesson{margin:16px 12px 40px;padding:24px 20px 40px}
+  h1.title{font-size:27px}
+  .topbar{padding:11px 16px}
+  .topbar .navbtn span{display:none}
+  .mobile-nav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:10px;padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+    background:rgba(248,249,254,.85);backdrop-filter:blur(16px);border-top:1px solid var(--glass-border);
+  }
+  .mobile-nav .navbtn{flex:1;justify-content:center}
+  .scroll{padding-bottom:60px}
+  .orb{opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.orb{animation:none!important}}
+.kbd-focus :focus-visible{outline:2.5px solid var(--indigo);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body class="kbd-focus">
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Py</div>
+      <div>
+        <div class="brand-name">Python Zero<br>to Hero</div>
+        <div class="brand-sub">Core Track</div>
+      </div>
+    </div>
+    <div class="progress-card">
+      <div class="lbl"><span>Your progress</span><b id="progPct">0%</b></div>
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+    </div>
+    <button class="home-btn" id="homeBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <div class="sec-tabs" id="secTabs">
+      <button class="sec-tab active" data-sec="core">Core</button>
+      <button class="sec-tab" data-sec="algos">Algorithms</button>
+      <button class="sec-tab" data-sec="heroes">Hero Paths</button>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="crumb" id="crumb"></div>
+      <div class="spacer"></div>
+      <button class="navbtn" id="prevBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg><span>Prev</span></button>
+      <button class="navbtn primary" id="nextBtn"><span>Next</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button>
+    </header>
+    <div class="scroll"><div class="lesson" id="lesson"></div></div>
+  </div>
+</div>
+
+<nav class="mobile-nav">
+  <button class="navbtn" id="prevBtnM"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg> Prev</button>
+  <button class="navbtn primary" id="nextBtnM">Next <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button>
+</nav>
+
+<script>
+/* ============================================================
+   Python Zero to Hero — engine
+   Content-agnostic: renders any lessons.json that follows the
+   master-brief schema. Drops in new modules with zero code change.
+   ============================================================ */
+const MODULES = [
+  { dir:"content/python_core/00_onboarding/lessons.json" },
+  { dir:"content/python_core/01_first_programs/lessons.json" },
+  { dir:"content/python_core/02_variables_types/lessons.json" },
+  { dir:"content/python_core/03_strings_input/lessons.json" },
+  { dir:"content/python_core/04_conditions/lessons.json" },
+  { dir:"content/python_core/05_loops/lessons.json" },
+  { dir:"content/python_core/06_collections/lessons.json" },
+  { dir:"content/python_core/07_functions/lessons.json" },
+  { dir:"content/python_core/08_errors_debugging/lessons.json" },
+  { dir:"content/python_core/09_files_csv_json/lessons.json" },
+  { dir:"content/python_core/10_modules_stdlib/lessons.json" },
+  { dir:"content/python_core/11_oop_basics/lessons.json" },
+  { dir:"content/python_core/12_testing_quality_exam/lessons.json" }
+];
+const ALGO_SRC = "content/algorithm_core/algorithms.json";
+const HERO_SRC = "content/hero_paths/hero_paths.json";
+const PYODIDE_VERSION = "v0.26.2";
+const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/" + PYODIDE_VERSION + "/full/";
+const PYODIDE_URL = PYODIDE_BASE + "pyodide.js";
+
+const store = {
+  key:"pzth.progress.v1",
+  read(){ try{ return JSON.parse(localStorage.getItem(this.key))||{}; }catch(e){ return {}; } },
+  write(o){ try{ localStorage.setItem(this.key, JSON.stringify(o)); }catch(e){} },
+  get(id){ return this.read()[id] || {attempted:false, done:false}; },
+  set(id,patch){ const a=this.read(); a[id]={...this.get(id),...patch}; this.write(a); }
+};
+
+let LESSONS=[], MODS=[], idx=0, pyodide=null, pyLoading=null;
+let ALGOS=null, HEROES=null;       // loaded algorithm + hero data
+let view="home", secView="core";   // current view + active sidebar section
+let algoFilter="all", openAlgo=null, openHero=null;
+const DRAFTS={}; // in-memory per-lesson editor content, preserved across navigation
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const esc=s=>(s==null?"":String(s)).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+
+/* ---------- boot ---------- */
+(async function boot(){
+  // Lessons: from embedded data (packed build) or fetched JSON (multi-file build)
+  if(typeof EMBEDDED_MODULES!=="undefined"){
+    EMBEDDED_MODULES.forEach(data=>{ MODS.push(data); data.lessons.forEach(l=>{ l._mod=data; l._gi=LESSONS.length; LESSONS.push(l); }); });
+  } else {
+    for(const m of MODULES){
+      try{ const r=await fetch(m.dir); const data=await r.json();
+        MODS.push(data); data.lessons.forEach(l=>{ l._mod=data; l._gi=LESSONS.length; LESSONS.push(l); });
+      }catch(e){ console.error("Failed to load",m.dir,e); }
+    }
+  }
+  // Algorithms + Hero Paths
+  if(typeof EMBEDDED_ALGOS!=="undefined"){ ALGOS=EMBEDDED_ALGOS; }
+  else { try{ ALGOS=await (await fetch(ALGO_SRC)).json(); }catch(e){ console.error("algos",e); } }
+  if(typeof EMBEDDED_HEROES!=="undefined"){ HEROES=EMBEDDED_HEROES; }
+  else { try{ HEROES=await (await fetch(HERO_SRC)).json(); }catch(e){ console.error("heroes",e); } }
+
+  if(!LESSONS.length){ $("#lesson").innerHTML='<p style="padding:40px;color:var(--rose)">Could not load lessons. Serve this folder over http (e.g. <code>python3 -m http.server</code>) so the JSON files can be fetched, or open the packed single-file build.</p>'; return; }
+  buildNav();
+  wireNav();
+  wireSections();
+  showHome();
+})();
+
+function lessonGlobalIndex(l){ return l._gi; }
+
+function buildNav(){
+  const nav=$("#nav"); nav.innerHTML="";
+  if(secView==="core"){
+    MODS.forEach(mod=>{
+      const wrap=el("div","mod");
+      wrap.appendChild(el("div","mod-head",
+        `<span class="mod-num">${String(mod.module_number).padStart(2,"0")}</span><span>${esc(mod.module_title)}</span>`));
+      mod.lessons.forEach(l=>{
+        const gi=lessonGlobalIndex(l); const st=store.get(l.id);
+        const link=el("button","lesson-link"+(st.done?" done":""));
+        link.dataset.gi=gi;
+        const mode = l.render_mode==="coding"||l.render_mode==="debug" ? "code" : l.render_mode;
+        link.innerHTML=`<span class="tick">✓</span><span style="flex:1">${esc(l.title)}</span><span class="mode-dot">${esc(mode)}</span>`;
+        link.onclick=()=>{ go(gi); closeSidebar(); };
+        wrap.appendChild(link);
+      });
+      nav.appendChild(wrap);
+    });
+  } else if(secView==="algos" && ALGOS){
+    const wrap=el("div","mod");
+    wrap.appendChild(el("div","mod-head",`<span class="mod-num">∑</span><span>Algorithm Core</span>`));
+    ALGOS.algorithms.forEach((a,i)=>{
+      const link=el("button","lesson-link"); link.dataset.algo=i;
+      link.innerHTML=`<span class="tick" style="border-radius:6px">${i+1}</span><span style="flex:1">${esc(a.name)}</span><span class="mode-dot">${esc(a.category.split(" ")[0])}</span>`;
+      link.onclick=()=>{ showAlgos(i); closeSidebar(); };
+      wrap.appendChild(link);
+    });
+    nav.appendChild(wrap);
+  } else if(secView==="heroes" && HEROES){
+    const wrap=el("div","mod");
+    wrap.appendChild(el("div","mod-head",`<span class="mod-num">★</span><span>Hero Paths</span>`));
+    HEROES.paths.forEach((p,i)=>{
+      const link=el("button","lesson-link"); link.dataset.hero=i;
+      link.innerHTML=`<span class="tick" style="border:none;background:none;font-size:15px;color:inherit">${p.icon}</span><span style="flex:1">${esc(p.name)}</span><span class="mode-dot">${p.final_projects.length}p</span>`;
+      link.onclick=()=>{ showHero(i); closeSidebar(); };
+      wrap.appendChild(link);
+    });
+    nav.appendChild(wrap);
+  }
+  refreshNav();
+}
+
+function wireSections(){
+  $("#homeBtn").onclick=()=>{ showHome(); closeSidebar(); };
+  document.querySelectorAll(".sec-tab").forEach(t=>{
+    t.onclick=()=>{
+      secView=t.dataset.sec;
+      document.querySelectorAll(".sec-tab").forEach(x=>x.classList.toggle("active",x===t));
+      buildNav();
+      if(secView==="core") go(idx);
+      else if(secView==="algos") showAlgos(0);
+      else if(secView==="heroes") showHero(0);
+    };
+  });
+}
+function setSectionTab(sec){
+  secView=sec;
+  document.querySelectorAll(".sec-tab").forEach(x=>x.classList.toggle("active",x.dataset.sec===sec));
+}
+function refreshNav(){
+  document.querySelectorAll(".lesson-link").forEach(a=>{
+    if(a.dataset.gi!==undefined){
+      const gi=+a.dataset.gi; const l=LESSONS[gi];
+      a.classList.toggle("active", view==="lesson" && gi===idx);
+      a.classList.toggle("done", store.get(l.id).done);
+    } else if(a.dataset.algo!==undefined){
+      a.classList.toggle("active", view==="algos" && +a.dataset.algo===openAlgo);
+    } else if(a.dataset.hero!==undefined){
+      a.classList.toggle("active", view==="heroes" && +a.dataset.hero===openHero);
+    }
+  });
+  $("#homeBtn").classList.toggle("active", view==="home");
+  const done=LESSONS.filter(l=>store.get(l.id).done).length;
+  const pct=Math.round(done/LESSONS.length*100);
+  $("#progBar").style.width=pct+"%"; $("#progPct").textContent=pct+"%";
+}
+
+function wireNav(){
+  const prev=()=>go(idx-1), next=()=>go(idx+1);
+  $("#prevBtn").onclick=prev; $("#nextBtn").onclick=next;
+  $("#prevBtnM").onclick=prev; $("#nextBtnM").onclick=next;
+  $("#menuBtn").onclick=()=>{$("#sidebar").classList.add("open");$("#scrim").classList.add("show");};
+  $("#scrim").onclick=closeSidebar;
+}
+function closeSidebar(){$("#sidebar").classList.remove("open");$("#scrim").classList.remove("show");}
+function setLessonNav(show){
+  ["#prevBtn","#nextBtn"].forEach(s=>$(s).style.display=show?"":"none");
+  const mn=$(".mobile-nav"); if(mn) mn.style.display=show?"":"none";
+}
+
+function go(i){
+  view="lesson"; setSectionTab("core");
+  idx=Math.max(0,Math.min(i,LESSONS.length-1));
+  localStorage.setItem("pzth.idx",idx);
+  setLessonNav(true);
+  render(LESSONS[idx]);
+  $("#prevBtn").disabled=$("#prevBtnM").disabled=idx===0;
+  const last=idx===LESSONS.length-1;
+  $("#nextBtn").disabled=$("#nextBtnM").disabled=last;
+  $("#nextBtn").querySelector("span").textContent=last?"Done":"Next";
+  refreshNav();
+  $(".scroll").scrollTop=0;
+}
+
+/* ---------- HOME view ---------- */
+function showHome(){
+  view="home"; setLessonNav(false); $("#crumb").innerHTML="<b>Python Zero to Hero</b>";
+  const root=$("#lesson"); root.className="home"; 
+  const nProjects=HEROES?HEROES.paths.reduce((s,p)=>s+p.final_projects.length,0):0;
+  const nAlgo=ALGOS?ALGOS.algorithms.length:0;
+  const done=LESSONS.filter(l=>store.get(l.id).done).length;
+  root.innerHTML=`
+    <div class="hero-head">
+      <div class="hero-badge"><span class="dot"></span> Learn Python in your browser — no setup</div>
+      <h1 class="hero-title">From your first line<br>to building real things</h1>
+      <p class="hero-sub">A complete, hands-on path: write and run real Python right here, master the core, study the essential algorithms, then build portfolio projects along seven Hero Paths.</p>
+      <button class="hero-cta" id="ctaStart">Start learning <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="hero-stats">
+        <div class="hstat"><div class="num">${LESSONS.length}</div><div class="lab">Core lessons</div></div>
+        <div class="hstat"><div class="num">${nAlgo}</div><div class="lab">Algorithms</div></div>
+        <div class="hstat"><div class="num">${HEROES?HEROES.paths.length:7}</div><div class="lab">Hero paths</div></div>
+        <div class="hstat"><div class="num">${nProjects}</div><div class="lab">Projects</div></div>
+      </div>
+    </div>
+    <div class="home-sec-title">Explore the course</div>
+    <div class="card-grid" id="homeCards"></div>
+    <div class="home-sec-title">Hero Paths</div>
+    <div class="card-grid" id="homeHeroes"></div>`;
+  // section cards
+  const cards=[
+    {ic:"Py",bg:"linear-gradient(135deg,var(--violet),var(--indigo))",t:"Python Core",d:`${MODS.length} modules covering everything from your first print to classes and testing.`,m:`${done}/${LESSONS.length} done`,go:()=>{setSectionTab('core');buildNav();go(firstUndone());}},
+    {ic:"∑",bg:"linear-gradient(135deg,var(--indigo),var(--cyan))",t:"Algorithm Core",d:`${nAlgo} essential algorithms, each with a plain idea, runnable code, and exercises.`,m:"Browse library",go:()=>{setSectionTab('algos');buildNav();showAlgos(0);}},
+    {ic:"★",bg:"linear-gradient(135deg,var(--cyan),#0E7490)",t:"Hero Paths",d:`Seven applied tracks with ${nProjects} portfolio projects across three skill layers.`,m:"Choose a path",go:()=>{setSectionTab('heroes');buildNav();showHero(0);}}
+  ];
+  const hc=root.querySelector("#homeCards");
+  cards.forEach(c=>{
+    const b=el("button","nav-card");
+    b.innerHTML=`<div class="ic" style="background:${c.bg}">${c.ic}</div><div class="ct">${c.t}</div><div class="cd">${c.d}</div><div class="cmeta">${c.m} →</div>`;
+    b.onclick=c.go; hc.appendChild(b);
+  });
+  // hero mini-cards
+  if(HEROES){
+    const hh=root.querySelector("#homeHeroes");
+    HEROES.paths.forEach((p,i)=>{
+      const b=el("button","nav-card");
+      b.innerHTML=`<div class="ic" style="background:linear-gradient(135deg,${p.color},${shade(p.color)})">${p.icon}</div><div class="ct">${esc(p.name)}</div><div class="cd">${esc(p.focus)}</div><div class="cmeta">${p.final_projects.length} projects →</div>`;
+      b.onclick=()=>{ setSectionTab('heroes'); buildNav(); showHero(i); };
+      hh.appendChild(b);
+    });
+  }
+  root.querySelector("#ctaStart").onclick=()=>{ setSectionTab('core'); buildNav(); go(firstUndone()); };
+  refreshNav(); $(".scroll").scrollTop=0;
+}
+function firstUndone(){ for(let i=0;i<LESSONS.length;i++) if(!store.get(LESSONS[i].id).done) return i; return 0; }
+function shade(hex){ // darken a hex color slightly for gradient end
+  const n=parseInt(hex.slice(1),16); let r=(n>>16)-30,g=((n>>8)&255)-20,b=(n&255)+10;
+  r=Math.max(0,r);g=Math.max(0,g);b=Math.min(255,b);
+  return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+
+/* ---------- ALGORITHM view ---------- */
+function showAlgos(openIndex){
+  if(!ALGOS) return;
+  view="algos"; setSectionTab("algos"); setLessonNav(false);
+  if(openIndex!=null) openAlgo=openIndex;
+  $("#crumb").innerHTML="<b>Algorithm Core</b> &nbsp;·&nbsp; "+ALGOS.algorithms.length+" algorithms";
+  const root=$("#lesson"); root.className="lesson";
+  const cats=["all",...ALGOS.categories];
+  let html=`<div class="eyebrow"><span class="chip mode">library</span><span class="chip time">${ALGOS.algorithms.length} algorithms</span></div>
+    <h1 class="title">Algorithm Core</h1>
+    <div class="prose" style="margin:10px 0 20px"><p>${esc(ALGOS.overview)}</p></div>
+    <div class="cat-filter" id="catFilter"></div>
+    <div id="algoList"></div>`;
+  root.innerHTML=html;
+  const cf=root.querySelector("#catFilter");
+  cats.forEach(c=>{
+    const b=el("button","cat-chip"+(c===algoFilter?" active":"")); b.textContent=c==="all"?"All":c;
+    b.onclick=()=>{ algoFilter=c; showAlgos(); }; cf.appendChild(b);
+  });
+  const list=root.querySelector("#algoList");
+  ALGOS.algorithms.forEach((a,i)=>{
+    if(algoFilter!=="all" && a.category!==algoFilter) return;
+    const card=el("div","algo-card"+(i===openAlgo?" open":""));
+    card.innerHTML=`
+      <button class="algo-head">
+        <span class="ax">${i+1}</span>
+        <span><span class="an">${esc(a.name)}</span><br><span class="acat">${esc(a.category)}</span></span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <div class="algo-body"><div class="algo-inner">
+        <div class="algo-block"><div class="bl">The idea</div><p>${esc(a.intuition)}</p></div>
+        <div class="algo-block"><div class="bl">Implementation</div>
+          <div class="codeblock"><div class="cb-head"><div class="dots"><i></i><i></i><i></i></div><span class="cb-name">${esc(a.id)}.py</span></div><pre>${esc(a.code)}</pre></div></div>
+        <div class="algo-block"><div class="bl">Complexity & use</div>
+          <div class="algo-meta"><span class="algo-pill cx">${esc(a.complexity)}</span></div>
+          <p style="margin-top:8px">${esc(a.use_case)}</p>
+          <div class="algo-paths">${a.hero_paths.map(p=>`<span class="algo-pathtag">${esc(p)}</span>`).join("")}</div></div>
+        <div class="algo-block"><div class="bl">Practise it</div>
+          <div class="algo-ex"><b>Guided:</b> ${esc(a.guided_exercise)}</div>
+          <div class="algo-ex"><b>Independent:</b> ${esc(a.independent_exercise)}</div>
+          <div class="algo-ex"><b>Debug challenge:</b> ${esc(a.debug_challenge)}</div>
+          <button class="algo-try" data-code="${encodeURIComponent(a.code+'\n\n# Try it / run the tests:\n'+a.test)}">▶ Open in workbench</button>
+        </div>
+      </div></div>`;
+    card.querySelector(".algo-head").onclick=()=>{ openAlgo = (openAlgo===i?null:i); showAlgos(); };
+    const tryBtn=card.querySelector(".algo-try");
+    if(tryBtn) tryBtn.onclick=(e)=>{ e.stopPropagation(); openScratch(decodeURIComponent(tryBtn.dataset.code), a.name); };
+    list.appendChild(card);
+  });
+  refreshNav(); $(".scroll").scrollTop = openIndex!=null?0:$(".scroll").scrollTop;
+}
+
+/* ---------- HERO PATH view ---------- */
+function showHero(i){
+  if(!HEROES) return;
+  view="heroes"; setSectionTab("heroes"); setLessonNav(false);
+  openHero=i; const p=HEROES.paths[i];
+  $("#crumb").innerHTML=`<b>Hero Paths</b> &nbsp;·&nbsp; ${esc(p.name)}`;
+  const root=$("#lesson"); root.className="lesson";
+  root.innerHTML=`
+    <div class="hp-hero" style="background:linear-gradient(140deg,${p.color},${shade(p.color)})">
+      <div class="hpi">${p.icon}</div><h2>${esc(p.name)}</h2><p>${esc(p.focus)}</p>
+    </div>
+    <div class="section"><h2>Skill layers</h2><div id="hpLayers"></div></div>
+    <div class="section"><h2>Applied Algorithms Lab</h2>
+      <div class="prose" style="margin-bottom:10px"><p>This path puts these Algorithm Core entries to work. Open any in the Algorithms section.</p></div>
+      <div class="algo-paths" id="hpLab"></div></div>
+    <div class="section"><h2>Project packs</h2><div id="hpPacks" class="deliv"></div></div>
+    <div class="section"><h2>Final projects · ${p.final_projects.length}</h2><div class="proj-grid" id="hpProjects"></div></div>
+    <div class="section"><h2>Portfolio deliverables</h2><div class="deliv" id="hpDeliv"></div></div>`;
+  const layers=root.querySelector("#hpLayers");
+  p.layers.forEach(l=>{
+    const d=el("div","layer");
+    d.innerHTML=`<div class="lh"><span class="ln">${esc(l.name)}</span><span class="lt ${l.name.toLowerCase()}">${esc(l.name)}</span></div>
+      <p>${esc(l.summary)}</p><div class="skill-tags">${l.skills.map(s=>`<span class="skill-tag">${esc(s)}</span>`).join("")}</div>`;
+    layers.appendChild(d);
+  });
+  const lab=root.querySelector("#hpLab");
+  p.applied_algorithms_lab.forEach(name=>{
+    const t=el("button","algo-pathtag"); t.style.cursor="pointer"; t.textContent=name;
+    t.onclick=()=>{ const idx2=ALGOS.algorithms.findIndex(a=>a.name===name); if(idx2>=0){ setSectionTab('algos'); buildNav(); showAlgos(idx2); } };
+    lab.appendChild(t);
+  });
+  const packs=root.querySelector("#hpPacks");
+  p.project_packs.forEach(pk=>{
+    packs.appendChild(el("div","deliv-item",`<span class="dc">▣</span><span><b>${esc(pk.name)}</b> — ${esc(pk.description)}</span>`));
+  });
+  const proj=root.querySelector("#hpProjects");
+  p.final_projects.forEach(pr=>{
+    proj.appendChild(el("div","proj",`<span class="pn">Project ${pr.n}</span><div class="pt">${esc(pr.title)}</div><div class="pb">${esc(pr.brief)}</div>`));
+  });
+  const dv=root.querySelector("#hpDeliv");
+  p.portfolio_deliverables.forEach(d=>dv.appendChild(el("div","deliv-item",`<span class="dc">✓</span><span>${esc(d)}</span>`)));
+  refreshNav(); $(".scroll").scrollTop=0;
+}
+
+/* ---------- scratch workbench for algorithm 'try it' ---------- */
+function openScratch(code, title){
+  view="scratch"; setLessonNav(false);
+  $("#crumb").innerHTML=`<b>Workbench</b> &nbsp;·&nbsp; ${esc(title)}`;
+  const root=$("#lesson"); root.className="lesson"; root.innerHTML="";
+  const head=el("div");
+  head.innerHTML=`<div class="eyebrow"><span class="chip mode" data-m="coding">scratch</span></div>
+    <h1 class="title">${esc(title)}</h1>
+    <div class="prose" style="margin:8px 0 4px"><p>Run the implementation and its tests, or edit freely. A fresh Python namespace is used on every run.</p></div>`;
+  root.appendChild(head);
+  const scratchLesson={
+    id:"scratch", render_mode:"coding",
+    exercise:{ instructions:"Run or edit the code below.", starter_code:code, visible_tests:[], hidden_tests:[] }
+  };
+  delete DRAFTS["scratch"];
+  renderWorkbench(root, scratchLesson);
+  refreshNav(); $(".scroll").scrollTop=0;
+}
+function render(l){
+  const root=$("#lesson"); root.innerHTML="";
+  const mod=l._mod;
+  $("#crumb").innerHTML=`<b>${esc(mod.module_title)}</b> &nbsp;·&nbsp; Lesson ${l.module_number}.${l.lesson_number}`;
+
+  const coding = l.render_mode==="coding"||l.render_mode==="debug";
+  const modeLabel = coding ? l.render_mode : l.render_mode;
+
+  // header
+  const head=el("div");
+  head.innerHTML=`<div class="eyebrow">
+      <span class="chip mode" data-m="${esc(l.render_mode)}">${esc(modeLabel)}</span>
+      <span class="chip time">${l.estimated_minutes} min</span>
+    </div>
+    <h1 class="title">${esc(l.title)}</h1>
+    ${l.source_refs&&l.source_refs.length?`<div class="src">Source: ${l.source_refs.map(esc).join(" · ")}</div>`:""}`;
+  root.appendChild(head);
+
+  // goals
+  if(l.learning_goals&&l.learning_goals.length){
+    const s=section("Learning goals");
+    const ul=el("ul","goals");
+    l.learning_goals.forEach(g=>ul.appendChild(el("li",null,`<span class="g-dot"></span><span>${esc(g)}</span>`)));
+    s.appendChild(ul); root.appendChild(s);
+  }
+
+  // explanation
+  if(l.concept_explanation){
+    const s=section("Concept");
+    s.appendChild(el("div","prose",`<p>${esc(l.concept_explanation)}</p>`));
+    if(l.why_it_matters){
+      const w=el("div","why",`<div class="why-lbl">Why it matters</div><p>${esc(l.why_it_matters)}</p>`);
+      w.style.marginTop="14px"; s.appendChild(w);
+    }
+    root.appendChild(s);
+  }
+
+  // guided example (read-only)
+  if(l.guided_example&&l.guided_example.enabled){
+    const g=l.guided_example, s=section("Guided example");
+    if(g.description) s.appendChild(el("div","prose",`<p>${esc(g.description)}</p>`));
+    const cb=el("div","codeblock");
+    cb.style.marginTop="12px";
+    cb.innerHTML=`<div class="cb-head"><div class="dots"><i></i><i></i><i></i></div><span class="cb-name">example.py</span></div><pre>${esc(g.code)}</pre>`+
+      (g.expected_output?`<div class="expected"><b>Output</b>${esc(g.expected_output)}</div>`:"");
+    s.appendChild(cb); root.appendChild(s);
+  }
+
+  // ===== exercise: gated by render mode =====
+  if(coding) renderWorkbench(root,l);
+  else renderQuiz(root,l);
+
+  // common mistakes
+  if(l.common_mistakes&&l.common_mistakes.length){
+    const s=section("Common mistakes"); const c=el("div","list-card");
+    l.common_mistakes.forEach(m=>c.appendChild(el("div","mistake",`<span class="x">✕</span><span>${esc(m)}</span>`)));
+    s.appendChild(c); root.appendChild(s);
+  }
+
+  // practice set
+  if(l.practice_set&&l.practice_set.length){
+    const s=section("Practice set"); const ps=el("div","pset");
+    l.practice_set.forEach((p,i)=>ps.appendChild(el("div","pitem",
+      `<span class="pn">${esc((p.type||("p"+(i+1))).replace(/_/g," "))}</span><span>${esc(p.prompt)}</span>`)));
+    s.appendChild(ps); root.appendChild(s);
+  }
+
+  // extension
+  if(l.extension_challenge){
+    const s=section("Extension challenge");
+    s.appendChild(el("div","ext",`<span class="star">✦</span><span>${esc(l.extension_challenge)}</span>`));
+    root.appendChild(s);
+  }
+
+  // completion banner
+  const cb=el("div","complete"+(store.get(l.id).done?" show":""));
+  cb.id="completeBanner";
+  cb.innerHTML=`<div class="badge">✓</div><div><b>Lesson complete</b><br><span>Your progress is saved. Move on whenever you're ready.</span></div>`;
+  root.appendChild(cb);
+}
+
+function section(title){
+  const s=el("div","section"); s.appendChild(el("h2",null,esc(title))); return s;
+}
+
+/* ---------- QUIZ render (no editor) ---------- */
+function renderQuiz(root,l){
+  const ex=l.exercise;
+  const s=section(l.render_mode==="reading"?"Concept check":"Quiz"); s.id="exerciseSection";
+  s.appendChild(el("div","prose",`<p class="quiz-q">${esc(ex.instructions)}</p>`));
+
+  const multi = (ex.visible_tests||[]).some(t=>t.type==="quiz_multi" && Array.isArray(t.value) && t.value.length>1)
+             || (ex.visible_tests||[]).some(t=>t.type==="quiz_no_extra_wrong_answers");
+  const correctIds = (ex.options||[]).filter(o=>o.correct).map(o=>o.id);
+  const wantMulti = correctIds.length>1 || multi;
+
+  const opts=el("div","opts"); let selected=new Set(); let locked=false;
+  (ex.options||[]).forEach(o=>{
+    const b=el("button","opt"); b.dataset.id=o.id;
+    b.innerHTML=`<span class="box"></span><span>${esc(o.text)}</span>`;
+    b.onclick=()=>{
+      if(locked) return;
+      if(wantMulti){ selected.has(o.id)?selected.delete(o.id):selected.add(o.id); }
+      else { selected.clear(); selected.add(o.id); }
+      opts.querySelectorAll(".opt").forEach(x=>{
+        const on=selected.has(x.dataset.id);
+        x.classList.toggle("sel",on);
+        x.querySelector(".box").textContent=on?"✓":"";
+      });
+      $("#quizSubmit").disabled=selected.size===0;
+    };
+    opts.appendChild(b);
+  });
+  s.appendChild(opts);
+
+  const actions=el("div","wb-actions"); actions.style.cssText="background:transparent;border:none;padding:14px 0 0";
+  const submit=el("button","btn submit"); submit.id="quizSubmit"; submit.disabled=true;
+  submit.innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> Submit answer`;
+  const reset=el("button","btn ghost",`Try again`); reset.style.display="none";
+  actions.appendChild(submit); actions.appendChild(reset); s.appendChild(actions);
+
+  const fb=el("div"); fb.id="quizFb"; fb.style.marginTop="12px"; s.appendChild(fb);
+  root.appendChild(s);
+
+  submit.onclick=()=>{
+    locked=true;
+    store.set(l.id,{attempted:true});
+    const ok = correctIds.length===selected.size && correctIds.every(id=>selected.has(id));
+    opts.querySelectorAll(".opt").forEach(x=>{
+      x.classList.add("locked");
+      const id=x.dataset.id, isC=correctIds.includes(id), wasSel=selected.has(id);
+      if(isC&&wasSel) x.classList.add("correct");
+      else if(!isC&&wasSel) x.classList.add("wrong");
+      else if(isC&&!wasSel){ x.classList.add("correct"); x.insertAdjacentHTML("beforeend",`<span class="missed">missed</span>`); }
+    });
+    fb.innerHTML = ok
+      ? `<div class="complete show" style="margin:0"><div class="badge">✓</div><div><b>Correct</b><br><span>Nicely reasoned. ${esc((l.completion_criteria||[]).join("; "))}</span></div></div>`
+      : `<div class="mistake" style="background:var(--amber-bg);color:#7A560B"><span class="x" style="color:var(--amber)">!</span><span>Not quite — the correct choice is shown in green. Read the hints below, then press Try again.</span></div>`;
+    submit.style.display="none"; reset.style.display="inline-flex";
+    unlockHints();
+    if(ok) markDone(l);
+  };
+  reset.onclick=()=>render(l);
+
+  // hints + mistakes handled after; add hints section now so it sits under the exercise
+  addHints(root,l);
+}
+
+/* ---------- WORKBENCH render (editor + console + tests) ---------- */
+function renderWorkbench(root,l){
+  const ex=l.exercise;
+  const s=section(l.render_mode==="debug"?"Debug task":"Coding exercise"); s.id="exerciseSection";
+  s.appendChild(el("div","prose",`<p>${esc(ex.instructions).replace(/\n/g,"<br>")}</p>`));
+
+  const wb=el("div","workbench"); wb.style.marginTop="14px";
+  wb.innerHTML=`
+    <div class="wb-head">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <span class="wb-title">solution.py</span>
+      <span class="wb-pill" id="wbPill"><span class="pulse"></span><span id="wbPillTxt">Python idle</span></span>
+    </div>
+    <div class="editor-wrap">
+      <div class="gutter" id="gutter">1</div>
+      <textarea class="editor" id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+    </div>
+    <div class="wb-actions">
+      <button class="btn run" id="runBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Run</button>
+      <button class="btn submit" id="submitBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> Submit</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span style="margin-left:auto;font-size:11px;color:#7A7A8E;font-family:var(--mono)">⌘/Ctrl + Enter to run</span>
+    </div>
+    <div class="console" id="console"><span class="muted">Press Run to execute your code. Output appears here.</span></div>
+    <div class="results" id="results"></div>`;
+  s.appendChild(wb); root.appendChild(s);
+
+  const ed=wb.querySelector("#editor");
+  // restore any unsaved work for this lesson; otherwise use starter code
+  ed.value = (DRAFTS[l.id]!=null) ? DRAFTS[l.id] : (ex.starter_code || "");
+
+  const tests=[...(ex.visible_tests||[]), ...((ex.hidden_tests||[]).map(t=>({...t,_hidden:true})))];
+  renderTestRows(tests);
+
+  $("#runBtn").onclick=()=>runCode(l,false,tests);
+  $("#submitBtn").onclick=()=>runCode(l,true,tests);
+  $("#resetBtn").onclick=()=>{ ed.value=ex.starter_code||""; delete DRAFTS[l.id]; syncGutter(ed); $("#console").innerHTML='<span class="muted">Editor reset to starter code.</span>'; renderTestRows(tests); };
+  ed.addEventListener("input",()=>{ DRAFTS[l.id]=ed.value; });
+
+  wireEditor(ed,()=>runCode(l,false,tests));
+  syncGutter(ed);
+
+  addHints(root,l);
+}
+
+/* keep the gutter line-count in sync with the textarea */
+function syncGutter(ed){
+  const g=document.getElementById("gutter"); if(!g) return;
+  const n=ed.value.split("\n").length;
+  let s=""; for(let i=1;i<=n;i++) s+=i+(i<n?"\n":"");
+  g.textContent=s;
+  g.scrollTop=ed.scrollTop;
+}
+
+/* smart editing: tab/shift-tab, auto-indent after ':', gutter + scroll sync, run shortcut */
+function wireEditor(ed,runFn){
+  const setSel=(a,b)=>{ed.selectionStart=a;ed.selectionEnd=b;};
+  ed.addEventListener("scroll",()=>{const g=document.getElementById("gutter");if(g)g.scrollTop=ed.scrollTop;});
+  ed.addEventListener("input",()=>syncGutter(ed));
+  ed.addEventListener("keydown",e=>{
+    const v=ed.value, s0=ed.selectionStart, s1=ed.selectionEnd;
+    // Run shortcut
+    if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){ e.preventDefault(); runFn(); return; }
+    // Tab / Shift+Tab over selection = indent / dedent
+    if(e.key==="Tab"){
+      e.preventDefault();
+      const lineStart=v.lastIndexOf("\n",s0-1)+1;
+      if(e.shiftKey){
+        // dedent: operate on full lines spanned by the selection (or the caret's line)
+        let segEnd=v.indexOf("\n",s1); if(segEnd===-1) segEnd=v.length;
+        const block=v.slice(lineStart,segEnd);
+        const dedented=block.replace(/^( {1,4})/gm,"");
+        const removed=block.length-dedented.length;
+        // how many spaces were removed from the FIRST line, to keep caret sensible
+        const firstLineCut=block.length-block.replace(/^( {1,4})/,"").length;
+        ed.value=v.slice(0,lineStart)+dedented+v.slice(segEnd);
+        const ns0=Math.max(lineStart,s0-firstLineCut);
+        setSel(ns0, Math.max(ns0, s1-removed));
+      } else if(s0!==s1){
+        // indent every selected line
+        const segEnd=s1;
+        const block=v.slice(lineStart,segEnd);
+        const indented=block.replace(/^/gm,"    ");
+        const added=indented.length-block.length;
+        ed.value=v.slice(0,lineStart)+indented+v.slice(segEnd);
+        setSel(s0+4, s1+added);
+      } else {
+        ed.value=v.slice(0,s0)+"    "+v.slice(s1); setSel(s0+4,s0+4);
+      }
+      syncGutter(ed); return;
+    }
+    // Enter: keep current indentation, add one level after a line ending in ':'
+    if(e.key==="Enter"){
+      const lineStart=v.lastIndexOf("\n",s0-1)+1;
+      const line=v.slice(lineStart,s0);
+      const indent=(line.match(/^[ \t]*/)||[""])[0];
+      const extra=/:\s*$/.test(line) ? "    " : "";
+      const add="\n"+indent+extra;
+      e.preventDefault();
+      ed.value=v.slice(0,s0)+add+v.slice(s1);
+      const pos=s0+add.length; setSel(pos,pos);
+      syncGutter(ed); return;
+    }
+    // Backspace at start-of-indent removes a 4-space group
+    if(e.key==="Backspace" && s0===s1){
+      const lineStart=v.lastIndexOf("\n",s0-1)+1;
+      const before=v.slice(lineStart,s0);
+      if(before.length>0 && /^ +$/.test(before) && before.length%4===0){
+        e.preventDefault();
+        ed.value=v.slice(0,s0-4)+v.slice(s0); setSel(s0-4,s0-4);
+        syncGutter(ed); return;
+      }
+    }
+  });
+}
+
+function renderTestRows(tests, results){
+  const box=$("#results"); if(!box) return;
+  const visible=tests.filter(t=>!t._hidden);
+  const hiddenCount=tests.filter(t=>t._hidden).length;
+  let passed=0, total=0, evaluated=false;
+  if(results){ evaluated=true; passed=results.filter(r=>r.pass).length; total=results.length; }
+  let head=`<div class="r-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Tests`;
+  if(evaluated) head+=`<span class="r-tally ${passed===total?'pass':'fail'}">${passed}/${total} passing</span>`;
+  head+=`</div>`;
+  const rows=tests.map((t,i)=>{
+    const r=results?results[i]:null;
+    const cls=r?(r.pass?"pass":"fail"):"";
+    const ic=r?(r.pass?"✓":"✕"):"–";
+    return `<div class="test-row ${cls} ${r?'flash':''}"><span class="ic">${ic}</span><span class="desc">${esc(describeTest(t))}</span><span class="tag">${t._hidden?'hidden':t.type.replace(/_/g," ")}</span></div>`;
+  }).join("");
+  box.innerHTML=head+rows;
+}
+
+function describeTest(t){
+  switch(t.type){
+    case "stdout_contains": return `Output contains "${t.value}"`;
+    case "stdout_not_empty": return `Program prints something`;
+    case "stdout_lines_equal": return `Output lines are exactly: ${t.value.join(" / ")}`;
+    case "source_contains": return `Your code uses "${t.value}"`;
+    case "assert": return t.value||"Assertion holds";
+    case "quiz_multi": return `Correct option(s) selected`;
+    case "quiz_no_extra_wrong_answers": return `No wrong options selected`;
+    default: return t.type.replace(/_/g," ");
+  }
+}
+
+/* ---------- Pyodide execution ---------- */
+function setPill(state,txt){
+  const p=$("#wbPill"); if(!p) return;
+  p.className="wb-pill "+(state||""); $("#wbPillTxt").textContent=txt;
+}
+async function ensurePyodide(){
+  if(pyodide) return pyodide;
+  if(pyLoading) return pyLoading;
+  setPill("boot","Booting Python…");
+  pyLoading=(async()=>{
+    await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=PYODIDE_URL;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+    pyodide=await loadPyodide({ indexURL: PYODIDE_BASE });
+    setPill("ready","Python ready");
+    return pyodide;
+  })();
+  return pyLoading;
+}
+async function runPython(code, assertSrc){
+  const py=await ensurePyodide();
+  // Fresh, isolated namespace every run — no state leaks between runs or lessons.
+  const ns=py.globals.get("dict")();
+  // Redirect stdout/stderr to a buffer entirely in Python (documented-safe pattern).
+  py.runPython("import sys, io\n_pz_real_out, _pz_real_err = sys.stdout, sys.stderr\n_pzbuf = io.StringIO()\nsys.stdout = _pzbuf\nsys.stderr = _pzbuf");
+  let err=null, assertPass=null;
+  try{
+    await py.runPythonAsync(code, {globals:ns});
+    // run hidden assert checks in the SAME namespace, only if user code didn't error
+    if(assertSrc){
+      try{ py.runPython(assertSrc,{globals:ns}); assertPass=true; }
+      catch(ae){ assertPass=false; }
+    }
+  }catch(e){ err=String(e.message||e); }
+  // restore streams and read the buffer
+  let out="";
+  try{ out=py.runPython("_pz_val = _pzbuf.getvalue()\nsys.stdout, sys.stderr = _pz_real_out, _pz_real_err\n_pz_val"); }
+  catch(e){ try{ py.runPython("sys.stdout, sys.stderr = _pz_real_out, _pz_real_err"); }catch(_){} }
+  ns.destroy&&ns.destroy();
+  if(err){ const lines=err.trim().split("\n"); err=lines.slice(-4).join("\n"); }
+  return {out:out||"", err, assertPass};
+}
+
+async function runCode(l,isSubmit,tests){
+  const code=$("#editor").value;
+  const runBtn=$("#runBtn"), subBtn=$("#submitBtn"), btn=isSubmit?subBtn:runBtn;
+  const orig=btn.innerHTML; btn.disabled=true; runBtn.disabled=true; subBtn.disabled=true;
+  btn.innerHTML=`<span class="spin"></span> ${isSubmit?"Checking…":"Running…"}`;
+  const con=$("#console"); con.innerHTML=pyodide?'<span class="muted">Executing…</span>':'<span class="muted">Booting Python (first run only, this can take a few seconds)…</span>';
+
+  // Collect assert-type tests into one Python snippet so they run in the user's namespace.
+  const assertTests=tests.filter(t=>t.type==="assert" && t.value);
+  const assertSrc=assertTests.length? assertTests.map(t=>t.value).join("\n") : null;
+
+  // Ensure Python is loaded FIRST (cold start can take >12s on the CDN), so the
+  // runaway guard below only times the user's code, not the one-time boot.
+  try{
+    await ensurePyodide();
+  }catch(e){
+    $("#console").innerHTML='<span class="err">Could not start Python: '+esc(String(e))+'. Pyodide loads from a CDN — check your connection, and open this file in a normal browser tab (not a sandboxed preview).</span>';
+    setPill("","Python idle");
+    btn.innerHTML=orig; runBtn.disabled=false; subBtn.disabled=false;
+    return;
+  }
+
+  // Runaway guard: race execution against a timeout. Pyodide runs on the main
+  // thread, so a true infinite loop can't be force-killed, but a slow run is reported.
+  let timedOut=false;
+  const TIMEOUT_MS=10000;
+  let result;
+  try{
+    result=await Promise.race([
+      runPython(code, assertSrc),
+      new Promise(res=>setTimeout(()=>{timedOut=true;res({out:"",err:"__timeout__"});},TIMEOUT_MS))
+    ]);
+  }catch(e){ result={out:"",err:"Could not run your code: "+e}; }
+
+  if(timedOut){
+    con.innerHTML='<span class="warn">Your code took too long to finish (over 12s). Check for a loop that never stops — for example a while loop whose condition never becomes False.</span>';
+    setPill(pyodide?"ready":"","Python ready");
+    store.set(l.id,{attempted:true}); unlockHints();
+    btn.innerHTML=orig; runBtn.disabled=false; subBtn.disabled=false;
+    return;
+  }
+
+  // console
+  if(result.err){
+    con.innerHTML=(result.out?esc(result.out)+"\n":"")+`<span class="err">${esc(result.err)}</span>`;
+  }else{
+    con.innerHTML=result.out?`<span class="ok">${esc(result.out)}</span>`:'<span class="muted">(ran with no output)</span>';
+  }
+
+  // record real attempt → unlock hints
+  store.set(l.id,{attempted:true});
+  unlockHints();
+
+  // evaluate tests
+  const results=tests.map(t=>evalTest(t,result,code));
+  if(isSubmit){
+    renderTestRows(tests,results);
+    const allPass=results.every(r=>r.pass);
+    setPill(pyodide?"ready":"", pyodide?"Python ready":"Python idle");
+    if(allPass) markDone(l);
+  }else{
+    setPill(pyodide?"ready":"","Python ready");
+  }
+
+  btn.innerHTML=orig; runBtn.disabled=false; subBtn.disabled=false;
+}
+
+function evalTest(t,result,code){
+  const out=result.out||"", noErr=!result.err;
+  // Split on newlines, dropping only a single trailing newline from the final print.
+  const trimmed=out.endsWith("\n")?out.slice(0,-1):out;
+  const lines=trimmed.length? trimmed.split("\n") : [];
+  switch(t.type){
+    case "stdout_contains": return {pass: noErr && out.includes(t.value)};
+    case "stdout_not_empty": return {pass: noErr && out.trim().length>0};
+    case "stdout_lines_equal":{
+      const want=t.value.map(s=>String(s));
+      return {pass: noErr && lines.length===want.length && lines.every((ln,i)=>ln===want[i])};
+    }
+    case "source_contains": return {pass: code.includes(t.value)};
+    case "assert":
+      // Real result: the assert snippet was executed in the user's namespace.
+      return {pass: noErr && result.assertPass===true};
+    default: return {pass: noErr};
+  }
+}
+
+/* ---------- Hints (locked until real attempt) ---------- */
+function addHints(root,l){
+  if(!l.hints||!l.hints.length) return;
+  const s=section("Hints"); s.id="hintsSection";
+  const attempted=store.get(l.id).attempted;
+  if(!attempted){
+    s.appendChild(el("div","hints-lock",
+      `<span class="lk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+       <span>Try once first. The hints unlock after your first real attempt.</span>`));
+  }else{
+    appendHintLadder(s,l);
+  }
+  root.appendChild(s);
+}
+function appendHintLadder(s,l){
+  l.hints.forEach((h,i)=>{
+    const card=el("div","hint");
+    card.innerHTML=`<button class="hint-head"><span class="n">${i+1}</span><span>Hint ${i+1}</span><span class="chev">›</span></button><div class="hint-body"><p>${esc(h)}</p></div>`;
+    card.querySelector(".hint-head").onclick=()=>card.classList.toggle("open");
+    s.appendChild(card);
+  });
+}
+function unlockHints(){
+  const s=$("#hintsSection"); if(!s) return;
+  if(s.querySelector(".hint")) return; // already unlocked
+  const lock=s.querySelector(".hints-lock"); if(lock) lock.remove();
+  appendHintLadder(s,LESSONS[idx]);
+}
+
+/* ---------- completion ---------- */
+function markDone(l){
+  store.set(l.id,{done:true});
+  const b=$("#completeBanner"); if(b) b.classList.add("show");
+  refreshNav();
+}
+</script>
+</body>
+</html>

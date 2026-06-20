@@ -1,0 +1,1270 @@
+{
+  "section": "hero_paths",
+  "title": "Hero Paths",
+  "overview": "Seven applied tracks that build on Python Core. Each Hero Path has a base, advanced, and professional layer, an Applied Algorithms Lab drawing on the Algorithm Core, project packs, and at least twenty final projects ending in portfolio deliverables.",
+  "paths": [
+    {
+      "id": "hero-automation_hero",
+      "key": "automation_hero",
+      "name": "Automation Hero",
+      "icon": "⚙",
+      "color": "#4F46E5",
+      "focus": "Turn repetitive manual work into reliable scripts: file handling, CSV processing, scheduled reports, logging, and command-line tools.",
+      "layers": [
+        {
+          "name": "Base",
+          "summary": "Read, rename, and organise files; loop over folders; build a simple CLI.",
+          "skills": [
+            "file I/O",
+            "os.path",
+            "argparse basics",
+            "loops over directories"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "summary": "Parse and clean CSV, generate text reports, add logging and error handling.",
+          "skills": [
+            "csv module",
+            "logging",
+            "try/except recovery",
+            "report templates"
+          ]
+        },
+        {
+          "name": "Professional",
+          "summary": "Package a robust tool with config, tests, a README, and a changelog.",
+          "skills": [
+            "argparse subcommands",
+            "config files",
+            "pytest",
+            "packaging"
+          ]
+        }
+      ],
+      "applied_algorithms_lab": [
+        "Linear Search",
+        "Frequency Count",
+        "Merge Intervals",
+        "Running Aggregate",
+        "Greedy Coin Change"
+      ],
+      "project_packs": [
+        {
+          "name": "File Wranglers",
+          "description": "Small scripts that rename, sort, dedupe, and archive files in bulk."
+        },
+        {
+          "name": "Report Engines",
+          "description": "Tools that read raw data and emit clean, shareable text or CSV summaries."
+        },
+        {
+          "name": "Scheduled Jobs",
+          "description": "Scripts designed to run unattended, with logging and safe failure."
+        }
+      ],
+      "final_projects": [
+        {
+          "n": 1,
+          "title": "Bulk File Renamer",
+          "brief": "Rename every file in a folder to a consistent pattern with a dry-run preview."
+        },
+        {
+          "n": 2,
+          "title": "Duplicate Finder",
+          "brief": "Detect duplicate files by content hash and report or remove them."
+        },
+        {
+          "n": 3,
+          "title": "Folder Organiser",
+          "brief": "Sort a messy downloads folder into subfolders by file type."
+        },
+        {
+          "n": 4,
+          "title": "CSV Cleaner",
+          "brief": "Strip whitespace, fix casing, and drop empty rows from a CSV."
+        },
+        {
+          "n": 5,
+          "title": "CSV Merger",
+          "brief": "Combine many CSVs with the same columns into one, de-duplicating rows."
+        },
+        {
+          "n": 6,
+          "title": "Expense Summariser",
+          "brief": "Read a transactions CSV and print totals grouped by category."
+        },
+        {
+          "n": 7,
+          "title": "Log Analyser",
+          "brief": "Scan a log file and count errors, warnings, and the busiest hour."
+        },
+        {
+          "n": 8,
+          "title": "Text Report Generator",
+          "brief": "Turn a data file into a formatted text report with totals and headers."
+        },
+        {
+          "n": 9,
+          "title": "Batch Image Resizer (metadata)",
+          "brief": "List images and produce a manifest of names and sizes."
+        },
+        {
+          "n": 10,
+          "title": "Backup Script",
+          "brief": "Copy a folder to a timestamped backup directory with a log."
+        },
+        {
+          "n": 11,
+          "title": "Find-and-Replace Tool",
+          "brief": "Replace a phrase across many text files with a confirmation step."
+        },
+        {
+          "n": 12,
+          "title": "Word Frequency Counter",
+          "brief": "Count the most common words in a document and rank them."
+        },
+        {
+          "n": 13,
+          "title": "CSV-to-JSON Converter",
+          "brief": "Convert a CSV file into structured JSON records."
+        },
+        {
+          "n": 14,
+          "title": "Reminder Printer",
+          "brief": "Read a tasks file and print what is due today."
+        },
+        {
+          "n": 15,
+          "title": "Disk Usage Reporter",
+          "brief": "Walk a folder tree and report sizes per subfolder."
+        },
+        {
+          "n": 16,
+          "title": "Email List Validator",
+          "brief": "Check a list of addresses for structural validity and flag bad ones."
+        },
+        {
+          "n": 17,
+          "title": "Invoice Number Generator",
+          "brief": "Produce sequential invoice IDs with a saved counter."
+        },
+        {
+          "n": 18,
+          "title": "Config-Driven Greeter CLI",
+          "brief": "A CLI that reads options from a config file and a command line."
+        },
+        {
+          "n": 19,
+          "title": "Daily Digest Builder",
+          "brief": "Combine several small data files into one daily summary report."
+        },
+        {
+          "n": 20,
+          "title": "Folder Diff Tool",
+          "brief": "Compare two folders and report files added, removed, or changed."
+        },
+        {
+          "n": 21,
+          "title": "Retry Wrapper",
+          "brief": "A utility that retries a flaky operation with logging and a limit."
+        },
+        {
+          "n": 22,
+          "title": "Mini Task Runner",
+          "brief": "A CLI that runs named tasks defined in a simple config file."
+        }
+      ],
+      "portfolio_deliverables": [
+        "Working CLI tool",
+        "README with usage examples",
+        "pytest test suite",
+        "Sample input/output files",
+        "Short technical note on the design"
+      ]
+    },
+    {
+      "id": "hero-data_hero",
+      "key": "data_hero",
+      "name": "Data Hero",
+      "icon": "📊",
+      "color": "#06B6D4",
+      "focus": "Load, clean, analyse, and visualise data using NumPy and pandas, then communicate findings in dashboards and reports.",
+      "layers": [
+        {
+          "name": "Base",
+          "summary": "Load tables with pandas, select and filter rows, compute summaries.",
+          "skills": [
+            "pandas DataFrame",
+            "filtering",
+            "groupby",
+            "describe"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "summary": "Clean messy data, handle missing values, reshape and merge tables.",
+          "skills": [
+            "NaN handling",
+            "merge/join",
+            "pivot",
+            "vectorised ops with NumPy"
+          ]
+        },
+        {
+          "name": "Professional",
+          "summary": "Build a reproducible analysis with charts, a written report, and documented assumptions.",
+          "skills": [
+            "matplotlib",
+            "report writing",
+            "reproducibility",
+            "data validation"
+          ]
+        }
+      ],
+      "applied_algorithms_lab": [
+        "Binary Search",
+        "Merge Sort",
+        "Top-K with a Heap",
+        "Frequency Count",
+        "Running Aggregate",
+        "Two Sum (Hashing)"
+      ],
+      "project_packs": [
+        {
+          "name": "Cleaning Kit",
+          "description": "Routines that turn messy real-world data into tidy tables."
+        },
+        {
+          "name": "Analysis Notebooks",
+          "description": "Focused analyses answering one clear question each."
+        },
+        {
+          "name": "Visual Reports",
+          "description": "Charts and dashboards that make a finding obvious at a glance."
+        }
+      ],
+      "final_projects": [
+        {
+          "n": 1,
+          "title": "Sales Summary",
+          "brief": "Group a sales table by region and month and report totals."
+        },
+        {
+          "n": 2,
+          "title": "Missing Data Repair",
+          "brief": "Detect and sensibly fill or drop missing values in a dataset."
+        },
+        {
+          "n": 3,
+          "title": "Top Products Finder",
+          "brief": "Rank products by revenue and show the top ten."
+        },
+        {
+          "n": 4,
+          "title": "Customer Segmenter",
+          "brief": "Bucket customers by spend into tiers and count each."
+        },
+        {
+          "n": 5,
+          "title": "Trend Plotter",
+          "brief": "Plot a metric over time and highlight its peak and trough."
+        },
+        {
+          "n": 6,
+          "title": "Two-Table Merge",
+          "brief": "Join orders with customers and report per-customer totals."
+        },
+        {
+          "n": 7,
+          "title": "Outlier Detector",
+          "brief": "Flag values far from the mean in a numeric column."
+        },
+        {
+          "n": 8,
+          "title": "Pivot Report",
+          "brief": "Reshape long data into a wide summary table."
+        },
+        {
+          "n": 9,
+          "title": "Correlation Explorer",
+          "brief": "Compute and display correlations between numeric columns."
+        },
+        {
+          "n": 10,
+          "title": "CSV Profiler",
+          "brief": "Auto-generate a profile: types, ranges, missing counts per column."
+        },
+        {
+          "n": 11,
+          "title": "Moving Average Smoother",
+          "brief": "Apply a rolling average to noisy time-series data."
+        },
+        {
+          "n": 12,
+          "title": "Category Share Chart",
+          "brief": "Show each category's share of a total as a bar chart."
+        },
+        {
+          "n": 13,
+          "title": "Duplicate Records Report",
+          "brief": "Find and summarise duplicate rows in a dataset."
+        },
+        {
+          "n": 14,
+          "title": "Daily KPI Dashboard (text)",
+          "brief": "Compute and print key metrics for a day's data."
+        },
+        {
+          "n": 15,
+          "title": "Distribution Histogram",
+          "brief": "Bin a numeric column and display its distribution."
+        },
+        {
+          "n": 16,
+          "title": "Cohort Counter",
+          "brief": "Count new entries per time cohort."
+        },
+        {
+          "n": 17,
+          "title": "Revenue Forecast (naive)",
+          "brief": "Project next period from a simple moving trend."
+        },
+        {
+          "n": 18,
+          "title": "Survey Tally",
+          "brief": "Aggregate multiple-choice survey responses into counts and percentages."
+        },
+        {
+          "n": 19,
+          "title": "Geographic Rollup",
+          "brief": "Aggregate metrics up from city to region totals."
+        },
+        {
+          "n": 20,
+          "title": "Data Quality Scorecard",
+          "brief": "Score a dataset on completeness and consistency."
+        },
+        {
+          "n": 21,
+          "title": "A/B Result Reader",
+          "brief": "Compare two groups' averages and report the difference."
+        },
+        {
+          "n": 22,
+          "title": "Reproducible Mini-Report",
+          "brief": "A documented end-to-end analysis answering one business question."
+        }
+      ],
+      "portfolio_deliverables": [
+        "Cleaned dataset",
+        "Analysis with charts",
+        "Written findings report",
+        "Documented assumptions",
+        "Reproducible script or notebook"
+      ]
+    },
+    {
+      "id": "hero-web_hero",
+      "key": "web_hero",
+      "name": "Web Hero",
+      "icon": "🌐",
+      "color": "#7C3AED",
+      "focus": "Build web apps and APIs with Flask/FastAPI: routing, templates, forms, JSON endpoints, SQLite storage, and authentication basics.",
+      "layers": [
+        {
+          "name": "Base",
+          "summary": "Serve pages and JSON, handle routes and query parameters.",
+          "skills": [
+            "Flask/FastAPI routes",
+            "request handling",
+            "JSON responses",
+            "templates"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "summary": "Accept forms, validate input, persist to SQLite, and structure an app.",
+          "skills": [
+            "forms",
+            "validation",
+            "SQLite",
+            "app structure"
+          ]
+        },
+        {
+          "name": "Professional",
+          "summary": "Add auth basics, error handling, tests, and API documentation.",
+          "skills": [
+            "auth basics",
+            "error handling",
+            "API tests",
+            "OpenAPI docs"
+          ]
+        }
+      ],
+      "applied_algorithms_lab": [
+        "Balanced Brackets (Stack)",
+        "Two Sum (Hashing)",
+        "Merge Intervals",
+        "Email Shape Validation",
+        "Breadth-First Search",
+        "Palindrome Check"
+      ],
+      "project_packs": [
+        {
+          "name": "API Starters",
+          "description": "Small JSON APIs exposing clean, validated endpoints."
+        },
+        {
+          "name": "Form Apps",
+          "description": "Pages that accept, validate, and store user input."
+        },
+        {
+          "name": "Data-Backed Services",
+          "description": "Apps that read and write a real database."
+        }
+      ],
+      "final_projects": [
+        {
+          "n": 1,
+          "title": "Hello API",
+          "brief": "A JSON endpoint returning a greeting and the current time."
+        },
+        {
+          "n": 2,
+          "title": "Echo Service",
+          "brief": "Accept a message and return it transformed (e.g. reversed)."
+        },
+        {
+          "n": 3,
+          "title": "To-Do API",
+          "brief": "CRUD endpoints for tasks stored in memory."
+        },
+        {
+          "n": 4,
+          "title": "To-Do with SQLite",
+          "brief": "Persist the to-do API to a SQLite database."
+        },
+        {
+          "n": 5,
+          "title": "Contact Form",
+          "brief": "A page that validates and stores contact submissions."
+        },
+        {
+          "n": 6,
+          "title": "URL Shortener",
+          "brief": "Map short codes to long URLs with redirects."
+        },
+        {
+          "n": 7,
+          "title": "Quote of the Day",
+          "brief": "Serve a random quote from a stored list."
+        },
+        {
+          "n": 8,
+          "title": "Unit Converter API",
+          "brief": "Convert between units via query parameters."
+        },
+        {
+          "n": 9,
+          "title": "Notes App",
+          "brief": "Create, list, and delete notes via a web UI."
+        },
+        {
+          "n": 10,
+          "title": "Poll Service",
+          "brief": "Accept votes and report live tallies."
+        },
+        {
+          "n": 11,
+          "title": "Weather Stub API",
+          "brief": "Return canned weather data for a city parameter."
+        },
+        {
+          "n": 12,
+          "title": "Login Skeleton",
+          "brief": "Basic signup/login with hashed passwords."
+        },
+        {
+          "n": 13,
+          "title": "Paginated List API",
+          "brief": "Return data in pages with limit and offset."
+        },
+        {
+          "n": 14,
+          "title": "Search Endpoint",
+          "brief": "Filter stored records by a query string."
+        },
+        {
+          "n": 15,
+          "title": "Markdown Previewer",
+          "brief": "Accept text and return rendered HTML."
+        },
+        {
+          "n": 16,
+          "title": "Rate-Limited Endpoint",
+          "brief": "Limit how often an endpoint can be called."
+        },
+        {
+          "n": 17,
+          "title": "Bookmark Manager",
+          "brief": "Store and tag links with a simple UI."
+        },
+        {
+          "n": 18,
+          "title": "Event RSVP",
+          "brief": "Collect and count RSVPs for an event."
+        },
+        {
+          "n": 19,
+          "title": "JSON Validator Service",
+          "brief": "Check posted JSON against required fields."
+        },
+        {
+          "n": 20,
+          "title": "Feedback Widget",
+          "brief": "Embed-style endpoint collecting star ratings."
+        },
+        {
+          "n": 21,
+          "title": "Mini Blog",
+          "brief": "Create and list posts backed by SQLite."
+        },
+        {
+          "n": 22,
+          "title": "Health-Check Service",
+          "brief": "Expose a status endpoint with uptime and version."
+        }
+      ],
+      "portfolio_deliverables": [
+        "Running web app or API",
+        "README with run + endpoint docs",
+        "Database schema",
+        "Test suite",
+        "Short architecture note"
+      ]
+    },
+    {
+      "id": "hero-oop_hero",
+      "key": "oop_hero",
+      "name": "OOP Hero",
+      "icon": "🧱",
+      "color": "#D6336C",
+      "focus": "Model real domains with classes: composition, service and repository layers, state machines, and workflow simulation.",
+      "layers": [
+        {
+          "name": "Base",
+          "summary": "Model entities with classes, attributes, and methods.",
+          "skills": [
+            "classes",
+            "encapsulation",
+            "methods",
+            "composition"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "summary": "Separate concerns with service and repository layers; model state.",
+          "skills": [
+            "service layer",
+            "repository pattern",
+            "state machines",
+            "interfaces"
+          ]
+        },
+        {
+          "name": "Professional",
+          "summary": "Simulate a workflow end-to-end with tests and clear documentation.",
+          "skills": [
+            "workflow simulation",
+            "unit tests",
+            "design docs",
+            "refactoring"
+          ]
+        }
+      ],
+      "applied_algorithms_lab": [
+        "Queue with Two Pointers",
+        "Bubble Sort",
+        "Factorial (Recursion)",
+        "Topological Sort",
+        "Power by Squaring (Divide & Conquer)"
+      ],
+      "project_packs": [
+        {
+          "name": "Domain Models",
+          "description": "Classes capturing the nouns of a real system."
+        },
+        {
+          "name": "Layered Apps",
+          "description": "Apps split into clean service and storage layers."
+        },
+        {
+          "name": "Simulations",
+          "description": "State machines that model a process over time."
+        }
+      ],
+      "final_projects": [
+        {
+          "n": 1,
+          "title": "Bank Account",
+          "brief": "Deposit, withdraw, and guard against overdraft."
+        },
+        {
+          "n": 2,
+          "title": "Library System",
+          "brief": "Model books, members, and borrow/return rules."
+        },
+        {
+          "n": 3,
+          "title": "Shopping Cart",
+          "brief": "Add items, apply quantities, and total the cart."
+        },
+        {
+          "n": 4,
+          "title": "Inventory Manager",
+          "brief": "Track stock levels with restock and sell operations."
+        },
+        {
+          "n": 5,
+          "title": "Vending Machine",
+          "brief": "A state machine handling coins, selection, and dispensing."
+        },
+        {
+          "n": 6,
+          "title": "Elevator Controller",
+          "brief": "Model floors, requests, and movement as states."
+        },
+        {
+          "n": 7,
+          "title": "Deck of Cards",
+          "brief": "Model a deck with shuffle, deal, and reset."
+        },
+        {
+          "n": 8,
+          "title": "Task Workflow",
+          "brief": "Move tasks through todo, doing, done states with rules."
+        },
+        {
+          "n": 9,
+          "title": "Reservation System",
+          "brief": "Book and cancel slots with conflict checks."
+        },
+        {
+          "n": 10,
+          "title": "Game Character",
+          "brief": "Model health, inventory, and actions with methods."
+        },
+        {
+          "n": 11,
+          "title": "Order Pipeline",
+          "brief": "Process orders through validation, payment, and shipping."
+        },
+        {
+          "n": 12,
+          "title": "Repository Layer",
+          "brief": "Abstract storage behind a clean repository interface."
+        },
+        {
+          "n": 13,
+          "title": "Service Layer Demo",
+          "brief": "Put business rules in a service over a repository."
+        },
+        {
+          "n": 14,
+          "title": "Temperature Logger",
+          "brief": "Record readings and compute rolling stats as an object."
+        },
+        {
+          "n": 15,
+          "title": "Subscription Manager",
+          "brief": "Model plans, upgrades, and cancellations."
+        },
+        {
+          "n": 16,
+          "title": "Parking Lot",
+          "brief": "Assign and free spaces with capacity rules."
+        },
+        {
+          "n": 17,
+          "title": "Quiz Engine",
+          "brief": "Model questions, scoring, and a session."
+        },
+        {
+          "n": 18,
+          "title": "Calendar Model",
+          "brief": "Events with overlap detection and listing."
+        },
+        {
+          "n": 19,
+          "title": "Chat Room Model",
+          "brief": "Users, messages, and join/leave events."
+        },
+        {
+          "n": 20,
+          "title": "Bank with Transactions",
+          "brief": "Add a transaction history and statements."
+        },
+        {
+          "n": 21,
+          "title": "Workflow State Machine",
+          "brief": "A reusable state machine base class with transitions."
+        },
+        {
+          "n": 22,
+          "title": "Mini ERP Core",
+          "brief": "Compose products, orders, and customers into one model."
+        }
+      ],
+      "portfolio_deliverables": [
+        "Domain model with classes",
+        "Layered design (service + repository)",
+        "Unit tests",
+        "Design document",
+        "Worked simulation example"
+      ]
+    },
+    {
+      "id": "hero-browser_python_hero",
+      "key": "browser_python_hero",
+      "name": "Browser Python Hero",
+      "icon": "🧪",
+      "color": "#0E7490",
+      "focus": "Run Python in the browser with Pyodide: bridge Python and JavaScript, store data locally, and build an offline-first learning engine.",
+      "layers": [
+        {
+          "name": "Base",
+          "summary": "Run Python in the browser and capture its output.",
+          "skills": [
+            "Pyodide basics",
+            "stdout capture",
+            "running user code",
+            "namespaces"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "summary": "Bridge Python and JS, persist state, and build a test runner.",
+          "skills": [
+            "JS/Python bridge",
+            "local storage",
+            "test runner",
+            "sandboxing"
+          ]
+        },
+        {
+          "name": "Professional",
+          "summary": "Ship an offline-first academy: lesson engine, progress, and resilience.",
+          "skills": [
+            "lesson engine",
+            "offline-first",
+            "progress persistence",
+            "error UX"
+          ]
+        }
+      ],
+      "applied_algorithms_lab": [
+        "Balanced Brackets (Stack)",
+        "Linear Search",
+        "Palindrome Check",
+        "Depth-First Search",
+        "Frequency Count"
+      ],
+      "project_packs": [
+        {
+          "name": "Runners",
+          "description": "Tools that execute and report on user Python in the browser."
+        },
+        {
+          "name": "Bridges",
+          "description": "Glue connecting Python logic to a web UI."
+        },
+        {
+          "name": "Mini Platforms",
+          "description": "Small self-contained learning or coding tools."
+        }
+      ],
+      "final_projects": [
+        {
+          "n": 1,
+          "title": "In-Browser REPL",
+          "brief": "Run typed Python and show its output live."
+        },
+        {
+          "n": 2,
+          "title": "Output Capturer",
+          "brief": "Redirect and display stdout and errors cleanly."
+        },
+        {
+          "n": 3,
+          "title": "Test Runner",
+          "brief": "Run hidden asserts against user code and report pass/fail."
+        },
+        {
+          "n": 4,
+          "title": "Progress Saver",
+          "brief": "Persist completion state in local storage."
+        },
+        {
+          "n": 5,
+          "title": "Code Sandbox",
+          "brief": "Run code in a fresh namespace each time."
+        },
+        {
+          "n": 6,
+          "title": "Quiz Grader",
+          "brief": "Grade multiple-choice answers in the browser."
+        },
+        {
+          "n": 7,
+          "title": "Snippet Library",
+          "brief": "Save and reload code snippets locally."
+        },
+        {
+          "n": 8,
+          "title": "Hint Unlocker",
+          "brief": "Reveal hints only after a real attempt."
+        },
+        {
+          "n": 9,
+          "title": "Timer Guard",
+          "brief": "Stop runaway code after a time limit."
+        },
+        {
+          "n": 10,
+          "title": "Markdown Lesson Loader",
+          "brief": "Render lesson text from a data file."
+        },
+        {
+          "n": 11,
+          "title": "Variable Inspector",
+          "brief": "Show variables defined after a run."
+        },
+        {
+          "n": 12,
+          "title": "Error Explainer",
+          "brief": "Map common errors to friendly messages."
+        },
+        {
+          "n": 13,
+          "title": "Mini Notebook",
+          "brief": "Multiple cells that run in sequence."
+        },
+        {
+          "n": 14,
+          "title": "Local Leaderboard",
+          "brief": "Track best scores across sessions locally."
+        },
+        {
+          "n": 15,
+          "title": "Offline Flashcards",
+          "brief": "Spaced-repetition cards stored locally."
+        },
+        {
+          "n": 16,
+          "title": "Code Diff Viewer",
+          "brief": "Compare a user's code to a reference."
+        },
+        {
+          "n": 17,
+          "title": "Auto-Save Editor",
+          "brief": "Preserve in-progress code across reloads."
+        },
+        {
+          "n": 18,
+          "title": "Step Tracer",
+          "brief": "Print values step by step for teaching."
+        },
+        {
+          "n": 19,
+          "title": "Challenge Player",
+          "brief": "Load and play a series of coding challenges."
+        },
+        {
+          "n": 20,
+          "title": "Theme Switcher",
+          "brief": "Persist a light/dark preference locally."
+        },
+        {
+          "n": 21,
+          "title": "Export Progress",
+          "brief": "Download progress as a JSON file."
+        },
+        {
+          "n": 22,
+          "title": "Mini Academy",
+          "brief": "Combine lessons, runner, tests, and progress into one app."
+        }
+      ],
+      "portfolio_deliverables": [
+        "Working in-browser tool",
+        "Pyodide integration notes",
+        "Local persistence demo",
+        "Test runner",
+        "Offline-first checklist"
+      ]
+    },
+    {
+      "id": "hero-machine_learning_hero",
+      "key": "machine_learning_hero",
+      "name": "Machine Learning Hero",
+      "icon": "🤖",
+      "color": "#B5790B",
+      "focus": "Apply scikit-learn end to end: train/test splits, regression, classification, clustering, pipelines, cross-validation, and honest evaluation.",
+      "layers": [
+        {
+          "name": "Base",
+          "summary": "Load data, split train/test, and train a first model.",
+          "skills": [
+            "datasets",
+            "train/test split",
+            "fit/predict",
+            "accuracy"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "summary": "Compare models, build pipelines, and cross-validate.",
+          "skills": [
+            "pipelines",
+            "cross-validation",
+            "feature scaling",
+            "model comparison"
+          ]
+        },
+        {
+          "name": "Professional",
+          "summary": "Evaluate honestly with proper metrics, a model card, and limitations.",
+          "skills": [
+            "precision/recall",
+            "confusion matrix",
+            "model card",
+            "leakage avoidance"
+          ]
+        }
+      ],
+      "applied_algorithms_lab": [
+        "Binary Search",
+        "Merge Sort",
+        "Fibonacci (Dynamic Programming)",
+        "Monte Carlo Pi",
+        "Two-Pointer Pair Sum",
+        "Top-K with a Heap"
+      ],
+      "project_packs": [
+        {
+          "name": "First Models",
+          "description": "Train and evaluate a single model on clean data."
+        },
+        {
+          "name": "Pipelines",
+          "description": "Reproducible preprocessing-plus-model workflows."
+        },
+        {
+          "name": "Evaluations",
+          "description": "Honest measurement and reporting of model quality."
+        }
+      ],
+      "final_projects": [
+        {
+          "n": 1,
+          "title": "Iris Classifier",
+          "brief": "Train and evaluate a classifier on a classic dataset."
+        },
+        {
+          "n": 2,
+          "title": "House Price Regression",
+          "brief": "Predict a continuous value and report error."
+        },
+        {
+          "n": 3,
+          "title": "Train/Test Split Demo",
+          "brief": "Show why evaluation needs unseen data."
+        },
+        {
+          "n": 4,
+          "title": "Spam vs Ham",
+          "brief": "Classify short texts into two categories."
+        },
+        {
+          "n": 5,
+          "title": "Customer Churn Predictor",
+          "brief": "Predict who is likely to leave."
+        },
+        {
+          "n": 6,
+          "title": "Digit Recognizer (small)",
+          "brief": "Classify small images of digits."
+        },
+        {
+          "n": 7,
+          "title": "Clustering Explorer",
+          "brief": "Group unlabelled points and inspect clusters."
+        },
+        {
+          "n": 8,
+          "title": "Feature Scaling Study",
+          "brief": "Show the effect of scaling on a model."
+        },
+        {
+          "n": 9,
+          "title": "Cross-Validation Harness",
+          "brief": "Estimate performance with k-fold CV."
+        },
+        {
+          "n": 10,
+          "title": "Model Comparison",
+          "brief": "Compare two models on the same task fairly."
+        },
+        {
+          "n": 11,
+          "title": "Confusion Matrix Reader",
+          "brief": "Compute and interpret a confusion matrix."
+        },
+        {
+          "n": 12,
+          "title": "Precision/Recall Report",
+          "brief": "Report beyond accuracy for imbalanced data."
+        },
+        {
+          "n": 13,
+          "title": "Pipeline Builder",
+          "brief": "Chain preprocessing and a model into one object."
+        },
+        {
+          "n": 14,
+          "title": "Overfitting Demo",
+          "brief": "Show train-vs-test gap as complexity grows."
+        },
+        {
+          "n": 15,
+          "title": "Baseline Beater",
+          "brief": "Beat a naive baseline and quantify the gain."
+        },
+        {
+          "n": 16,
+          "title": "Feature Importance",
+          "brief": "Rank which features drive predictions."
+        },
+        {
+          "n": 17,
+          "title": "Data Leakage Hunt",
+          "brief": "Find and fix a subtle leakage bug."
+        },
+        {
+          "n": 18,
+          "title": "Threshold Tuner",
+          "brief": "Pick a decision threshold for a goal."
+        },
+        {
+          "n": 19,
+          "title": "Regression Diagnostics",
+          "brief": "Plot residuals and check assumptions."
+        },
+        {
+          "n": 20,
+          "title": "Imbalanced Classes Fix",
+          "brief": "Handle skewed labels and re-evaluate."
+        },
+        {
+          "n": 21,
+          "title": "Model Card Writer",
+          "brief": "Document a model's data, metrics, and limits."
+        },
+        {
+          "n": 22,
+          "title": "End-to-End Mini Project",
+          "brief": "From raw data to evaluated model with a report."
+        }
+      ],
+      "portfolio_deliverables": [
+        "Trained model",
+        "Evaluation report with proper metrics",
+        "Model card",
+        "Reproducible pipeline",
+        "Limitations and risks section"
+      ]
+    },
+    {
+      "id": "hero-modern_future_ai_hero",
+      "key": "modern_future_ai_hero",
+      "name": "Modern & Future AI Hero",
+      "icon": "✨",
+      "color": "#4F46E5",
+      "focus": "Work with LLMs and modern AI patterns: prompting, embeddings, vector search, retrieval-augmented generation, tool use, agents, evaluation, and guardrails.",
+      "layers": [
+        {
+          "name": "Base",
+          "summary": "Prompt effectively and parse model output reliably.",
+          "skills": [
+            "prompting",
+            "structured output",
+            "parsing responses",
+            "few-shot examples"
+          ]
+        },
+        {
+          "name": "Advanced",
+          "summary": "Use embeddings and vector search to ground answers (RAG).",
+          "skills": [
+            "embeddings",
+            "vector search",
+            "chunking",
+            "retrieval"
+          ]
+        },
+        {
+          "name": "Professional",
+          "summary": "Add tool use, agent loops, evaluation, and guardrails responsibly.",
+          "skills": [
+            "tool use",
+            "agent loops",
+            "evaluation",
+            "guardrails"
+          ]
+        }
+      ],
+      "applied_algorithms_lab": [
+        "Frequency Count",
+        "Two Sum (Hashing)",
+        "Power by Squaring (Divide & Conquer)",
+        "Monte Carlo Pi",
+        "Breadth-First Search"
+      ],
+      "project_packs": [
+        {
+          "name": "Prompt Kits",
+          "description": "Reusable prompts that produce reliable, parseable output."
+        },
+        {
+          "name": "Retrieval Apps",
+          "description": "Systems that ground answers in your own documents."
+        },
+        {
+          "name": "Agentic Tools",
+          "description": "Small agents that plan, use tools, and check themselves."
+        }
+      ],
+      "final_projects": [
+        {
+          "n": 1,
+          "title": "Structured Extractor",
+          "brief": "Prompt a model to return clean JSON from messy text."
+        },
+        {
+          "n": 2,
+          "title": "Few-Shot Classifier",
+          "brief": "Classify text using in-prompt examples."
+        },
+        {
+          "n": 3,
+          "title": "Output Parser",
+          "brief": "Robustly parse and validate model responses."
+        },
+        {
+          "n": 4,
+          "title": "Embedding Similarity",
+          "brief": "Rank texts by semantic closeness."
+        },
+        {
+          "n": 5,
+          "title": "Tiny Vector Store",
+          "brief": "Store and query embeddings by nearest neighbour."
+        },
+        {
+          "n": 6,
+          "title": "Document Chunker",
+          "brief": "Split documents into retrieval-friendly chunks."
+        },
+        {
+          "n": 7,
+          "title": "Mini RAG",
+          "brief": "Answer questions grounded in a small document set."
+        },
+        {
+          "n": 8,
+          "title": "Citation Adder",
+          "brief": "Attach sources to a generated answer."
+        },
+        {
+          "n": 9,
+          "title": "Prompt A/B Tester",
+          "brief": "Compare two prompts on the same task."
+        },
+        {
+          "n": 10,
+          "title": "Tool-Calling Stub",
+          "brief": "Let a model request a calculator tool."
+        },
+        {
+          "n": 11,
+          "title": "Agent Loop",
+          "brief": "Plan, act, observe, and repeat to a goal."
+        },
+        {
+          "n": 12,
+          "title": "Self-Check Critic",
+          "brief": "Have the model review and correct its own draft."
+        },
+        {
+          "n": 13,
+          "title": "Guardrail Filter",
+          "brief": "Block disallowed requests before they run."
+        },
+        {
+          "n": 14,
+          "title": "Eval Harness",
+          "brief": "Score outputs against expected answers."
+        },
+        {
+          "n": 15,
+          "title": "Summariser with Limits",
+          "brief": "Summarise within strict length and faithfulness rules."
+        },
+        {
+          "n": 16,
+          "title": "FAQ Bot",
+          "brief": "Answer from a fixed FAQ with graceful fallbacks."
+        },
+        {
+          "n": 17,
+          "title": "Intent Router",
+          "brief": "Route a request to the right handler."
+        },
+        {
+          "n": 18,
+          "title": "Multistep Planner",
+          "brief": "Break a goal into ordered subtasks."
+        },
+        {
+          "n": 19,
+          "title": "Hallucination Detector",
+          "brief": "Flag claims unsupported by the source."
+        },
+        {
+          "n": 20,
+          "title": "Token Budgeter",
+          "brief": "Trim context to fit a budget sensibly."
+        },
+        {
+          "n": 21,
+          "title": "Prompt Library",
+          "brief": "A documented, reusable prompt collection."
+        },
+        {
+          "n": 22,
+          "title": "End-to-End RAG Mini App",
+          "brief": "Ingest, retrieve, answer, and cite over your own data."
+        }
+      ],
+      "portfolio_deliverables": [
+        "Working AI tool",
+        "Prompt and retrieval documentation",
+        "Evaluation report",
+        "Guardrails description",
+        "Risk and limitations section"
+      ]
+    }
+  ]
+}

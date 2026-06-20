@@ -1,0 +1,186 @@
+{
+  "module": "variables_types",
+  "module_number": 2,
+  "module_title": "Variables and Basic Types",
+  "module_overview": "Programs remember things using variables — named boxes that hold values. You learn to create them, store numbers and text, tell the basic types apart, and convert between them. By the end you can store a value, change it, do arithmetic, and check what type you are holding.",
+  "lessons": [
+    {
+      "id": "core-02-variables-001",
+      "module": "variables_types", "module_number": 2, "lesson_number": 1,
+      "title": "Creating your first variable",
+      "level": "beginner", "estimated_minutes": 12, "source_refs": ["Python Tutorial"],
+      "render_mode": "coding", "show_code_editor": true, "show_output_console": true, "show_tests_panel": true,
+      "learning_goals": ["Store a value in a named variable.", "Read a variable back by using its name.", "Print a variable's value."],
+      "concept_explanation": "A variable is a name that points at a value. You create one with name = value: the name on the left, an equals sign, and the value on the right. After that, writing the name anywhere gives you back the value. The equals sign here does not mean 'is equal to' as in maths — it means 'store the value on the right into the name on the left.'",
+      "why_it_matters": "Without variables a program forgets everything the instant it computes it. Variables are how a program holds onto a result so it can use it again later.",
+      "guided_example": {"enabled": true, "description": "Store a number in 'age', then print it.", "code": "age = 30\nprint(age)", "expected_output": "30"},
+      "exercise": {
+        "id": "core-02-variables-001-ex", "type": "coding",
+        "instructions": "Create a variable named city holding the text \"Rome\", then print it.",
+        "starter_code": "# Create city and print it\n",
+        "expected_behavior": "Prints Rome.",
+        "visible_tests": [{"type": "stdout_contains", "value": "Rome"}],
+        "hidden_tests": [{"type": "source_contains", "value": "city"}]
+      },
+      "hints": [
+        "A variable is made with name = value. What name does the task ask for, and what value?",
+        "Text values go inside quotes: \"Rome\". The variable name does not.",
+        "Write city = \"Rome\" on one line, then print(city) on the next.",
+        "The two lines are: city = \"Rome\" and print(city)."
+      ],
+      "common_mistakes": ["Printing the word \"city\" in quotes instead of the variable city.", "Forgetting the quotes around Rome, causing a NameError."],
+      "practice_set": [
+        {"type": "modify_value", "prompt": "Change city to \"Milan\" and print it again."},
+        {"type": "complete_code", "prompt": "Add a second variable country = \"Italy\" and print both on separate lines."},
+        {"type": "predict_output", "prompt": "Predict the output of: x = 5; print(x)."}
+      ],
+      "debug_task": {"type": "not_applicable", "reason": "Introductory coding lesson; debugging is practised later."},
+      "extension_challenge": "Create three variables describing yourself (name, age, city) and print each on its own line.",
+      "completion_criteria": ["Output contains Rome", "Source defines city"]
+    },
+    {
+      "id": "core-02-variables-002",
+      "module": "variables_types", "module_number": 2, "lesson_number": 2,
+      "title": "Numbers: integers and floats",
+      "level": "beginner", "estimated_minutes": 13, "source_refs": ["Python Tutorial", "Python Data Structures"],
+      "render_mode": "coding", "show_code_editor": true, "show_output_console": true, "show_tests_panel": true,
+      "learning_goals": ["Tell integers from floats.", "Do basic arithmetic with + - * /.", "Know that division always gives a float."],
+      "concept_explanation": "Python has two everyday number types. An integer (int) is a whole number like 7 or -3. A float is a number with a decimal point like 3.14 or 2.0. You can add (+), subtract (-), multiply (*) and divide (/). Division with / always produces a float, even 6 / 2 gives 3.0, because the result might not be whole.",
+      "why_it_matters": "Knowing the result of / is a float explains a surprise beginners hit constantly: why 10 / 2 prints 5.0 and not 5. It is not a bug — it is the rule.",
+      "guided_example": {"enabled": true, "description": "Mixing arithmetic and seeing the float result of division.", "code": "print(3 + 4)\nprint(10 / 2)", "expected_output": "7\n5.0"},
+      "exercise": {
+        "id": "core-02-variables-002-ex", "type": "coding",
+        "instructions": "Compute the total of 12 + 8 and print it, then on a second line print the result of 20 / 4.",
+        "starter_code": "# print 12 + 8, then 20 / 4\n",
+        "expected_behavior": "Prints 20 then 5.0.",
+        "visible_tests": [{"type": "stdout_lines_equal", "value": ["20", "5.0"]}],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Two separate print statements give two lines. What goes inside each?",
+        "Addition of two integers stays an integer. Division with / becomes a float.",
+        "First line: print(12 + 8). Second line: print(20 / 4).",
+        "Expect 20 then 5.0 — the .0 appears because / always returns a float."
+      ],
+      "common_mistakes": ["Expecting 20 / 4 to print 5 instead of 5.0.", "Writing the numbers in quotes, which would concatenate text instead of adding."],
+      "practice_set": [
+        {"type": "predict_output", "prompt": "Predict: print(7 * 3) and print(9 / 2)."},
+        {"type": "modify_value", "prompt": "Change the addition to a subtraction and predict the new first line."},
+        {"type": "complete_code", "prompt": "Add a line printing 2 * 2 * 2."}
+      ],
+      "debug_task": {"type": "not_applicable", "reason": "Conceptual arithmetic lesson."},
+      "extension_challenge": "Print the average of 10, 20 and 30 by adding them and dividing by 3.",
+      "completion_criteria": ["Output lines equal 20 and 5.0"]
+    },
+    {
+      "id": "core-02-variables-003",
+      "module": "variables_types", "module_number": 2, "lesson_number": 3,
+      "title": "Checking a value's type",
+      "level": "beginner", "estimated_minutes": 11, "source_refs": ["Python Tutorial"],
+      "render_mode": "coding", "show_code_editor": true, "show_output_console": true, "show_tests_panel": true,
+      "learning_goals": ["Use type() to inspect a value.", "Recognise the names int, float, str.", "Connect a value's look to its type."],
+      "concept_explanation": "When you are unsure what kind of value you have, type() tells you. type(7) reports int, type(3.14) reports float, type(\"hi\") reports str (string). Printing type(x) is the fastest way to settle a confusion about why an operation behaves the way it does.",
+      "why_it_matters": "Most beginner bugs are type confusions — adding a string to a number, or dividing text. type() turns a mystery into a one-line check.",
+      "guided_example": {"enabled": true, "description": "Inspecting three different values.", "code": "print(type(7))\nprint(type(3.14))\nprint(type(\"hi\"))", "expected_output": "<class 'int'>\n<class 'float'>\n<class 'str'>"},
+      "exercise": {
+        "id": "core-02-variables-003-ex", "type": "coding",
+        "instructions": "Create a variable score = 95 and print its type using type().",
+        "starter_code": "score = 95\n# print the type of score\n",
+        "expected_behavior": "Prints <class 'int'>.",
+        "visible_tests": [{"type": "stdout_contains", "value": "int"}],
+        "hidden_tests": [{"type": "source_contains", "value": "type("}]
+      },
+      "hints": [
+        "type() takes the value or variable in its parentheses and reports the kind.",
+        "You want type(score), and you want to print it.",
+        "Write print(type(score)).",
+        "Since 95 is a whole number, the output includes the word int."
+      ],
+      "common_mistakes": ["Writing type score without parentheses.", "Expecting just 'int' rather than the full <class 'int'> wrapper."],
+      "practice_set": [
+        {"type": "predict_output", "prompt": "Predict type of 95.0 versus 95."},
+        {"type": "modify_value", "prompt": "Change score to 95.5 and check how the type changes."},
+        {"type": "complete_code", "prompt": "Add a string variable and print its type too."}
+      ],
+      "debug_task": {"type": "not_applicable", "reason": "Inspection lesson."},
+      "extension_challenge": "Print the types of 0, -4, 2.0 and \"0\" and note which two look numeric but are not the same type.",
+      "completion_criteria": ["Output contains int", "Source uses type()"]
+    },
+    {
+      "id": "core-02-variables-004",
+      "module": "variables_types", "module_number": 2, "lesson_number": 4,
+      "title": "Converting between types",
+      "level": "beginner", "estimated_minutes": 14, "source_refs": ["Python Tutorial"],
+      "render_mode": "coding", "show_code_editor": true, "show_output_console": true, "show_tests_panel": true,
+      "learning_goals": ["Convert text to a number with int() or float().", "Convert a number to text with str().", "Know why conversion is needed before arithmetic on input."],
+      "concept_explanation": "Values often arrive as text even when they look like numbers — for example \"5\". You cannot do maths on text, so you convert: int(\"5\") becomes 5, float(\"2.5\") becomes 2.5, and str(5) becomes \"5\". Convert to a number before calculating, and to a string before joining with other text.",
+      "why_it_matters": "User input always arrives as text. Forgetting to convert is the single most common reason a beginner's calculator program crashes or concatenates instead of adding.",
+      "guided_example": {"enabled": true, "description": "Turning text into a number, then adding.", "code": "x = int(\"5\")\nprint(x + 1)", "expected_output": "6"},
+      "exercise": {
+        "id": "core-02-variables-004-ex", "type": "coding",
+        "instructions": "The variable text holds \"42\". Convert it to an integer and print the result of adding 8.",
+        "starter_code": "text = \"42\"\n# convert and add 8, then print\n",
+        "expected_behavior": "Prints 50.",
+        "visible_tests": [{"type": "stdout_contains", "value": "50"}],
+        "hidden_tests": [{"type": "source_contains", "value": "int("}]
+      },
+      "hints": [
+        "Adding 8 to text directly will fail, because text is a string. What has to happen first?",
+        "int(text) turns \"42\" into the number 42.",
+        "Write print(int(text) + 8).",
+        "42 + 8 is 50 — but only after int() converts the text."
+      ],
+      "common_mistakes": ["Adding 8 to the string \"42\" and getting a TypeError.", "Converting with str() instead of int(), which keeps it as text."],
+      "practice_set": [
+        {"type": "fix_bug", "prompt": "Fix this so it prints 15: print(\"10\" + 5)."},
+        {"type": "predict_output", "prompt": "Predict: print(str(7) + \"!\")."},
+        {"type": "modify_value", "prompt": "Change text to \"3.5\" and convert with float() instead."}
+      ],
+      "debug_task": {
+        "id": "core-02-variables-004-debug", "title": "Fix the text-plus-number error",
+        "broken_code": "age = \"20\"\nprint(age + 1)",
+        "goal": "Convert age to an integer so the addition works and prints 21.",
+        "tests": [{"type": "stdout_contains", "value": "21"}],
+        "debugging_prompts": ["Run it and read the error — what types is it refusing to add?", "age is a string. Wrap it in int() before adding.", "Try print(int(age) + 1)."]
+      },
+      "extension_challenge": "Take \"7\" and \"8\" as strings, convert both, and print their sum and also their text concatenation, noting the difference.",
+      "completion_criteria": ["Output contains 50", "Source uses int()"]
+    },
+    {
+      "id": "core-02-variables-005",
+      "module": "variables_types", "module_number": 2, "lesson_number": 5,
+      "title": "Quiz: types and conversions",
+      "level": "beginner", "estimated_minutes": 8, "source_refs": [],
+      "render_mode": "quiz", "show_code_editor": false, "show_output_console": false, "show_tests_panel": false,
+      "learning_goals": ["Match values to their types.", "Predict the result type of an operation."],
+      "concept_explanation": "A quick check of what you have learned: which values are ints, which are floats, which are strings, and what division produces.",
+      "why_it_matters": "Reading a value and instantly knowing its type is a skill you will use in every program from here on.",
+      "guided_example": {"enabled": false, "description": "", "code": "", "expected_output": ""},
+      "exercise": {
+        "id": "core-02-variables-005-ex", "type": "quiz",
+        "instructions": "Select every statement that is TRUE.",
+        "starter_code": "", "expected_behavior": "True statements selected; false ones not.",
+        "options": [
+          {"id": "a", "text": "10 / 2 produces a float (5.0)", "correct": true},
+          {"id": "b", "text": "\"5\" is a string, not a number", "correct": true},
+          {"id": "c", "text": "int(\"5\") produces the number 5", "correct": true},
+          {"id": "d", "text": "3 + 4 produces a float", "correct": false},
+          {"id": "e", "text": "type(\"hi\") reports int", "correct": false}
+        ],
+        "visible_tests": [{"type": "quiz_multi", "value": ["a", "b", "c"]}, {"type": "quiz_no_extra_wrong_answers"}],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate rules from this module; two contradict them.",
+        "Recall: / always gives a float; quotes make a string; int() converts text to a whole number.",
+        "a, b and c match the rules. d and e are false: 3+4 stays int, and \"hi\" is a str.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": ["Thinking all arithmetic yields floats — only / does.", "Believing quotes around digits still make a number."],
+      "practice_set": [{"type": "classify", "prompt": "Label each as int, float or str: 8, 8.0, \"8\", -2, \"hello\"."}],
+      "debug_task": {"type": "not_applicable", "reason": "Conceptual quiz."},
+      "extension_challenge": "Write down one operation that turns a string into an int, and one that turns an int into a string.",
+      "completion_criteria": ["Statements a, b, c selected", "No false statement selected"]
+    }
+  ]
+}

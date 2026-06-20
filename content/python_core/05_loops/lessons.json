@@ -1,0 +1,442 @@
+{
+  "module": "loops",
+  "module_number": 5,
+  "module_title": "Loops",
+  "module_overview": "Repetition is where programs save real effort. You learn the for loop and range, iterating over lists, the accumulator pattern for totals and counts, and while loops with safe stopping conditions. By the end you can process a whole collection and compute results from it.",
+  "lessons": [
+    {
+      "id": "core-05-loops-001",
+      "module": "loops",
+      "module_number": 5,
+      "lesson_number": 1,
+      "title": "Repeating with for",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Loop over a range of numbers.",
+        "Use the loop variable inside the body.",
+        "Know range(n) goes 0 to n-1."
+      ],
+      "concept_explanation": "A for loop repeats code for each item in a sequence. for i in range(5): runs its indented body five times, with i taking the values 0, 1, 2, 3, 4 in turn. range(n) starts at 0 and stops before n, so range(5) gives five numbers but never reaches 5.",
+      "why_it_matters": "Doing something many times without copying code is the core power of programming. The for loop is how you express 'repeat'.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Counting from 0 to 4.",
+        "code": "for i in range(5):\n    print(i)",
+        "expected_output": "0\n1\n2\n3\n4"
+      },
+      "exercise": {
+        "id": "core-05-loops-001-ex",
+        "type": "coding",
+        "instructions": "Print the numbers 0, 1, 2 each on its own line using a for loop and range.",
+        "starter_code": "# loop printing 0,1,2\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_lines_equal",
+            "value": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "for"
+          }
+        ]
+      },
+      "hints": [
+        "range(n) produces 0 up to n-1. What n gives exactly 0,1,2?",
+        "range(3) yields 0,1,2. Loop over it and print each.",
+        "Write for i in range(3): then on the next indented line print(i).",
+        "Use for i in range(3):\\n    print(i)."
+      ],
+      "common_mistakes": [
+        "Using range(2), which stops at 1.",
+        "Forgetting to indent the print under for."
+      ],
+      "practice_set": [
+        {
+          "type": "modify_value",
+          "prompt": "Change range to print 0..4."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "How many lines does range(10) print?"
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Print each number doubled."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Print the squares of 0 through 4 (i*i) using a loop.",
+      "completion_criteria": [
+        "Output lines equal 0,1,2",
+        "Source uses for"
+      ]
+    },
+    {
+      "id": "core-05-loops-002",
+      "module": "loops",
+      "module_number": 5,
+      "lesson_number": 2,
+      "title": "Looping over a list",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Iterate items directly.",
+        "Use the item variable in the body.",
+        "Prefer item iteration over indexing."
+      ],
+      "concept_explanation": "A for loop can walk through a list directly: for fruit in fruits: gives you each element in turn, no numbers needed. This reads naturally — 'for each fruit in fruits' — and is the Pythonic way to process a collection.",
+      "why_it_matters": "Most real loops process a collection of things — orders, rows, files — not a count. Iterating items directly is what you will write most often.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Printing each name.",
+        "code": "names = [\"Ann\",\"Bo\",\"Cy\"]\nfor n in names:\n    print(n)",
+        "expected_output": "Ann\nBo\nCy"
+      },
+      "exercise": {
+        "id": "core-05-loops-002-ex",
+        "type": "coding",
+        "instructions": "The list colors holds [\"red\",\"green\",\"blue\"]. Print each color on its own line.",
+        "starter_code": "colors = [\"red\",\"green\",\"blue\"]\n# loop and print each\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_lines_equal",
+            "value": [
+              "red",
+              "green",
+              "blue"
+            ]
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "for"
+          }
+        ]
+      },
+      "hints": [
+        "You can loop over the list itself, no range needed.",
+        "for c in colors: gives each color in turn.",
+        "Write for c in colors: then print(c).",
+        "Use for c in colors:\\n    print(c)."
+      ],
+      "common_mistakes": [
+        "Looping over range(len(colors)) unnecessarily.",
+        "Printing the whole list instead of each item."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Print each color uppercased."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "Order of output for the given list?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Add a fourth color and rerun."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Loop over a list of prices and print each with a currency symbol.",
+      "completion_criteria": [
+        "Output lines equal red,green,blue",
+        "Source uses for"
+      ]
+    },
+    {
+      "id": "core-05-loops-003",
+      "module": "loops",
+      "module_number": 5,
+      "lesson_number": 3,
+      "title": "Accumulating a total",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Keep a running total in a variable.",
+        "Add to it inside the loop.",
+        "Print the result after the loop."
+      ],
+      "concept_explanation": "To sum values, start a variable at 0 before the loop, then add each item to it inside the loop: total = total + n, often written total += n. After the loop finishes, total holds the sum. This accumulator pattern works for sums, counts, and building strings.",
+      "why_it_matters": "Totals, counts, and averages all use this one pattern. Once you see it, a huge range of problems becomes the same shape.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Summing a list.",
+        "code": "nums = [2,4,6]\ntotal = 0\nfor n in nums:\n    total += n\nprint(total)",
+        "expected_output": "12"
+      },
+      "exercise": {
+        "id": "core-05-loops-003-ex",
+        "type": "coding",
+        "instructions": "Sum the numbers in scores and print the total.",
+        "starter_code": "scores = [10,20,30]\n# accumulate and print the total\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "60"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "for"
+          }
+        ]
+      },
+      "hints": [
+        "Start a total at 0 before the loop begins.",
+        "Inside the loop, add each score to total with total += score.",
+        "total = 0; for s in scores: total += s; then print(total).",
+        "10+20+30 is 60 once accumulated."
+      ],
+      "common_mistakes": [
+        "Resetting total to 0 inside the loop, wiping it each pass.",
+        "Printing inside the loop instead of after."
+      ],
+      "practice_set": [
+        {
+          "type": "modify_value",
+          "prompt": "Add a number and recompute."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Also count how many numbers there were."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What if scores is empty?"
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Compute the average: sum the list, then divide by its length.",
+      "completion_criteria": [
+        "Output contains 60",
+        "Source uses for"
+      ]
+    },
+    {
+      "id": "core-05-loops-004",
+      "module": "loops",
+      "module_number": 5,
+      "lesson_number": 4,
+      "title": "while loops",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Repeat while a condition holds.",
+        "Change the condition inside the loop.",
+        "Avoid loops that never stop."
+      ],
+      "concept_explanation": "A while loop repeats as long as its condition stays true. You must change something inside the loop so the condition eventually becomes false — otherwise it runs forever. A common shape is a counter: start at 0, loop while it is below a limit, and increase it each pass.",
+      "why_it_matters": "When you do not know in advance how many repeats you need — wait for input, retry until success — while is the right tool. Knowing how to stop it is essential.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Counting up with while.",
+        "code": "i = 0\nwhile i < 3:\n    print(i)\n    i += 1",
+        "expected_output": "0\n1\n2"
+      },
+      "exercise": {
+        "id": "core-05-loops-004-ex",
+        "type": "coding",
+        "instructions": "Use a while loop to print 1, 2, 3 (start at 1, stop after 3).",
+        "starter_code": "i = 1\n# while loop printing 1,2,3\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_lines_equal",
+            "value": [
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "while"
+          }
+        ]
+      },
+      "hints": [
+        "Loop while i is at most 3, and increase i each pass.",
+        "Condition i <= 3; print i; then i += 1.",
+        "while i <= 3: print(i); i += 1.",
+        "Start at 1, print, increment — stops after printing 3."
+      ],
+      "common_mistakes": [
+        "Forgetting i += 1, causing an infinite loop.",
+        "Using < 3 instead of <= 3, missing the 3."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "What happens if you remove i += 1?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Count down from 3 to 1 instead."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Stop the loop early with break when i is 2."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Use while to keep halving a number until it drops below 1, printing each step.",
+      "completion_criteria": [
+        "Output lines equal 1,2,3",
+        "Source uses while"
+      ]
+    },
+    {
+      "id": "core-05-loops-005",
+      "module": "loops",
+      "module_number": 5,
+      "lesson_number": 5,
+      "title": "Quiz: loops",
+      "level": "beginner",
+      "estimated_minutes": 7,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Predict loop output.",
+        "Choose for vs while."
+      ],
+      "concept_explanation": "A check on ranges, iteration, and accumulation.",
+      "why_it_matters": "Loops are everywhere — this confirms you can predict what they do.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-05-loops-005-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "range(3) yields 0, 1, 2",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "A while loop needs its condition to eventually become false",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "You can loop directly over a list's items",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "range(5) includes the number 5",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "An accumulator should be reset inside the loop",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate the rules; two contradict them.",
+        "Recall: range stops before n, while must change its condition, accumulators start before the loop.",
+        "a, b, c are correct. d (range excludes n) and e (reset goes before the loop) are false.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Thinking range(n) includes n.",
+        "Resetting an accumulator each pass."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "How many times does for i in range(0) run?"
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "Write the smallest range call that prints exactly four numbers.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "module": "first_programs",
+  "module_number": 1,
+  "module_title": "First Python Programs",
+  "module_overview": "Now you write Python. You meet the workbench, run your first real program, learn what print actually does, fix a classic beginner bug, and combine several lines into one small working script. Every coding lesson here runs true Python in your browser — the output you see is the output Python produced. By the end you can write, run, and debug a short program with confidence.",
+  "lessons": [
+    {
+      "id": "core-01-first-programs-001",
+      "module": "first_programs",
+      "module_number": 1,
+      "lesson_number": 1,
+      "title": "Your first running program",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": ["Python Tutorial"],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Run Python code in the browser and see real output.",
+        "Use print() to display a line of text.",
+        "Recognise that text to be printed goes inside quotes."
+      ],
+      "concept_explanation": "print() is the command that shows text on the screen. You write the word print, an opening parenthesis, your text wrapped in quotes, and a closing parenthesis. The quotes tell Python 'treat everything between us as literal text, not as a command.' When you run it, Python reads the line and displays exactly what was inside the quotes. That is your first program: one instruction, one visible result.",
+      "why_it_matters": "Seeing your own line of text appear is the moment code stops being abstract. Every program you ever write will, at some point, show a result — and print is how it talks back to you.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Run this exactly as written. Press Run and watch the console below the editor.",
+        "code": "print(\"I am running Python\")",
+        "expected_output": "I am running Python"
+      },
+      "exercise": {
+        "id": "core-01-first-programs-001-ex",
+        "type": "coding",
+        "instructions": "Make the program print the exact phrase: I am running Python. The starter line is already there — run it, confirm the output, then submit.",
+        "starter_code": "print(\"I am running Python\")",
+        "expected_behavior": "Program prints the line 'I am running Python' to the console.",
+        "visible_tests": [
+          { "type": "stdout_contains", "value": "I am running Python" }
+        ],
+        "hidden_tests": [
+          { "type": "stdout_not_empty" }
+        ]
+      },
+      "hints": [
+        "The output test checks for an exact phrase. Read what is inside the quotes character by character.",
+        "Keep capitalisation and spacing exactly as written: a capital I, lowercase 'am running', capital P in Python.",
+        "If nothing prints, make sure the line starts with print and the text sits inside a matching pair of quotes.",
+        "The working line is: print(\"I am running Python\") — quotes around the text, parentheses around the quotes."
+      ],
+      "common_mistakes": [
+        "Forgetting the quotes, so Python treats the words as commands and raises a NameError.",
+        "Changing the capitalisation or spacing so the exact-phrase test fails.",
+        "Leaving out one parenthesis, causing a SyntaxError."
+      ],
+      "practice_set": [
+        { "type": "complete_code", "prompt": "Below the first line, add a second print that displays your first name. Run it and read both lines." },
+        { "type": "predict_output", "prompt": "Before running print(\"Python\") then print(\"rocks\"), write the two lines of output you expect, then check." },
+        { "type": "modify_value", "prompt": "Change the printed phrase to 'I wrote my first program' and confirm the new output." }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "Debugging is the focus of lesson 1.4; this lesson keeps the path clear for a first successful run." },
+      "extension_challenge": "Add a third print that shows today's date as text you type yourself, e.g. print(\"Today is Monday\"). Run all three lines and read the output top to bottom.",
+      "completion_criteria": ["Console output contains 'I am running Python'", "Output is not empty"]
+    },
+    {
+      "id": "core-01-first-programs-002",
+      "module": "first_programs",
+      "module_number": 1,
+      "lesson_number": 2,
+      "title": "How the workbench works",
+      "level": "beginner",
+      "estimated_minutes": 7,
+      "source_refs": [],
+      "render_mode": "reading",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Name the four workbench controls: Run, Submit, Reset, hints.",
+        "Tell the difference between Run (just see output) and Submit (check against tests).",
+        "Know that Reset restores the original starter code."
+      ],
+      "concept_explanation": "The workbench has four controls. Run executes your code and shows whatever it prints in the console — it does not judge you, it just runs. Submit runs your code and then checks it against the lesson's tests, turning each one green or red. Reset throws away your changes and brings back the original starter code, which is your safety net when an experiment goes sideways. Hints sit locked until your first Run or Submit. Run as often as you like; Submit when you think it is right; Reset when you want a clean slate.",
+      "why_it_matters": "Mixing up Run and Submit is the most common early confusion. Once you know Run is for seeing and Submit is for checking, you will experiment freely without fear of 'failing' a test you were not ready for.",
+      "guided_example": { "enabled": false, "description": "", "code": "", "expected_output": "" },
+      "exercise": {
+        "id": "core-01-first-programs-002-ex",
+        "type": "quiz",
+        "instructions": "What is the difference between Run and Submit? Choose the single best answer.",
+        "starter_code": "",
+        "expected_behavior": "Correct single choice selected.",
+        "options": [
+          { "id": "a", "text": "Run only shows output; Submit also checks your code against the tests", "correct": true },
+          { "id": "b", "text": "Run checks the tests; Submit only shows output", "correct": false },
+          { "id": "c", "text": "They are identical buttons with different colours", "correct": false },
+          { "id": "d", "text": "Run deletes your code; Submit saves it", "correct": false }
+        ],
+        "visible_tests": [
+          { "type": "quiz_multi", "value": ["a"] }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "One button is for seeing what happens; the other is for checking whether it is correct. Which is which?",
+        "The lesson said Run just executes and Submit runs-then-checks against tests.",
+        "Two options swap the roles or claim the buttons are the same. The right one keeps Run for output and Submit for checking.",
+        "Choose a: Run shows output, Submit additionally checks your code against the tests."
+      ],
+      "common_mistakes": [
+        "Pressing Submit repeatedly to 'see the output' when Run is the button for that.",
+        "Fearing Reset because of thinking it deletes progress — it only restores starter code for the current exercise."
+      ],
+      "practice_set": [
+        { "type": "scenario_choice", "prompt": "You want to quickly see what your code prints, without grading. Run or Submit?" },
+        { "type": "scenario_choice", "prompt": "Your edits made things worse and you want the original code back. Which control?" }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "This lesson is conceptual; no code editor or broken-code block should be shown." },
+      "extension_challenge": "From memory, write what each of the four controls does in one short line each, then check against the explanation.",
+      "completion_criteria": ["Answer a selected"]
+    },
+    {
+      "id": "core-01-first-programs-003",
+      "module": "first_programs",
+      "module_number": 1,
+      "lesson_number": 3,
+      "title": "Printing more than one line",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": ["Python Tutorial"],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Use several print() statements in sequence.",
+        "Predict that each print produces its own line.",
+        "Read multi-line output and match it to the code that made it."
+      ],
+      "concept_explanation": "Python runs your lines top to bottom, one after another. Each print() puts its text on its own line, then moves down. So three print statements make three lines of output, in the same order you wrote them. There is no magic in the ordering — the program is just a list of instructions, followed in sequence. Change the order of the lines and the output order changes to match.",
+      "why_it_matters": "Sequence is the backbone of every program. Before loops or conditions exist, code is simply 'do this, then this, then this' — and seeing that order play out in the console is how the idea becomes concrete.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Three print lines produce three output lines, in order. Run it and match each line of output to its line of code.",
+        "code": "print(\"Line one\")\nprint(\"Line two\")\nprint(\"Line three\")",
+        "expected_output": "Line one\nLine two\nLine three"
+      },
+      "exercise": {
+        "id": "core-01-first-programs-003-ex",
+        "type": "coding",
+        "instructions": "Write a program that prints these three lines, in this exact order: Ready, Set, Go. One print statement per line.",
+        "starter_code": "# Print Ready, then Set, then Go — one print each\n",
+        "expected_behavior": "Console shows three lines: Ready, then Set, then Go.",
+        "visible_tests": [
+          { "type": "stdout_lines_equal", "value": ["Ready", "Set", "Go"] }
+        ],
+        "hidden_tests": [
+          { "type": "source_contains", "value": "print" }
+        ]
+      },
+      "hints": [
+        "Three separate lines of output come from three separate print statements, written in the order you want them to appear.",
+        "The test checks the lines in order: Ready first, Set second, Go third. Match that sequence in your code.",
+        "Write three lines, each like print(\"Ready\"), changing the word inside the quotes for each.",
+        "The solution is three lines: print(\"Ready\") then print(\"Set\") then print(\"Go\")."
+      ],
+      "common_mistakes": [
+        "Putting all three words in one print, producing a single line instead of three.",
+        "Writing the words out of order so the line-by-line test fails.",
+        "Adding extra spaces or punctuation inside the quotes that the test does not expect."
+      ],
+      "practice_set": [
+        { "type": "predict_output", "prompt": "Before running, write the output of print(\"A\") then print(\"B\") then print(\"A\"). How many lines, in what order?" },
+        { "type": "modify_value", "prompt": "Swap the first and last print lines and predict, then confirm, the new output order." },
+        { "type": "complete_code", "prompt": "Add a fourth line that prints 'Stop' so the output reads Ready, Set, Go, Stop." }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "A dedicated debug task is the focus of the next lesson." },
+      "extension_challenge": "Print a tiny three-line shape using text, for example three lines of '*', '**', '***'. Run it and check the staircase appears.",
+      "completion_criteria": ["Output lines equal exactly: Ready, Set, Go", "Source uses print"]
+    },
+    {
+      "id": "core-01-first-programs-004",
+      "module": "first_programs",
+      "module_number": 1,
+      "lesson_number": 4,
+      "title": "Fix the broken print",
+      "level": "beginner",
+      "estimated_minutes": 10,
+      "source_refs": ["Python Errors and Exceptions"],
+      "render_mode": "debug",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Read a SyntaxError and locate the missing piece.",
+        "Fix a classic unclosed-parenthesis bug.",
+        "Confirm a fix by re-running and reading the output."
+      ],
+      "concept_explanation": "The most common first bug is a print statement that opens a parenthesis but never closes it. Python reads to the end of the line still waiting for the ')' and raises a SyntaxError saying a parenthesis was never closed. The fix is almost always one character: add the missing ')' at the end. The skill here is not memorising the fix but reading the error, going to the line it names, and spotting what is unbalanced.",
+      "why_it_matters": "You will close thousands of parentheses in your life and forget some of them. Learning to read the error and fix it in seconds — instead of staring blankly — is one of the highest-value habits in all of programming.",
+      "guided_example": {
+        "enabled": true,
+        "description": "This is the broken line you will fix in the editor. Run it first to see the SyntaxError, then add the missing piece.",
+        "code": "print(\"I am running Python\"",
+        "expected_output": "SyntaxError: '(' was never closed"
+      },
+      "exercise": {
+        "id": "core-01-first-programs-004-ex",
+        "type": "fix_bug",
+        "instructions": "The starter code is broken — it is missing its closing parenthesis. Run it to see the error, fix the smallest thing possible, and make it print: I am running Python.",
+        "starter_code": "print(\"I am running Python\"",
+        "expected_behavior": "After the fix, the program prints 'I am running Python' with no error.",
+        "visible_tests": [
+          { "type": "stdout_contains", "value": "I am running Python" }
+        ],
+        "hidden_tests": [
+          { "type": "source_contains", "value": ")" }
+        ]
+      },
+      "hints": [
+        "Run it first and read the last line of the error. It tells you what was never closed.",
+        "The error is about a parenthesis. Count the opening and closing parentheses on the print line.",
+        "There is one '(' and zero ')'. Add the missing closing parenthesis at the very end of the line.",
+        "The fixed line is: print(\"I am running Python\") — the ')' goes after the closing quote."
+      ],
+      "common_mistakes": [
+        "Adding the ')' inside the quotes, so it prints as literal text instead of closing the call.",
+        "Rewriting the whole line and introducing a new typo instead of adding one character.",
+        "Closing the quote but still forgetting the parenthesis."
+      ],
+      "practice_set": [
+        { "type": "identify_error", "prompt": "Look at print(\"Hello) — what is wrong here, and is it the same error type as the lesson's bug?" },
+        { "type": "fix_bug", "prompt": "Fix this line so it prints Done: print(\"Done\"" },
+        { "type": "explain_fix", "prompt": "In one sentence, explain why the original code raised a SyntaxError." }
+      ],
+      "debug_task": {
+        "id": "core-01-first-programs-004-debug",
+        "title": "Fix the missing parenthesis",
+        "broken_code": "print(\"I am running Python\"",
+        "goal": "Fix the smallest syntax error so the output appears.",
+        "tests": [
+          { "type": "stdout_contains", "value": "I am running Python" }
+        ],
+        "debugging_prompts": [
+          "Look carefully at the end of the print line. Is every opening parenthesis closed?",
+          "Read the last line of the error message — what does it say was never closed?",
+          "Add one character at the end and run again."
+        ]
+      },
+      "extension_challenge": "Break a working print on purpose by removing a quote, run it, read the new error, then put the quote back. Naming the error you caused is the goal.",
+      "completion_criteria": ["Output contains 'I am running Python'", "Source contains a closing parenthesis", "No SyntaxError remains"]
+    },
+    {
+      "id": "core-01-first-programs-005",
+      "module": "first_programs",
+      "module_number": 1,
+      "lesson_number": 5,
+      "title": "Mini-project: a tiny greeting program",
+      "level": "beginner",
+      "estimated_minutes": 15,
+      "source_refs": ["Python Tutorial"],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Combine several print statements into one purposeful program.",
+        "Produce output in a required exact order.",
+        "Read the whole program before running to predict its output."
+      ],
+      "concept_explanation": "Everything from this module comes together: sequence, print, and exact text. A program is just well-ordered instructions, and even a four-line greeting is a real program if it does its job correctly. You will build a short welcome banner that prints a fixed set of lines in a fixed order. There is nothing new to learn — this proves you can already write a working program from a plain description.",
+      "why_it_matters": "Combining small skills into one program that meets a spec is exactly what professional work is, scaled down. Hitting an exact-output requirement is also your first taste of writing code to a precise contract.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A two-line banner, for reference. Your task below is a four-line version with a specific required order.",
+        "code": "print(\"=== Welcome ===\")\nprint(\"Let's begin\")",
+        "expected_output": "=== Welcome ===\nLet's begin"
+      },
+      "exercise": {
+        "id": "core-01-first-programs-005-ex",
+        "type": "mini_project_step",
+        "instructions": "Write a greeting program that prints exactly these four lines, in this order:\n=== Welcome ===\nPython Zero to Hero\nModule 1 complete\nKeep going",
+        "starter_code": "# Print the four banner lines in the exact order given\n",
+        "expected_behavior": "Console shows the four required lines in the exact order.",
+        "visible_tests": [
+          { "type": "stdout_lines_equal", "value": ["=== Welcome ===", "Python Zero to Hero", "Module 1 complete", "Keep going"] }
+        ],
+        "hidden_tests": [
+          { "type": "stdout_not_empty" }
+        ]
+      },
+      "hints": [
+        "Four required output lines means four print statements, written in the same order as the lines listed.",
+        "Copy the text of each line precisely, including the '=' signs and capital letters in '=== Welcome ==='.",
+        "Start with print(\"=== Welcome ===\") and add one print per remaining line, keeping the order.",
+        "The four lines are: print(\"=== Welcome ===\"), print(\"Python Zero to Hero\"), print(\"Module 1 complete\"), print(\"Keep going\")."
+      ],
+      "common_mistakes": [
+        "Reordering the lines so the line-by-line test fails.",
+        "Mistyping the banner, e.g. '== Welcome ==' with two equals signs instead of three.",
+        "Combining lines into one print and losing the four-line structure."
+      ],
+      "practice_set": [
+        { "type": "modify_value", "prompt": "Change the third line to 'Module 1 done' and update your prediction of the output before running." },
+        { "type": "complete_code", "prompt": "Add a fifth line that prints your name, so the banner ends with a personal sign-off." },
+        { "type": "predict_output", "prompt": "Before running your final program, write all four expected lines from memory, then run and compare." }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "This is a build-from-spec mini-project; debugging was practised in lesson 1.4." },
+      "extension_challenge": "Turn the banner into a 'goodbye' version with four lines of your own, keeping a clear first banner line and a closing line. Run it and read the result top to bottom.",
+      "completion_criteria": ["Output lines equal the four required lines exactly, in order", "Output is not empty"]
+    }
+  ]
+}

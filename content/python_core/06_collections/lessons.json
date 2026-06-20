@@ -1,0 +1,430 @@
+{
+  "module": "collections",
+  "module_number": 6,
+  "module_title": "Collections",
+  "module_overview": "Real programs hold many values at once. You learn lists (ordered, indexable, changeable) and dictionaries (named key-value lookups), how to read, add, update and remove items, and how to loop over both. By the end you can pick the right structure and process it.",
+  "lessons": [
+    {
+      "id": "core-06-coll-001",
+      "module": "collections",
+      "module_number": 6,
+      "lesson_number": 1,
+      "title": "Lists: ordered collections",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Create a list.",
+        "Read an item by its index.",
+        "Know indexing starts at 0."
+      ],
+      "concept_explanation": "A list holds several values in order, written in square brackets: [10, 20, 30]. You reach an item by its position, called an index, starting at 0: items[0] is the first, items[1] the second. Negative indexes count from the end, so items[-1] is the last.",
+      "why_it_matters": "Lists are the workhorse collection — orders, scores, rows, results. Indexing is how you pick one out.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Reading the first and last item.",
+        "code": "nums = [10,20,30]\nprint(nums[0])\nprint(nums[-1])",
+        "expected_output": "10\n30"
+      },
+      "exercise": {
+        "id": "core-06-coll-001-ex",
+        "type": "coding",
+        "instructions": "The list days holds [\"Mon\",\"Tue\",\"Wed\"]. Print the second item (\"Tue\").",
+        "starter_code": "days = [\"Mon\",\"Tue\",\"Wed\"]\n# print the second item\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Tue"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "["
+          }
+        ]
+      },
+      "hints": [
+        "The second item is at which index, given counting starts at 0?",
+        "Index 1 is the second element.",
+        "Write print(days[1]).",
+        "days[1] is Tue."
+      ],
+      "common_mistakes": [
+        "Using days[2] thinking it is the second.",
+        "Starting the count at 1."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "What is days[-1]?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Print the first and last items."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Print how many days are in the list with len()."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Print the middle item of a five-element list using its index.",
+      "completion_criteria": [
+        "Output contains Tue",
+        "Source uses a list literal"
+      ]
+    },
+    {
+      "id": "core-06-coll-002",
+      "module": "collections",
+      "module_number": 6,
+      "lesson_number": 2,
+      "title": "Changing a list",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Append an item.",
+        "Replace an item by index.",
+        "Remove an item."
+      ],
+      "concept_explanation": "Lists can change after creation. items.append(x) adds x to the end. items[0] = y replaces the first item. items.remove(x) deletes the first matching value. These modify the list in place, so the same variable now reflects the change.",
+      "why_it_matters": "Real data grows and changes — adding orders, updating a value, removing a finished task. Mutating lists is how programs keep state.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Appending and replacing.",
+        "code": "xs = [1,2]\nxs.append(3)\nxs[0] = 9\nprint(xs)",
+        "expected_output": "[9, 2, 3]"
+      },
+      "exercise": {
+        "id": "core-06-coll-002-ex",
+        "type": "coding",
+        "instructions": "Start with tasks = [\"a\",\"b\"]. Append \"c\", then print the list.",
+        "starter_code": "tasks = [\"a\",\"b\"]\n# append \"c\" then print tasks\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "'c'"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "append"
+          }
+        ]
+      },
+      "hints": [
+        "Adding to the end uses the append method.",
+        "Write tasks.append(\"c\") before printing.",
+        "tasks.append(\"c\"); print(tasks).",
+        "The printed list ends with 'c'."
+      ],
+      "common_mistakes": [
+        "Writing tasks = append(\"c\"), which is wrong syntax.",
+        "Using + with a bare string instead of append."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Replace the first task with \"x\"."
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Remove \"a\" with remove()."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "Length of tasks after appending?"
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Build a shopping list by appending three items in a loop, then print it.",
+      "completion_criteria": [
+        "Output contains 'c'",
+        "Source uses append"
+      ]
+    },
+    {
+      "id": "core-06-coll-003",
+      "module": "collections",
+      "module_number": 6,
+      "lesson_number": 3,
+      "title": "Dictionaries: key to value",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Create a dictionary.",
+        "Look up a value by its key.",
+        "Add or update a key."
+      ],
+      "concept_explanation": "A dictionary maps keys to values, written with curly braces: {\"name\": \"Ada\", \"age\": 36}. You read a value by its key: person[\"name\"] gives \"Ada\". Assigning person[\"city\"] = \"Rome\" adds or updates a key. Keys must be exact — one wrong character and the lookup fails.",
+      "why_it_matters": "When data has named fields — a user, a product, a config — a dictionary models it directly. This is one of the most used structures in Python.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Reading and adding keys.",
+        "code": "p = {\"name\":\"Ada\"}\nprint(p[\"name\"])\np[\"age\"] = 36\nprint(p[\"age\"])",
+        "expected_output": "Ada\n36"
+      },
+      "exercise": {
+        "id": "core-06-coll-003-ex",
+        "type": "coding",
+        "instructions": "The dictionary car holds {\"brand\":\"Fiat\"}. Print the value for the key \"brand\".",
+        "starter_code": "car = {\"brand\":\"Fiat\"}\n# print the brand\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Fiat"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "car["
+          }
+        ]
+      },
+      "hints": [
+        "Look up by the exact key in square brackets.",
+        "The key is \"brand\", spelled exactly.",
+        "Write print(car[\"brand\"]).",
+        "car[\"brand\"] gives Fiat."
+      ],
+      "common_mistakes": [
+        "Misspelling the key, causing a KeyError.",
+        "Using a number index like car[0] on a dict."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Add a \"year\" key with value 2020 and print it."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What error does car[\"color\"] raise?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Update brand to \"Alfa\" and reprint."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Model a person with name, age and city keys, then print a sentence using all three.",
+      "completion_criteria": [
+        "Output contains Fiat",
+        "Source indexes car by key"
+      ]
+    },
+    {
+      "id": "core-06-coll-004",
+      "module": "collections",
+      "module_number": 6,
+      "lesson_number": 4,
+      "title": "Looping over a dictionary",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Iterate keys and values.",
+        "Use .items() in a for loop.",
+        "Build output from each pair."
+      ],
+      "concept_explanation": "Looping over a dictionary with for k, v in d.items(): gives you each key and its value together. You can also loop over d.keys() for just keys or d.values() for just values. .items() is the most common because you usually want both.",
+      "why_it_matters": "Reporting, summarising, and transforming structured data all mean walking through every key-value pair. .items() is the standard way.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Printing each pair.",
+        "code": "d = {\"a\":1,\"b\":2}\nfor k, v in d.items():\n    print(k, v)",
+        "expected_output": "a 1\nb 2"
+      },
+      "exercise": {
+        "id": "core-06-coll-004-ex",
+        "type": "coding",
+        "instructions": "The dict scores holds {\"Ana\":3,\"Bo\":5}. Loop with .items() and print each as \"name=score\".",
+        "starter_code": "scores = {\"Ana\":3,\"Bo\":5}\n# loop printing name=score\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Ana=3"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": ".items()"
+          }
+        ]
+      },
+      "hints": [
+        "Loop with for name, score in scores.items().",
+        "Inside, build the text name=score, e.g. with an f-string.",
+        "print(f\"{name}={score}\") inside the loop.",
+        "The first line is Ana=3."
+      ],
+      "common_mistakes": [
+        "Forgetting two variables for key and value.",
+        "Looping over the dict directly, which gives only keys."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Sum all the values in the dict."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What does looping over scores (not .items()) give?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Add a third person and rerun."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Loop a price dictionary and print a total of all values.",
+      "completion_criteria": [
+        "Output contains Ana=3",
+        "Source uses .items()"
+      ]
+    },
+    {
+      "id": "core-06-coll-005",
+      "module": "collections",
+      "module_number": 6,
+      "lesson_number": 5,
+      "title": "Quiz: collections",
+      "level": "beginner",
+      "estimated_minutes": 8,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Tell lists from dicts.",
+        "Recall indexing and key rules."
+      ],
+      "concept_explanation": "A check on lists, indexing, dictionaries, and keys.",
+      "why_it_matters": "Choosing the right collection is a daily design decision — this confirms the basics.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-06-coll-005-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "List indexing starts at 0",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "A dictionary looks up values by key",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "items.append(x) adds x to the end of a list",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "car[0] is the right way to read a dict value",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "List items[-1] raises an error",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate the rules; two contradict them.",
+        "Recall: lists index from 0 and accept negatives; dicts use keys, not positions.",
+        "a, b, c are correct. d (dicts use keys) and e (-1 is the last item) are false.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Indexing a dict by number.",
+        "Thinking negative indexes are invalid."
+      ],
+      "practice_set": [
+        {
+          "type": "classify",
+          "prompt": "For each, list or dict: [1,2,3], {\"x\":1}, [\"a\"], {\"k\":\"v\"}."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "Describe one task better suited to a dict than a list, and say why.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}

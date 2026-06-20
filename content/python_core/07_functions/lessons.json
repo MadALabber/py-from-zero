@@ -1,0 +1,429 @@
+{
+  "module": "functions",
+  "module_number": 7,
+  "module_title": "Functions",
+  "module_overview": "Functions name and reuse logic. You learn to define and call them, pass parameters, return results (and how that differs from printing), give defaults, and fix the classic missing-return bug. By the end you can break a problem into small, named, reusable pieces.",
+  "lessons": [
+    {
+      "id": "core-07-func-001",
+      "module": "functions",
+      "module_number": 7,
+      "lesson_number": 1,
+      "title": "Defining a function",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Define a function with def.",
+        "Call it by name.",
+        "Run reusable code on demand."
+      ],
+      "concept_explanation": "A function is a named, reusable block of code. You define it with def name(): and an indented body. Nothing runs until you call it by writing its name with parentheses: greet(). Defining and calling are two separate steps — define once, call as many times as you like.",
+      "why_it_matters": "Functions stop you repeating yourself and give chunks of logic a name. Every program beyond a few lines is built from them.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Define then call.",
+        "code": "def hello():\n    print(\"hi\")\nhello()",
+        "expected_output": "hi"
+      },
+      "exercise": {
+        "id": "core-07-func-001-ex",
+        "type": "coding",
+        "instructions": "Define a function named welcome that prints \"Welcome!\", then call it.",
+        "starter_code": "# define welcome, then call it\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Welcome!"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "def"
+          }
+        ]
+      },
+      "hints": [
+        "Use def welcome(): with the print indented under it.",
+        "After the definition, call it on its own line: welcome().",
+        "def welcome(): print(\"Welcome!\") then welcome().",
+        "Defining alone prints nothing — the call does."
+      ],
+      "common_mistakes": [
+        "Defining but never calling, so nothing prints.",
+        "Forgetting the parentheses when calling."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Call welcome three times."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What prints if you only define and never call?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Change the message and rerun."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Define a function that prints a three-line banner, then call it.",
+      "completion_criteria": [
+        "Output contains Welcome!",
+        "Source uses def"
+      ]
+    },
+    {
+      "id": "core-07-func-002",
+      "module": "functions",
+      "module_number": 7,
+      "lesson_number": 2,
+      "title": "Parameters and arguments",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Pass a value into a function.",
+        "Use the parameter in the body.",
+        "Call with different arguments."
+      ],
+      "concept_explanation": "Parameters let a function work on different inputs. You list them in the parentheses of def greet(name):, then use them inside. When you call greet(\"Sam\"), the argument \"Sam\" fills the parameter name. The same function now serves any input you pass.",
+      "why_it_matters": "Parameters turn a one-off block into a general tool. This is what makes functions powerful rather than just tidy.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Greeting any name.",
+        "code": "def greet(name):\n    print(\"Hi \" + name)\ngreet(\"Sam\")",
+        "expected_output": "Hi Sam"
+      },
+      "exercise": {
+        "id": "core-07-func-002-ex",
+        "type": "coding",
+        "instructions": "Define double(n) that prints n times 2, then call it with 5.",
+        "starter_code": "# define double(n) and call double(5)\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "10"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "def double"
+          }
+        ]
+      },
+      "hints": [
+        "The parameter n stands for whatever you pass in.",
+        "Inside, print n * 2. Then call double(5).",
+        "def double(n): print(n*2) then double(5).",
+        "double(5) prints 10."
+      ],
+      "common_mistakes": [
+        "Hard-coding 5 inside instead of using n.",
+        "Calling double without an argument."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Call double with three different numbers."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What does double(0) print?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Make it triple instead."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Write a function that takes two numbers and prints their sum.",
+      "completion_criteria": [
+        "Output contains 10",
+        "Source defines double"
+      ]
+    },
+    {
+      "id": "core-07-func-003",
+      "module": "functions",
+      "module_number": 7,
+      "lesson_number": 3,
+      "title": "Returning a value",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Return a result with return.",
+        "Capture the returned value.",
+        "Tell return apart from print."
+      ],
+      "concept_explanation": "return hands a value back to whoever called the function, so the result can be stored or reused. def add(a, b): return a + b lets you write total = add(2, 3). This differs from print, which only shows text on screen and gives nothing back. Use return when the caller needs the value.",
+      "why_it_matters": "Returning is what lets functions feed into each other and build larger programs. print shows; return delivers.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Returning a sum.",
+        "code": "def add(a, b):\n    return a + b\nresult = add(2, 3)\nprint(result)",
+        "expected_output": "5"
+      },
+      "exercise": {
+        "id": "core-07-func-003-ex",
+        "type": "coding",
+        "instructions": "Write square(n) that RETURNS n*n. Then print square(4).",
+        "starter_code": "# define square(n) that returns n*n, then print square(4)\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "16"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "return"
+          }
+        ]
+      },
+      "hints": [
+        "Inside the function use return, not print.",
+        "return n * n hands the value back; then print the call.",
+        "def square(n): return n*n then print(square(4)).",
+        "square(4) returns 16, which you then print."
+      ],
+      "common_mistakes": [
+        "Printing inside the function instead of returning.",
+        "Forgetting to print or store the returned value."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "What does a function with no return give back?"
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Use square inside another calculation."
+        },
+        {
+          "type": "fix_bug",
+          "prompt": "Fix a function that prints when it should return."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Write a function that returns the larger of two numbers and print a few calls.",
+      "completion_criteria": [
+        "Output contains 16",
+        "Source uses return"
+      ]
+    },
+    {
+      "id": "core-07-func-004",
+      "module": "functions",
+      "module_number": 7,
+      "lesson_number": 4,
+      "title": "Default values and multiple parameters",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Give a parameter a default.",
+        "Call with or without that argument.",
+        "Order parameters sensibly."
+      ],
+      "concept_explanation": "A parameter can have a default value used when the caller omits it: def greet(name, greeting=\"Hi\"):. greet(\"Sam\") uses \"Hi\", while greet(\"Sam\", \"Hello\") overrides it. Parameters with defaults come after those without. This makes functions flexible without forcing every caller to pass everything.",
+      "why_it_matters": "Defaults keep common calls short while still allowing customisation. Library functions you will use lean on them heavily.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A default greeting.",
+        "code": "def greet(name, greeting=\"Hi\"):\n    print(greeting + \" \" + name)\ngreet(\"Mo\")\ngreet(\"Mo\", \"Hello\")",
+        "expected_output": "Hi Mo\nHello Mo"
+      },
+      "exercise": {
+        "id": "core-07-func-004-ex",
+        "type": "coding",
+        "instructions": "Write power(base, exp=2) that returns base**exp. Print power(5) and power(2, 3).",
+        "starter_code": "# define power with a default exponent of 2\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_lines_equal",
+            "value": [
+              "25",
+              "8"
+            ]
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "exp=2"
+          }
+        ]
+      },
+      "hints": [
+        "Give exp a default of 2 in the definition.",
+        "Return base ** exp. power(5) uses exp=2; power(2,3) overrides it.",
+        "def power(base, exp=2): return base**exp.",
+        "power(5) is 25; power(2,3) is 8."
+      ],
+      "common_mistakes": [
+        "Putting the defaulted parameter before the required one.",
+        "Forgetting ** for exponent."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "What does power(3) return?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Change the default to 3."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Add a third optional parameter."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Write a function formatting a name with an optional title that defaults to \"Mr/Ms\".",
+      "completion_criteria": [
+        "Output lines equal 25,8",
+        "Source sets a default exp"
+      ]
+    },
+    {
+      "id": "core-07-func-005",
+      "module": "functions",
+      "module_number": 7,
+      "lesson_number": 5,
+      "title": "Debug: a function that forgets to return",
+      "level": "beginner",
+      "estimated_minutes": 11,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "debug",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Spot a missing return.",
+        "Fix a function returning None.",
+        "Confirm the fix with output."
+      ],
+      "concept_explanation": "A function without a return statement gives back None, Python's 'nothing' value. If you expected a number and got None, the function probably printed instead of returning, or forgot return entirely. The fix is to return the computed value rather than just printing or computing it.",
+      "why_it_matters": "Silent None bugs confuse beginners because there is no error — just a wrong, empty result. Recognising the cause is the skill.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Correct returning form.",
+        "code": "def triple(n):\n    return n * 3\nprint(triple(4))",
+        "expected_output": "12"
+      },
+      "exercise": {
+        "id": "core-07-func-005-ex",
+        "type": "fix_bug",
+        "instructions": "Fix this so print shows 12, by returning the value.",
+        "starter_code": "def triple(n):\n    n * 3\nprint(triple(4))\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "12"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "return"
+          }
+        ]
+      },
+      "hints": [
+        "Run it — it prints None. Why does the function give back nothing?",
+        "The line n * 3 computes but throws the result away. It needs return.",
+        "Change n * 3 to return n * 3.",
+        "The fixed line is return n * 3."
+      ],
+      "common_mistakes": [
+        "Computing a value without returning it.",
+        "Adding print inside instead of return."
+      ],
+      "practice_set": [
+        {
+          "type": "fix_bug",
+          "prompt": "Fix a function missing its return."
+        },
+        {
+          "type": "explain_fix",
+          "prompt": "Why did the broken function give None?"
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What is None + 1?"
+        }
+      ],
+      "debug_task": {
+        "id": "core-07-func-005-debug",
+        "title": "Add the missing return",
+        "broken_code": "def triple(n):\n    n * 3\nprint(triple(4))",
+        "goal": "Return the computed value so it prints 12.",
+        "tests": [
+          {
+            "type": "stdout_contains",
+            "value": "12"
+          }
+        ],
+        "debugging_prompts": [
+          "Run it — what does it print and why?",
+          "The result of n*3 is discarded. Add return.",
+          "Use return n * 3."
+        ]
+      },
+      "extension_challenge": "Write a function, deliberately omit return, observe None, then fix it.",
+      "completion_criteria": [
+        "Output contains 12",
+        "Source uses return"
+      ]
+    }
+  ]
+}

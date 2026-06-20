@@ -1,0 +1,349 @@
+{
+  "module": "modules_stdlib",
+  "module_number": 10,
+  "module_title": "Modules and Standard Library",
+  "module_overview": "Python comes with batteries included. You learn to import whole modules and specific names, and to use math, random, and datetime for common jobs. By the end you can reach into the standard library instead of reinventing it.",
+  "lessons": [
+    {
+      "id": "core-10-mod-001",
+      "module": "modules_stdlib",
+      "module_number": 10,
+      "lesson_number": 1,
+      "title": "Importing a module",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Import a standard module.",
+        "Call a function from it.",
+        "Use dotted access module.func."
+      ],
+      "concept_explanation": "Python ships with a large standard library of ready-made modules. You bring one in with import name, then call its functions with a dot: import math then math.sqrt(16). You write none of the maths yourself — the module already did. Import once at the top, use anywhere below.",
+      "why_it_matters": "You rarely build from scratch. Knowing the library exists and how to reach into it multiplies what you can do quickly.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Square root from math.",
+        "code": "import math\nprint(math.sqrt(16))",
+        "expected_output": "4.0"
+      },
+      "exercise": {
+        "id": "core-10-mod-001-ex",
+        "type": "coding",
+        "instructions": "Import math and print the square root of 81.",
+        "starter_code": "# import math, print sqrt of 81\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "9.0"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "import math"
+          }
+        ]
+      },
+      "hints": [
+        "Bring in the math module with import math.",
+        "Then call math.sqrt(81).",
+        "import math; print(math.sqrt(81)).",
+        "sqrt(81) is 9.0 (a float)."
+      ],
+      "common_mistakes": [
+        "Forgetting to import before using.",
+        "Calling sqrt without the math. prefix."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Also print math.pi."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What type does math.sqrt return?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Use math.floor on a decimal."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Use math to print the area of a circle (pi * r * r) for r = 3.",
+      "completion_criteria": [
+        "Output contains 9.0",
+        "Source imports math"
+      ]
+    },
+    {
+      "id": "core-10-mod-002",
+      "module": "modules_stdlib",
+      "module_number": 10,
+      "lesson_number": 2,
+      "title": "Importing specific names",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Import one name with from.",
+        "Call it without the module prefix.",
+        "Choose between import styles."
+      ],
+      "concept_explanation": "from module import name brings in just one piece, which you then call directly: from random import randint then randint(1, 6). This is shorter when you use only one or two things. import module is better when you use many, since the prefix keeps names clear. Both are common.",
+      "why_it_matters": "Reading other people's code means seeing both styles constantly. Knowing what each does prevents confusion.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A random dice roll.",
+        "code": "from random import randint\nprint(randint(1, 6) in range(1, 7))",
+        "expected_output": "True"
+      },
+      "exercise": {
+        "id": "core-10-mod-002-ex",
+        "type": "coding",
+        "instructions": "From the math module, import sqrt directly and print sqrt(49).",
+        "starter_code": "# from math import sqrt, then print sqrt(49)\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "7.0"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "from math import"
+          }
+        ]
+      },
+      "hints": [
+        "Use from math import sqrt to bring in just that function.",
+        "Then call sqrt(49) with no math. prefix.",
+        "from math import sqrt; print(sqrt(49)).",
+        "sqrt(49) is 7.0."
+      ],
+      "common_mistakes": [
+        "Still writing math.sqrt after a from-import.",
+        "Importing the wrong name."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Import pi directly and print it."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "Does from x import y need the x. prefix afterward?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Import two names on one line."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Import randint and print whether a roll lands in the valid 1-6 range.",
+      "completion_criteria": [
+        "Output contains 7.0",
+        "Source uses from math import"
+      ]
+    },
+    {
+      "id": "core-10-mod-003",
+      "module": "modules_stdlib",
+      "module_number": 10,
+      "lesson_number": 3,
+      "title": "Useful standard modules",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Use random for randomness.",
+        "Use datetime for dates.",
+        "Pick the right module for a task."
+      ],
+      "concept_explanation": "Three modules earn their keep early. random makes random choices: random.choice(list) picks one item. datetime works with dates and times: datetime.date.today() gives today. math handles numbers. The pattern is always the same — import, then call a clearly named function. Reading each module's docs reveals dozens more.",
+      "why_it_matters": "Knowing a handful of standard modules turns multi-hour problems into a few lines. This is leverage.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Picking a random item.",
+        "code": "import random\nitems = [\"a\",\"b\",\"c\"]\nprint(random.choice(items) in items)",
+        "expected_output": "True"
+      },
+      "exercise": {
+        "id": "core-10-mod-003-ex",
+        "type": "coding",
+        "instructions": "Import random and use random.choice to pick from [\"x\",\"y\",\"z\"]; print whether the pick is in the list.",
+        "starter_code": "import random\noptions = [\"x\",\"y\",\"z\"]\n# print whether random.choice(options) is in options\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "True"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "random.choice"
+          }
+        ]
+      },
+      "hints": [
+        "random.choice(options) returns one element of the list.",
+        "Check membership with in, then print the result.",
+        "print(random.choice(options) in options).",
+        "The pick is always one of the listed items, so it prints True."
+      ],
+      "common_mistakes": [
+        "Forgetting to import random.",
+        "Calling choice without the random. prefix."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Print today's date with datetime."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "Can random.choice return an item not in the list?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Use random.randint for a range."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Print a random greeting drawn from a list of three options.",
+      "completion_criteria": [
+        "Output contains True",
+        "Source uses random.choice"
+      ]
+    },
+    {
+      "id": "core-10-mod-004",
+      "module": "modules_stdlib",
+      "module_number": 10,
+      "lesson_number": 4,
+      "title": "Quiz: modules",
+      "level": "beginner",
+      "estimated_minutes": 7,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Recall import styles.",
+        "Match module to task."
+      ],
+      "concept_explanation": "A check on importing and standard modules.",
+      "why_it_matters": "Reaching for the right module is a force multiplier — this confirms the basics.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-10-mod-004-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "import math then math.sqrt(x) works",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "from random import randint lets you call randint directly",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "random.choice picks one item from a list",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "You can use a module's functions without importing it",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "After from math import sqrt you must still write math.sqrt",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate the rules; two contradict them.",
+        "Recall: import gives dotted access, from-import gives a bare name, you must import first.",
+        "a, b, c are correct. d (must import) and e (no prefix after from-import) are false.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Using a module before importing.",
+        "Mixing the two import styles' call forms."
+      ],
+      "practice_set": [
+        {
+          "type": "classify",
+          "prompt": "For each call form, which import does it need: sqrt(9) vs math.sqrt(9)?"
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "Name two standard modules and one function you would call from each.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}

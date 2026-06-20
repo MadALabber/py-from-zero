@@ -1,0 +1,455 @@
+{
+  "section": "algorithm_core",
+  "title": "Algorithm Core",
+  "overview": "A working library of essential algorithms, each with a plain-English idea, a runnable Python implementation, its complexity, a real use case, the Hero Paths it powers, and exercises to practise and debug it. Read the idea, study the code, then try the exercises in the workbench.",
+  "categories": [
+    "searching",
+    "sorting",
+    "hashing",
+    "aggregation",
+    "stack",
+    "queue",
+    "heap",
+    "sliding window",
+    "two pointers",
+    "interval merging",
+    "recursion",
+    "divide and conquer",
+    "greedy",
+    "dynamic programming",
+    "BFS",
+    "DFS",
+    "topological sort",
+    "string algorithms",
+    "validation algorithms",
+    "simulation",
+    "benchmarking"
+  ],
+  "algorithms": [
+    {
+      "id": "algo-linear-search",
+      "name": "Linear Search",
+      "category": "searching",
+      "intuition": "Walk through the list one item at a time and stop when you find the target. Simple and works on any list, sorted or not.",
+      "code": "def linear_search(items, target):\n    for i, x in enumerate(items):\n        if x == target:\n            return i\n    return -1",
+      "complexity": "O(n) time, O(1) space",
+      "use_case": "Finding a record in an unsorted list, e.g. a name in an unordered contact list.",
+      "hero_paths": [
+        "Automation Hero",
+        "Data Hero"
+      ],
+      "guided_exercise": "Trace linear_search([4,2,7], 7). Which index does it return?",
+      "independent_exercise": "Modify it to return how many times the target appears instead of its first index.",
+      "debug_challenge": "A version returns 0 when the target is missing instead of -1. Find and fix the wrong return value.",
+      "test": "assert linear_search([4,2,7], 7) == 2\nassert linear_search([1,2,3], 9) == -1"
+    },
+    {
+      "id": "algo-binary-search",
+      "name": "Binary Search",
+      "category": "searching",
+      "intuition": "On a sorted list, jump to the middle and halve the search space each step: go left if the target is smaller, right if larger. Each step throws away half the remaining items.",
+      "code": "def binary_search(items, target):\n    lo, hi = 0, len(items) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+      "complexity": "O(log n) time, O(1) space",
+      "use_case": "Looking up a value in a large sorted dataset fast, e.g. a sorted price table or dictionary.",
+      "hero_paths": [
+        "Data Hero",
+        "Machine Learning Hero"
+      ],
+      "guided_exercise": "Trace binary_search([1,3,5,7,9], 7). How many comparisons until it returns?",
+      "independent_exercise": "Adapt it to return the insertion point (where target would go) when not found, instead of -1.",
+      "debug_challenge": "A version uses lo < hi as the loop condition and misses the last element. Fix the boundary.",
+      "test": "assert binary_search([1,3,5,7,9], 7) == 3\nassert binary_search([1,3,5], 4) == -1"
+    },
+    {
+      "id": "algo-bubble-sort",
+      "name": "Bubble Sort",
+      "category": "sorting",
+      "intuition": "Repeatedly walk the list swapping any two neighbours that are out of order. Big values 'bubble' to the end. Easy to understand, slow on large data.",
+      "code": "def bubble_sort(items):\n    a = list(items)\n    for i in range(len(a)):\n        for j in range(len(a) - 1 - i):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return a",
+      "complexity": "O(n^2) time, O(1) extra space",
+      "use_case": "Teaching the idea of sorting; tiny lists where simplicity beats speed.",
+      "hero_paths": [
+        "OOP Hero",
+        "Data Hero"
+      ],
+      "guided_exercise": "Trace one full outer pass of bubble_sort([3,1,2]). What is the list after it?",
+      "independent_exercise": "Add an early-exit: stop if a whole pass makes no swaps (already sorted).",
+      "debug_challenge": "A version compares a[j] < a[j+1] and sorts descending by mistake. Fix the comparison.",
+      "test": "assert bubble_sort([3,1,2]) == [1,2,3]\nassert bubble_sort([]) == []"
+    },
+    {
+      "id": "algo-insertion-sort",
+      "name": "Insertion Sort",
+      "category": "sorting",
+      "intuition": "Build the sorted list one item at a time: take the next value and slide it left into its correct spot among the already-sorted items, like sorting a hand of cards.",
+      "code": "def insertion_sort(items):\n    a = list(items)\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i - 1\n        while j >= 0 and a[j] > key:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = key\n    return a",
+      "complexity": "O(n^2) worst, O(n) on nearly-sorted, O(1) space",
+      "use_case": "Sorting small or nearly-sorted data; keeping a live list ordered as items arrive.",
+      "hero_paths": [
+        "Data Hero",
+        "Automation Hero"
+      ],
+      "guided_exercise": "Trace insertion_sort([2,4,1]). Where does 1 end up after the inner loop?",
+      "independent_exercise": "Make it sort a list of (name, score) pairs by score.",
+      "debug_challenge": "A version starts the outer loop at 0 and compares the first item to nothing. Fix the start index.",
+      "test": "assert insertion_sort([2,4,1]) == [1,2,4]\nassert insertion_sort([5]) == [5]"
+    },
+    {
+      "id": "algo-merge-sort",
+      "name": "Merge Sort",
+      "category": "sorting",
+      "intuition": "Divide the list in half, sort each half (recursively), then merge the two sorted halves by repeatedly taking the smaller front item. Fast and stable.",
+      "code": "def merge_sort(items):\n    if len(items) <= 1:\n        return list(items)\n    mid = len(items) // 2\n    left = merge_sort(items[:mid])\n    right = merge_sort(items[mid:])\n    out, i, j = [], 0, 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            out.append(left[i]); i += 1\n        else:\n            out.append(right[j]); j += 1\n    out.extend(left[i:]); out.extend(right[j:])\n    return out",
+      "complexity": "O(n log n) time, O(n) space",
+      "use_case": "Sorting large datasets reliably; external sorting of data too big for memory.",
+      "hero_paths": [
+        "Data Hero",
+        "Machine Learning Hero"
+      ],
+      "guided_exercise": "Trace the split steps of merge_sort([4,2,3,1]). What are the two halves before merging?",
+      "independent_exercise": "Count how many merge comparisons happen for a given list by adding a counter.",
+      "debug_challenge": "A version merges with < instead of <=, making the sort unstable for equal keys. Restore stability.",
+      "test": "assert merge_sort([4,2,3,1]) == [1,2,3,4]\nassert merge_sort([1,1]) == [1,1]"
+    },
+    {
+      "id": "algo-frequency-count",
+      "name": "Frequency Count",
+      "category": "hashing",
+      "intuition": "Use a dictionary to count how many times each item appears: for each item, add one to its running count. One pass, instant lookups.",
+      "code": "def frequency(items):\n    counts = {}\n    for x in items:\n        counts[x] = counts.get(x, 0) + 1\n    return counts",
+      "complexity": "O(n) time, O(k) space for k distinct items",
+      "use_case": "Counting word occurrences, tallying votes, finding the most common value.",
+      "hero_paths": [
+        "Data Hero",
+        "Modern & Future AI Hero"
+      ],
+      "guided_exercise": "Trace frequency(['a','b','a']). What is counts after processing all three?",
+      "independent_exercise": "Add a function that returns the single most frequent item.",
+      "debug_challenge": "A version uses counts[x] += 1 without get(), crashing on the first sight of a key. Fix the initialisation.",
+      "test": "assert frequency(['a','b','a']) == {'a': 2, 'b': 1}\nassert frequency([]) == {}"
+    },
+    {
+      "id": "algo-two-sum-(hashing)",
+      "name": "Two Sum (Hashing)",
+      "category": "hashing",
+      "intuition": "Find two numbers adding to a target in one pass: for each number, check if target-minus-it was already seen, storing each in a dictionary as you go.",
+      "code": "def two_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        need = target - n\n        if need in seen:\n            return (seen[need], i)\n        seen[n] = i\n    return None",
+      "complexity": "O(n) time, O(n) space",
+      "use_case": "Detecting pairs that meet a constraint, e.g. two transactions summing to a flagged amount.",
+      "hero_paths": [
+        "Data Hero",
+        "Web Hero"
+      ],
+      "guided_exercise": "Trace two_sum([2,7,11], 9). Which indices does it return?",
+      "independent_exercise": "Extend it to return all unique pairs that sum to the target, not just the first.",
+      "debug_challenge": "A version stores n before checking, so it can pair a number with itself. Fix the order of the check.",
+      "test": "assert two_sum([2,7,11], 9) == (0, 1)\nassert two_sum([1,2,3], 99) is None"
+    },
+    {
+      "id": "algo-running-aggregate",
+      "name": "Running Aggregate",
+      "category": "aggregation",
+      "intuition": "Sweep through values keeping a running total (or min, max, count) updated at each step, so the answer is ready the moment the sweep ends.",
+      "code": "def running_stats(nums):\n    total, lo, hi = 0, None, None\n    for n in nums:\n        total += n\n        lo = n if lo is None else min(lo, n)\n        hi = n if hi is None else max(hi, n)\n    avg = total / len(nums) if nums else 0\n    return {'sum': total, 'min': lo, 'max': hi, 'avg': avg}",
+      "complexity": "O(n) time, O(1) space",
+      "use_case": "Summary statistics over a stream or column without storing it all, e.g. live dashboards.",
+      "hero_paths": [
+        "Data Hero",
+        "Automation Hero"
+      ],
+      "guided_exercise": "Trace running_stats([4,2,6]). What are sum, min, max, avg?",
+      "independent_exercise": "Add a 'range' field equal to max minus min.",
+      "debug_challenge": "A version initialises lo and hi to 0, breaking on all-negative input. Fix the initial values.",
+      "test": "assert running_stats([4,2,6])['avg'] == 4.0\nassert running_stats([])['sum'] == 0"
+    },
+    {
+      "id": "algo-balanced-brackets-(stack)",
+      "name": "Balanced Brackets (Stack)",
+      "category": "stack",
+      "intuition": "Push every opening bracket onto a stack; on a closing bracket, pop and check it matches. Empty stack at the end means balanced.",
+      "code": "def balanced(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in ')]}':\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack",
+      "complexity": "O(n) time, O(n) space",
+      "use_case": "Validating code, math expressions, or markup for matching brackets.",
+      "hero_paths": [
+        "Web Hero",
+        "Browser Python Hero"
+      ],
+      "guided_exercise": "Trace balanced('([])'). What does the stack look like just before the last pop?",
+      "independent_exercise": "Extend it to report the position of the first mismatch.",
+      "debug_challenge": "A version forgets the final 'is the stack empty' check, passing '((' as balanced. Fix the return.",
+      "test": "assert balanced('([])') == True\nassert balanced('([)]') == False"
+    },
+    {
+      "id": "algo-queue-with-two-pointers",
+      "name": "Queue with Two Pointers",
+      "category": "queue",
+      "intuition": "Model first-in-first-out using a list with a head index, so dequeue just advances the head instead of shifting every element.",
+      "code": "class Queue:\n    def __init__(self):\n        self.data = []\n        self.head = 0\n    def enqueue(self, x):\n        self.data.append(x)\n    def dequeue(self):\n        if self.head >= len(self.data):\n            return None\n        x = self.data[self.head]\n        self.head += 1\n        return x",
+      "complexity": "O(1) amortised per operation",
+      "use_case": "Task queues, breadth-first processing, buffering work in order.",
+      "hero_paths": [
+        "OOP Hero",
+        "Automation Hero"
+      ],
+      "guided_exercise": "Enqueue 1, 2, then dequeue once. What does dequeue return and what is head now?",
+      "independent_exercise": "Add a peek() method that returns the front without removing it.",
+      "debug_challenge": "A dequeue version returns data[0] every time, ignoring head. Fix it to use the head index.",
+      "test": "q = Queue()\nq.enqueue(1); q.enqueue(2)\nassert q.dequeue() == 1\nassert q.dequeue() == 2"
+    },
+    {
+      "id": "algo-top-k-with-a-heap",
+      "name": "Top-K with a Heap",
+      "category": "heap",
+      "intuition": "Keep a small min-heap of the K largest seen so far: push each item, and if the heap grows past K, pop the smallest. What remains is the top K.",
+      "code": "import heapq\ndef top_k(nums, k):\n    h = []\n    for n in nums:\n        heapq.heappush(h, n)\n        if len(h) > k:\n            heapq.heappop(h)\n    return sorted(h, reverse=True)",
+      "complexity": "O(n log k) time, O(k) space",
+      "use_case": "Leaderboards, top-N results, keeping the best K of a huge stream cheaply.",
+      "hero_paths": [
+        "Data Hero",
+        "Machine Learning Hero"
+      ],
+      "guided_exercise": "Trace top_k([5,1,8,3], 2). What stays in the heap at the end?",
+      "independent_exercise": "Change it to return the K smallest instead.",
+      "debug_challenge": "A version pops when len(h) >= k, keeping only k-1 items. Fix the off-by-one condition.",
+      "test": "assert top_k([5,1,8,3], 2) == [8, 5]\nassert top_k([1], 3) == [1]"
+    },
+    {
+      "id": "algo-max-sum-window",
+      "name": "Max Sum Window",
+      "category": "sliding window",
+      "intuition": "Slide a fixed-width window across the list, adding the new item and subtracting the one that left, so each step is O(1) instead of re-summing.",
+      "code": "def max_window_sum(nums, k):\n    if k > len(nums):\n        return None\n    window = sum(nums[:k])\n    best = window\n    for i in range(k, len(nums)):\n        window += nums[i] - nums[i - k]\n        best = max(best, window)\n    return best",
+      "complexity": "O(n) time, O(1) space",
+      "use_case": "Highest traffic in any 5-minute window, best rolling average, peak load detection.",
+      "hero_paths": [
+        "Data Hero",
+        "Automation Hero"
+      ],
+      "guided_exercise": "Trace max_window_sum([1,4,2,10], 2). Which window is largest?",
+      "independent_exercise": "Return the start index of the best window, not just its sum.",
+      "debug_challenge": "A version re-sums the whole window each step (O(n*k)). Rewrite it to slide in O(1) per step.",
+      "test": "assert max_window_sum([1,4,2,10], 2) == 12\nassert max_window_sum([1], 5) is None"
+    },
+    {
+      "id": "algo-two-pointer-pair-sum",
+      "name": "Two-Pointer Pair Sum",
+      "category": "two pointers",
+      "intuition": "On a sorted list, start one pointer at each end and move them inward: if the sum is too big move the right pointer left, too small move the left pointer right.",
+      "code": "def pair_sum_sorted(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        s = nums[lo] + nums[hi]\n        if s == target:\n            return (lo, hi)\n        if s < target:\n            lo += 1\n        else:\n            hi -= 1\n    return None",
+      "complexity": "O(n) time, O(1) space",
+      "use_case": "Finding pairs in sorted data without the memory of a hash set.",
+      "hero_paths": [
+        "Data Hero",
+        "Machine Learning Hero"
+      ],
+      "guided_exercise": "Trace pair_sum_sorted([1,3,5,8], 9). Which indices are returned?",
+      "independent_exercise": "Adapt it to count all pairs that sum to the target.",
+      "debug_challenge": "A version uses lo <= hi and can pair an element with itself. Fix the loop condition.",
+      "test": "assert pair_sum_sorted([1,3,5,8], 9) == (0, 3)\nassert pair_sum_sorted([1,2], 9) is None"
+    },
+    {
+      "id": "algo-merge-intervals",
+      "name": "Merge Intervals",
+      "category": "interval merging",
+      "intuition": "Sort intervals by start, then sweep: if the next interval overlaps the current one, extend the current end; otherwise close it and start a new one.",
+      "code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    s = sorted(intervals)\n    out = [list(s[0])]\n    for start, end in s[1:]:\n        if start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out",
+      "complexity": "O(n log n) time, O(n) space",
+      "use_case": "Combining overlapping calendar bookings, time ranges, or memory segments.",
+      "hero_paths": [
+        "Web Hero",
+        "Automation Hero"
+      ],
+      "guided_exercise": "Trace merge_intervals([[1,3],[2,4],[6,7]]). What is the merged result?",
+      "independent_exercise": "Add a function returning the total covered length after merging.",
+      "debug_challenge": "A version forgets to sort first and misses overlaps. Add the sort step.",
+      "test": "assert merge_intervals([[1,3],[2,4],[6,7]]) == [[1,4],[6,7]]\nassert merge_intervals([]) == []"
+    },
+    {
+      "id": "algo-factorial-(recursion)",
+      "name": "Factorial (Recursion)",
+      "category": "recursion",
+      "intuition": "A function that calls itself on a smaller input until a base case stops it: factorial(n) is n times factorial(n-1), and factorial(0) is 1.",
+      "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)",
+      "complexity": "O(n) time, O(n) call-stack space",
+      "use_case": "Combinatorics, permutations, and as the classic gateway to recursive thinking.",
+      "hero_paths": [
+        "Machine Learning Hero",
+        "OOP Hero"
+      ],
+      "guided_exercise": "Trace factorial(4). How many times does the function call itself?",
+      "independent_exercise": "Rewrite it without recursion, using a loop.",
+      "debug_challenge": "A version has no base case and recurses forever. Add the stopping condition.",
+      "test": "assert factorial(4) == 24\nassert factorial(0) == 1"
+    },
+    {
+      "id": "algo-power-by-squaring-(divide-&-conquer)",
+      "name": "Power by Squaring (Divide & Conquer)",
+      "category": "divide and conquer",
+      "intuition": "Compute x^n fast by halving the exponent: x^n is (x^(n/2)) squared, with an extra x when n is odd. Far fewer multiplications than naive repetition.",
+      "code": "def fast_power(x, n):\n    if n == 0:\n        return 1\n    half = fast_power(x, n // 2)\n    if n % 2 == 0:\n        return half * half\n    return half * half * x",
+      "complexity": "O(log n) time, O(log n) space",
+      "use_case": "Large exponentiation, modular crypto math, fast scaling operations.",
+      "hero_paths": [
+        "Machine Learning Hero",
+        "Modern & Future AI Hero"
+      ],
+      "guided_exercise": "Trace fast_power(2, 5). How many recursive calls occur?",
+      "independent_exercise": "Add modular arithmetic: compute (x^n) mod m efficiently.",
+      "debug_challenge": "A version recomputes fast_power(x, n//2) twice, losing the speedup. Store it once.",
+      "test": "assert fast_power(2, 5) == 32\nassert fast_power(7, 0) == 1"
+    },
+    {
+      "id": "algo-greedy-coin-change",
+      "name": "Greedy Coin Change",
+      "category": "greedy",
+      "intuition": "Make change using the fewest coins by always taking the largest coin that fits, then repeating on the remainder. Works for standard coin systems.",
+      "code": "def greedy_coins(amount, coins):\n    coins = sorted(coins, reverse=True)\n    result = []\n    for c in coins:\n        while amount >= c:\n            amount -= c\n            result.append(c)\n    return result",
+      "complexity": "O(amount/coin + k log k) time",
+      "use_case": "Cash registers, making change, simple resource allocation.",
+      "hero_paths": [
+        "Automation Hero",
+        "Web Hero"
+      ],
+      "guided_exercise": "Trace greedy_coins(30, [25,10,5,1]). Which coins are chosen?",
+      "independent_exercise": "Return just the count of coins instead of the list.",
+      "debug_challenge": "A version forgets to sort coins descending and uses small coins first. Fix the ordering.",
+      "test": "assert greedy_coins(30, [25,10,5,1]) == [25, 5]\nassert greedy_coins(0, [1]) == []"
+    },
+    {
+      "id": "algo-fibonacci-(dynamic-programming)",
+      "name": "Fibonacci (Dynamic Programming)",
+      "category": "dynamic programming",
+      "intuition": "Avoid recomputing by storing results: build Fibonacci numbers bottom-up, keeping only the last two values you need for the next.",
+      "code": "def fib(n):\n    if n < 2:\n        return n\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b",
+      "complexity": "O(n) time, O(1) space",
+      "use_case": "Any overlapping-subproblem task; the canonical introduction to DP.",
+      "hero_paths": [
+        "Machine Learning Hero",
+        "Data Hero"
+      ],
+      "guided_exercise": "Trace fib(6). What are a and b after each loop step?",
+      "independent_exercise": "Return the whole sequence up to n, not just the nth value.",
+      "debug_challenge": "A version returns a instead of b, giving fib(n-1). Fix the returned variable.",
+      "test": "assert fib(6) == 8\nassert fib(0) == 0"
+    },
+    {
+      "id": "algo-breadth-first-search",
+      "name": "Breadth-First Search",
+      "category": "BFS",
+      "intuition": "Explore a graph level by level using a queue: visit a node, enqueue its unseen neighbours, repeat. Finds the fewest-edges path in an unweighted graph.",
+      "code": "from collections import deque\ndef bfs(graph, start):\n    seen = {start}\n    q = deque([start])\n    order = []\n    while q:\n        node = q.popleft()\n        order.append(node)\n        for nb in graph.get(node, []):\n            if nb not in seen:\n                seen.add(nb)\n                q.append(nb)\n    return order",
+      "complexity": "O(V + E) time, O(V) space",
+      "use_case": "Shortest hops in a network, friend-of-friend, web crawling by level.",
+      "hero_paths": [
+        "Web Hero",
+        "Modern & Future AI Hero"
+      ],
+      "guided_exercise": "Trace bfs({'a':['b','c'],'b':['d'],'c':[],'d':[]}, 'a'). What is the visit order?",
+      "independent_exercise": "Return the distance (in hops) from start to every node.",
+      "debug_challenge": "A version marks nodes seen only when popped, revisiting them. Mark them when enqueued instead.",
+      "test": "g = {'a':['b','c'],'b':['d'],'c':[],'d':[]}\nassert bfs(g, 'a') == ['a','b','c','d']"
+    },
+    {
+      "id": "algo-depth-first-search",
+      "name": "Depth-First Search",
+      "category": "DFS",
+      "intuition": "Explore a graph by going as deep as possible before backtracking, using recursion (or a stack) and a visited set to avoid cycles.",
+      "code": "def dfs(graph, start, seen=None):\n    if seen is None:\n        seen = set()\n    seen.add(start)\n    order = [start]\n    for nb in graph.get(start, []):\n        if nb not in seen:\n            order.extend(dfs(graph, nb, seen))\n    return order",
+      "complexity": "O(V + E) time, O(V) space",
+      "use_case": "Cycle detection, maze solving, exploring all reachable states.",
+      "hero_paths": [
+        "Web Hero",
+        "Browser Python Hero"
+      ],
+      "guided_exercise": "Trace dfs({'a':['b','c'],'b':[],'c':[]}, 'a'). What is the visit order?",
+      "independent_exercise": "Use DFS to detect whether the graph contains a cycle.",
+      "debug_challenge": "A version creates a fresh seen set on every call, looping forever on cycles. Fix the shared-state default.",
+      "test": "g = {'a':['b','c'],'b':[],'c':[]}\nassert dfs(g, 'a') == ['a','b','c']"
+    },
+    {
+      "id": "algo-topological-sort",
+      "name": "Topological Sort",
+      "category": "topological sort",
+      "intuition": "Order tasks so every dependency comes before what needs it: repeatedly take a node with no remaining prerequisites, remove it, and update the rest.",
+      "code": "from collections import deque\ndef topo_sort(graph):\n    indeg = {u: 0 for u in graph}\n    for u in graph:\n        for v in graph[u]:\n            indeg[v] = indeg.get(v, 0) + 1\n            indeg.setdefault(u, indeg[u])\n    q = deque([u for u in indeg if indeg[u] == 0])\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in graph.get(u, []):\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order",
+      "complexity": "O(V + E) time, O(V) space",
+      "use_case": "Build systems, task scheduling, course prerequisites, dependency resolution.",
+      "hero_paths": [
+        "Automation Hero",
+        "Web Hero"
+      ],
+      "guided_exercise": "For {'a':['b'],'b':['c'],'c':[]}, what order does topo_sort produce?",
+      "independent_exercise": "Make it detect a cycle (return None) when no valid order exists.",
+      "debug_challenge": "A version never decrements in-degree, so nothing after the roots is emitted. Fix the neighbour update.",
+      "test": "g = {'a':['b'],'b':['c'],'c':[]}\nassert topo_sort(g) == ['a','b','c']"
+    },
+    {
+      "id": "algo-palindrome-check",
+      "name": "Palindrome Check",
+      "category": "string algorithms",
+      "intuition": "Compare characters from both ends moving inward; if every mirrored pair matches, the string reads the same backward.",
+      "code": "def is_palindrome(s):\n    s = ''.join(c.lower() for c in s if c.isalnum())\n    return s == s[::-1]",
+      "complexity": "O(n) time, O(n) space",
+      "use_case": "Validating symmetric input, data integrity checks, word puzzles.",
+      "hero_paths": [
+        "Web Hero",
+        "Browser Python Hero"
+      ],
+      "guided_exercise": "Trace is_palindrome('Race car'). What is s after cleaning?",
+      "independent_exercise": "Rewrite the check using two pointers instead of slicing.",
+      "debug_challenge": "A version skips the lowercasing and rejects 'Anna'. Add case-insensitivity.",
+      "test": "assert is_palindrome('Race car') == True\nassert is_palindrome('hello') == False"
+    },
+    {
+      "id": "algo-email-shape-validation",
+      "name": "Email Shape Validation",
+      "category": "validation algorithms",
+      "intuition": "Check a string has the basic shape of an email: exactly one @, non-empty parts on each side, and a dot in the domain. A pragmatic structural check, not full RFC.",
+      "code": "def looks_like_email(s):\n    if s.count('@') != 1:\n        return False\n    local, _, domain = s.partition('@')\n    return bool(local) and '.' in domain and not domain.startswith('.')",
+      "complexity": "O(n) time, O(1) space",
+      "use_case": "Pre-validating form input before sending, cleaning a contact list.",
+      "hero_paths": [
+        "Web Hero",
+        "Automation Hero"
+      ],
+      "guided_exercise": "Trace looks_like_email('a@b.com'). Which checks pass?",
+      "independent_exercise": "Extend it to reject domains ending in a dot.",
+      "debug_challenge": "A version allows two @ signs through. Fix the count check.",
+      "test": "assert looks_like_email('a@b.com') == True\nassert looks_like_email('a@@b.com') == False"
+    },
+    {
+      "id": "algo-monte-carlo-pi",
+      "name": "Monte Carlo Pi",
+      "category": "simulation",
+      "intuition": "Estimate pi by throwing random darts at a square and counting how many land inside the inscribed circle: the ratio times four approaches pi.",
+      "code": "import random\ndef estimate_pi(n):\n    inside = 0\n    for _ in range(n):\n        x, y = random.random(), random.random()\n        if x * x + y * y <= 1:\n            inside += 1\n    return 4 * inside / n",
+      "complexity": "O(n) time, O(1) space",
+      "use_case": "Approximating hard integrals, risk modelling, randomized estimation.",
+      "hero_paths": [
+        "Machine Learning Hero",
+        "Modern & Future AI Hero"
+      ],
+      "guided_exercise": "With many darts, why does inside/n approach pi/4?",
+      "independent_exercise": "Make it return how the estimate stabilises as n grows (sample at intervals).",
+      "debug_challenge": "A version uses x*x + y*y < 1 with the wrong comparison constant. Confirm the circle radius is 1.",
+      "test": "p = estimate_pi(20000)\nassert 2.9 < p < 3.4"
+    },
+    {
+      "id": "algo-timing-a-function",
+      "name": "Timing a Function",
+      "category": "benchmarking",
+      "intuition": "Measure how long code takes by recording the clock before and after, then subtracting. Repeat and average to smooth out noise.",
+      "code": "import time\ndef time_it(fn, *args, runs=3):\n    best = None\n    for _ in range(runs):\n        start = time.perf_counter()\n        fn(*args)\n        dt = time.perf_counter() - start\n        best = dt if best is None else min(best, dt)\n    return best",
+      "complexity": "O(runs * cost-of-fn)",
+      "use_case": "Comparing two implementations, finding slow spots before optimising.",
+      "hero_paths": [
+        "Data Hero",
+        "Machine Learning Hero"
+      ],
+      "guided_exercise": "Why take the minimum across runs rather than the average?",
+      "independent_exercise": "Extend it to also return the average alongside the best time.",
+      "debug_challenge": "A version uses time.time() inconsistently and can return negative values on clock changes. Switch to perf_counter.",
+      "test": "t = time_it(lambda: sum(range(1000)))\nassert t >= 0"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "module": "files_csv_json",
+  "module_number": 9,
+  "module_title": "Files, CSV and JSON",
+  "module_overview": "Programs need to remember things between runs. You learn to write and read text files safely with open, parse simple CSV rows, and convert structured data to and from JSON. By the end you can save data, load it back, and move between Python objects and standard formats.",
+  "lessons": [
+    {
+      "id": "core-09-files-001",
+      "module": "files_csv_json",
+      "module_number": 9,
+      "lesson_number": 1,
+      "title": "Writing and reading a text file",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Write text to a file.",
+        "Read it back.",
+        "Use with open() safely."
+      ],
+      "concept_explanation": "Files let a program save data that outlives the run. with open(\"name.txt\", \"w\") as f: opens a file for writing and f.write(text) puts text in it. Opening with \"r\" reads it: text = f.read(). The with block closes the file automatically when it ends. (In these lessons the file lives in a temporary in-browser space.)",
+      "why_it_matters": "Saving and loading is what separates a toy from a tool — settings, results, records all live in files.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Write then read.",
+        "code": "with open(\"note.txt\", \"w\") as f:\n    f.write(\"hello\")\nwith open(\"note.txt\") as f:\n    print(f.read())",
+        "expected_output": "hello"
+      },
+      "exercise": {
+        "id": "core-09-files-001-ex",
+        "type": "coding",
+        "instructions": "Write the text \"Python\" to data.txt, then read it back and print it.",
+        "starter_code": "# write \"Python\" to data.txt, then read and print it\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Python"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "open("
+          }
+        ]
+      },
+      "hints": [
+        "Open with \"w\" to write, then open again to read.",
+        "f.write(\"Python\") stores it; f.read() retrieves it.",
+        "with open(\"data.txt\",\"w\") as f: f.write(\"Python\") then read it back.",
+        "Reading data.txt prints Python."
+      ],
+      "common_mistakes": [
+        "Forgetting the \"w\" mode when writing.",
+        "Reading before writing, so the file is empty or missing."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Append a second line with mode \"a\"."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What does \"r\" mode do?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Write two lines and read both."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Write three names to a file, then read and print each on its own line.",
+      "completion_criteria": [
+        "Output contains Python",
+        "Source uses open()"
+      ]
+    },
+    {
+      "id": "core-09-files-002",
+      "module": "files_csv_json",
+      "module_number": 9,
+      "lesson_number": 2,
+      "title": "Working with CSV data",
+      "level": "beginner",
+      "estimated_minutes": 15,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Parse comma-separated text.",
+        "Split a line into fields.",
+        "Handle rows in a loop."
+      ],
+      "concept_explanation": "CSV (comma-separated values) is the simplest table format: each line is a row, fields split by commas. The quickest way to read a line is line.split(\",\"), which returns a list of fields. For real files the csv module is sturdier, but split teaches the idea: turn one text line into a list of columns you can index.",
+      "why_it_matters": "Spreadsheets and exports are everywhere in real work. Reading CSV is one of the most common automation tasks.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Splitting a row.",
+        "code": "row = \"Ana,30,Rome\"\nfields = row.split(\",\")\nprint(fields[0])\nprint(fields[1])",
+        "expected_output": "Ana\n30"
+      },
+      "exercise": {
+        "id": "core-09-files-002-ex",
+        "type": "coding",
+        "instructions": "The line \"Bob,25,Milan\" is in row. Split it and print the city (the third field).",
+        "starter_code": "row = \"Bob,25,Milan\"\n# split on commas and print the city\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Milan"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "split"
+          }
+        ]
+      },
+      "hints": [
+        "split(\",\") turns the line into a list of three fields.",
+        "The city is the third field — index 2.",
+        "Write print(row.split(\",\")[2]).",
+        "Index 2 is Milan."
+      ],
+      "common_mistakes": [
+        "Using index 3 for the third field.",
+        "Splitting on the wrong character."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Print all three fields on separate lines."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "How many fields does \"a,b\" split into?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Parse a row with four fields."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Given several CSV rows in a list, loop and print each person's name and city.",
+      "completion_criteria": [
+        "Output contains Milan",
+        "Source uses split"
+      ]
+    },
+    {
+      "id": "core-09-files-003",
+      "module": "files_csv_json",
+      "module_number": 9,
+      "lesson_number": 3,
+      "title": "Reading and writing JSON",
+      "level": "beginner",
+      "estimated_minutes": 15,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Convert a dict to JSON text.",
+        "Parse JSON text to a dict.",
+        "Use json.dumps and json.loads."
+      ],
+      "concept_explanation": "JSON is the standard format for structured data. json.dumps(obj) turns a Python dict or list into a JSON string; json.loads(text) turns a JSON string back into Python. The two are mirror images: dumps to save or send, loads to read. You must import json first.",
+      "why_it_matters": "Configs, APIs, and saved app state almost always use JSON. Converting to and from it is a core everyday skill.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Round-tripping a dict.",
+        "code": "import json\nperson = {\"name\": \"Ada\", \"age\": 36}\ntext = json.dumps(person)\nprint(text)",
+        "expected_output": "{\"name\": \"Ada\", \"age\": 36}"
+      },
+      "exercise": {
+        "id": "core-09-files-003-ex",
+        "type": "coding",
+        "instructions": "Import json, then parse the text '{\"x\": 7}' with json.loads and print the value of x.",
+        "starter_code": "import json\ntext = '{\"x\": 7}'\n# parse text and print x\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "7"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "json.loads"
+          }
+        ]
+      },
+      "hints": [
+        "json.loads turns the JSON string into a dict.",
+        "After parsing, read the \"x\" key from the resulting dict.",
+        "data = json.loads(text); print(data[\"x\"]).",
+        "data[\"x\"] is 7."
+      ],
+      "common_mistakes": [
+        "Forgetting to import json.",
+        "Indexing the raw string instead of the parsed dict."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Dump a dict to JSON and print it."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What type does json.loads return for an object?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Parse a JSON list and print its first item."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Build a small dictionary, dump it to JSON, parse it back, and confirm a value survives the round trip.",
+      "completion_criteria": [
+        "Output contains 7",
+        "Source uses json.loads"
+      ]
+    },
+    {
+      "id": "core-09-files-004",
+      "module": "files_csv_json",
+      "module_number": 9,
+      "lesson_number": 4,
+      "title": "Quiz: files and formats",
+      "level": "beginner",
+      "estimated_minutes": 8,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Match modes to actions.",
+        "Recall JSON conversion functions."
+      ],
+      "concept_explanation": "A check on file modes, CSV splitting, and JSON.",
+      "why_it_matters": "Saving and loading structured data is a constant task — this confirms the tools.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-09-files-004-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "open(name, \"w\") opens a file for writing",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "line.split(\",\") turns a CSV line into a list of fields",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "json.loads parses JSON text into Python data",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "json.dumps reads a file from disk",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "A with block leaves the file open forever",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate the rules; two contradict them.",
+        "Recall: \"w\" writes, split makes fields, loads parses, dumps serialises, with auto-closes.",
+        "a, b, c are correct. d (dumps serialises, not reads) and e (with closes the file) are false.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Confusing dumps and loads.",
+        "Thinking with leaves files open."
+      ],
+      "practice_set": [
+        {
+          "type": "classify",
+          "prompt": "For each, read or write: open(f,\"r\"); open(f,\"w\"); f.read(); f.write(x)."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "In one sentence, explain when you would choose JSON over plain CSV.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}

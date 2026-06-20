@@ -1,0 +1,426 @@
+{
+  "module": "conditions",
+  "module_number": 4,
+  "module_title": "Conditions and Decisions",
+  "module_overview": "Programs become useful when they react to values. You learn if, if/else, elif chains, and how to combine tests with and, or, and not — plus the classic =/== trap. By the end you can branch a program down the right path for any situation.",
+  "lessons": [
+    {
+      "id": "core-04-cond-001",
+      "module": "conditions",
+      "module_number": 4,
+      "lesson_number": 1,
+      "title": "Your first if statement",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Write an if with a condition.",
+        "Indent the body that runs when true.",
+        "Use a comparison like > or ==."
+      ],
+      "concept_explanation": "An if statement runs a block of code only when a condition is true. You write if condition: then, on the next line, indent the code that should run. The condition is usually a comparison: > greater, < less, == equal, != not equal. If the condition is false, the indented block is skipped.",
+      "why_it_matters": "Decisions are the heart of useful programs — react to a value, branch on a state, validate input. It all starts with if.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Printing only when a number is large.",
+        "code": "n = 10\nif n > 5:\n    print(\"big\")",
+        "expected_output": "big"
+      },
+      "exercise": {
+        "id": "core-04-cond-001-ex",
+        "type": "coding",
+        "instructions": "The variable temp is 30. Print \"hot\" only if temp is greater than 25.",
+        "starter_code": "temp = 30\n# print \"hot\" if temp > 25\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "hot"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "if"
+          }
+        ]
+      },
+      "hints": [
+        "First write the Boolean condition: temp greater than 25.",
+        "The indented line under if runs only when that condition is True.",
+        "Write if temp > 25: then on the next indented line print(\"hot\").",
+        "Use if temp > 25:\\n    print(\"hot\")."
+      ],
+      "common_mistakes": [
+        "Forgetting the colon after the condition.",
+        "Not indenting the body under if."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "If temp were 20, what prints?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Change 25 to 35 and predict the output."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Add a second print inside the same if block."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Print \"pass\" only if a score variable is at least 60 (use >=).",
+      "completion_criteria": [
+        "Output contains hot",
+        "Source uses if"
+      ]
+    },
+    {
+      "id": "core-04-cond-002",
+      "module": "conditions",
+      "module_number": 4,
+      "lesson_number": 2,
+      "title": "if / else",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Add an else branch.",
+        "Run one of two paths.",
+        "Keep both branches indented."
+      ],
+      "concept_explanation": "else gives the if a fallback. Write if condition: with its indented block, then else: with its own indented block. Exactly one of the two runs: the if block when the condition is true, the else block when it is false. Never both.",
+      "why_it_matters": "Most real decisions are two-sided: allowed or denied, pass or fail, in stock or sold out. if/else expresses that directly.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Choosing a message based on age.",
+        "code": "age = 16\nif age >= 18:\n    print(\"adult\")\nelse:\n    print(\"minor\")",
+        "expected_output": "minor"
+      },
+      "exercise": {
+        "id": "core-04-cond-002-ex",
+        "type": "coding",
+        "instructions": "The variable balance is 50. Print \"ok\" if balance is at least 100, otherwise print \"low\".",
+        "starter_code": "balance = 50\n# if/else on balance >= 100\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "low"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "else"
+          }
+        ]
+      },
+      "hints": [
+        "Two outcomes means an if and an else.",
+        "The condition is balance >= 100. The else covers everything below 100.",
+        "if balance >= 100: print(\"ok\") else: print(\"low\").",
+        "Since balance is 50, the else branch runs and prints low."
+      ],
+      "common_mistakes": [
+        "Indenting else under the if block instead of aligning it with if.",
+        "Putting a condition after else."
+      ],
+      "practice_set": [
+        {
+          "type": "modify_value",
+          "prompt": "Change balance to 150 and predict the output."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What prints when balance equals exactly 100?"
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Add a clear message inside each branch."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Write an if/else that prints \"even\" or \"odd\" for a number using n % 2 == 0.",
+      "completion_criteria": [
+        "Output contains low",
+        "Source uses else"
+      ]
+    },
+    {
+      "id": "core-04-cond-003",
+      "module": "conditions",
+      "module_number": 4,
+      "lesson_number": 3,
+      "title": "elif: more than two paths",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Chain conditions with elif.",
+        "Order branches from specific to general.",
+        "Stop at the first true branch."
+      ],
+      "concept_explanation": "elif (else-if) lets you test several conditions in order. Python checks each from top to bottom and runs the first block whose condition is true, then skips the rest. A final else catches everything left over. Order matters: put the most specific or highest conditions first.",
+      "why_it_matters": "Grading, tiering, and categorising all need more than two branches. elif keeps that readable instead of nesting ifs.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Grading a score.",
+        "code": "score = 75\nif score >= 90:\n    print(\"A\")\nelif score >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")",
+        "expected_output": "B"
+      },
+      "exercise": {
+        "id": "core-04-cond-003-ex",
+        "type": "coding",
+        "instructions": "The variable hour is 14. Print \"morning\" if hour < 12, \"afternoon\" if hour < 18, else \"evening\".",
+        "starter_code": "hour = 14\n# if / elif / else on hour\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "afternoon"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "elif"
+          }
+        ]
+      },
+      "hints": [
+        "Three outcomes means if, elif, and else.",
+        "Check hour < 12 first, then hour < 18, then else.",
+        "if hour < 12: ... elif hour < 18: ... else: ...",
+        "Since 14 is not < 12 but is < 18, the elif branch prints afternoon."
+      ],
+      "common_mistakes": [
+        "Ordering branches so a broad condition hides a specific one.",
+        "Using if instead of elif, so multiple blocks run."
+      ],
+      "practice_set": [
+        {
+          "type": "modify_value",
+          "prompt": "Change hour to 9 and predict the output."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What prints when hour is 20?"
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Add a fourth band for late night before midnight."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Build a grade scale with A, B, C, D and F using elif branches.",
+      "completion_criteria": [
+        "Output contains afternoon",
+        "Source uses elif"
+      ]
+    },
+    {
+      "id": "core-04-cond-004",
+      "module": "conditions",
+      "module_number": 4,
+      "lesson_number": 4,
+      "title": "Combining conditions: and / or / not",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Combine tests with and and or.",
+        "Invert a test with not.",
+        "Read a compound condition correctly."
+      ],
+      "concept_explanation": "and is true only when both sides are true. or is true when at least one side is true. not flips a true to false and vice versa. You combine them to express real rules: age >= 13 and age <= 19 means 'a teenager'. Parentheses can make the grouping clear.",
+      "why_it_matters": "Real rules are rarely a single comparison. Membership, eligibility, and validation almost always combine several conditions.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Checking a range.",
+        "code": "age = 15\nif age >= 13 and age <= 19:\n    print(\"teen\")",
+        "expected_output": "teen"
+      },
+      "exercise": {
+        "id": "core-04-cond-004-ex",
+        "type": "coding",
+        "instructions": "The variable n is 8. Print \"yes\" if n is greater than 0 AND less than 10.",
+        "starter_code": "n = 8\n# print \"yes\" if 0 < n < 10 using and\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "yes"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "and"
+          }
+        ]
+      },
+      "hints": [
+        "Two conditions must both hold, so you need and.",
+        "The two tests are n > 0 and n < 10.",
+        "Write if n > 0 and n < 10: print(\"yes\").",
+        "Both parts are true for 8, so it prints yes."
+      ],
+      "common_mistakes": [
+        "Using or when both conditions must hold.",
+        "Writing 0 < n and < 10 without repeating n."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "What does True or False evaluate to?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Change and to or and predict for n = 8."
+        },
+        {
+          "type": "fix_bug",
+          "prompt": "Fix: if n > 0 and < 10."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Write a condition that is true only for a weekend day name (\"Sat\" or \"Sun\").",
+      "completion_criteria": [
+        "Output contains yes",
+        "Source uses and"
+      ]
+    },
+    {
+      "id": "core-04-cond-005",
+      "module": "conditions",
+      "module_number": 4,
+      "lesson_number": 5,
+      "title": "Debug: the assignment-vs-equality trap",
+      "level": "beginner",
+      "estimated_minutes": 11,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "debug",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Tell = apart from ==.",
+        "Fix a broken condition.",
+        "Read the resulting error."
+      ],
+      "concept_explanation": "A single = stores a value; a double == compares two values. Inside an if you almost always want ==. Writing if x = 5: is a syntax error because you cannot assign inside a condition. This is one of the most common beginner bugs, and the fix is always to add the second equals sign.",
+      "why_it_matters": "This exact mistake trips nearly everyone once. Learning to spot it instantly saves hours.",
+      "guided_example": {
+        "enabled": true,
+        "description": "The correct comparison form.",
+        "code": "x = 5\nif x == 5:\n    print(\"five\")",
+        "expected_output": "five"
+      },
+      "exercise": {
+        "id": "core-04-cond-005-ex",
+        "type": "fix_bug",
+        "instructions": "Fix the broken condition so it prints \"match\" when x is 3.",
+        "starter_code": "x = 3\nif x = 3:\n    print(\"match\")\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "match"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "=="
+          }
+        ]
+      },
+      "hints": [
+        "Run it and read the error — it points at the condition.",
+        "Inside if you must compare, not assign. Comparison uses two equals signs.",
+        "Change if x = 3: to if x == 3:.",
+        "The fixed line is if x == 3:."
+      ],
+      "common_mistakes": [
+        "Leaving a single = inside the if.",
+        "Adding a third equals sign."
+      ],
+      "practice_set": [
+        {
+          "type": "fix_bug",
+          "prompt": "Fix: if name = \"Sam\":."
+        },
+        {
+          "type": "explain_fix",
+          "prompt": "In one sentence, why did if x = 3 fail?"
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What does 3 == 3 evaluate to?"
+        }
+      ],
+      "debug_task": {
+        "id": "core-04-cond-005-debug",
+        "title": "Fix the single equals in the condition",
+        "broken_code": "x = 3\nif x = 3:\n    print(\"match\")",
+        "goal": "Change the assignment to a comparison so it prints match.",
+        "tests": [
+          {
+            "type": "stdout_contains",
+            "value": "match"
+          }
+        ],
+        "debugging_prompts": [
+          "Read the error — which line and symbol does it flag?",
+          "A condition compares; comparison needs ==.",
+          "Change = to == and run again."
+        ]
+      },
+      "extension_challenge": "Deliberately write if x = 1, run it, read the error, then fix it.",
+      "completion_criteria": [
+        "Output contains match",
+        "Source uses =="
+      ]
+    }
+  ]
+}

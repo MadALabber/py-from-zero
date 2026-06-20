@@ -1,0 +1,349 @@
+{
+  "module": "oop_basics",
+  "module_number": 11,
+  "module_title": "Object-Oriented Python Basics",
+  "module_overview": "Objects bundle data and behaviour. You learn to define classes, give objects their own data with __init__ and self, and add methods that act on that data. By the end you can model a real-world thing as a class and create working instances of it.",
+  "lessons": [
+    {
+      "id": "core-11-oop-001",
+      "module": "oop_basics",
+      "module_number": 11,
+      "lesson_number": 1,
+      "title": "Defining a class",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Define a class.",
+        "Create an instance.",
+        "Understand class vs object."
+      ],
+      "concept_explanation": "A class is a blueprint for a kind of thing; an object is one made from it. You define a class with class Dog: and a body, then create an object by calling it like a function: d = Dog(). The class describes what every dog has and does; each object is a separate dog with its own data.",
+      "why_it_matters": "Classes model the nouns of your program — users, accounts, products. Once data and behaviour belong together, larger programs stay organised.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A minimal class and instance.",
+        "code": "class Dog:\n    pass\nd = Dog()\nprint(type(d).__name__)",
+        "expected_output": "Dog"
+      },
+      "exercise": {
+        "id": "core-11-oop-001-ex",
+        "type": "coding",
+        "instructions": "Define an empty class named Car (use pass), create one instance, and print its type name.",
+        "starter_code": "# define class Car, make an instance, print type(instance).__name__\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Car"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "class Car"
+          }
+        ]
+      },
+      "hints": [
+        "Define the class with class Car: and pass as its body.",
+        "Make an instance with c = Car().",
+        "class Car: pass; c = Car(); print(type(c).__name__).",
+        "The type name prints Car."
+      ],
+      "common_mistakes": [
+        "Forgetting parentheses when creating the instance.",
+        "Confusing the class with an instance of it."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Create two Car instances."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "Are two Car() objects the same object?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Rename the class and update the instance."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Define a class for a kind of thing in your life and make two instances.",
+      "completion_criteria": [
+        "Output contains Car",
+        "Source defines class Car"
+      ]
+    },
+    {
+      "id": "core-11-oop-002",
+      "module": "oop_basics",
+      "module_number": 11,
+      "lesson_number": 2,
+      "title": "The __init__ method and attributes",
+      "level": "beginner",
+      "estimated_minutes": 15,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Give objects data with __init__.",
+        "Store values on self.",
+        "Read attributes back."
+      ],
+      "concept_explanation": "__init__ runs automatically when an object is created and sets up its data. You write def __init__(self, name): self.name = name. self refers to the object being built, and self.name = name stores the value on it. Afterward you read it as object.name. This is how each object carries its own state.",
+      "why_it_matters": "Data and behaviour together is the point of objects. __init__ is where each object's individuality is born.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Storing a name on creation.",
+        "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\nd = Dog(\"Rex\")\nprint(d.name)",
+        "expected_output": "Rex"
+      },
+      "exercise": {
+        "id": "core-11-oop-002-ex",
+        "type": "coding",
+        "instructions": "Define class Cat with __init__(self, name) storing self.name. Create Cat(\"Mimi\") and print its name.",
+        "starter_code": "# define Cat with an __init__ that stores name, then print it\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Mimi"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "__init__"
+          }
+        ]
+      },
+      "hints": [
+        "__init__ takes self and name; store with self.name = name.",
+        "Create the object with Cat(\"Mimi\"), then read .name.",
+        "class Cat: def __init__(self,name): self.name=name; then print(Cat(\"Mimi\").name).",
+        "The stored name prints Mimi."
+      ],
+      "common_mistakes": [
+        "Forgetting self in the method signature.",
+        "Writing name = name instead of self.name = name."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Add an age attribute too."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What does self refer to?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Create two cats with different names."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Model a Book with title and author attributes and print a one-line description.",
+      "completion_criteria": [
+        "Output contains Mimi",
+        "Source defines __init__"
+      ]
+    },
+    {
+      "id": "core-11-oop-003",
+      "module": "oop_basics",
+      "module_number": 11,
+      "lesson_number": 3,
+      "title": "Methods: behaviour on objects",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Add a method to a class.",
+        "Call it on an instance.",
+        "Use self to reach attributes."
+      ],
+      "concept_explanation": "A method is a function defined inside a class that acts on the object. It always takes self first, which lets it read the object's attributes: def greet(self): return \"Hi \" + self.name. You call it on an instance: d.greet(). Methods are how objects do things, using their own data.",
+      "why_it_matters": "Objects that only hold data are half the story. Methods let them behave — accounts deposit, dogs bark, orders total themselves.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A method using an attribute.",
+        "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return self.name + \" says woof\"\nprint(Dog(\"Rex\").speak())",
+        "expected_output": "Rex says woof"
+      },
+      "exercise": {
+        "id": "core-11-oop-003-ex",
+        "type": "coding",
+        "instructions": "Add a method describe(self) to a Person class that returns \"I am \" + self.name. Print it for Person(\"Sam\").",
+        "starter_code": "class Person:\n    def __init__(self, name):\n        self.name = name\n    # add describe(self) returning \"I am \" + self.name\n\n# print Person(\"Sam\").describe()\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "I am Sam"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "def describe"
+          }
+        ]
+      },
+      "hints": [
+        "The method takes self and uses self.name.",
+        "Return \"I am \" + self.name, then call it on the instance.",
+        "def describe(self): return \"I am \" + self.name; then print(Person(\"Sam\").describe()).",
+        "It prints I am Sam."
+      ],
+      "common_mistakes": [
+        "Forgetting self in the method.",
+        "Calling the method without parentheses."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Add a method that returns the name uppercased."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What is needed before self.name works?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Make describe include the age too."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Build a BankAccount with a deposit method that updates and returns the balance.",
+      "completion_criteria": [
+        "Output contains 'I am Sam'",
+        "Source defines describe"
+      ]
+    },
+    {
+      "id": "core-11-oop-004",
+      "module": "oop_basics",
+      "module_number": 11,
+      "lesson_number": 4,
+      "title": "Quiz: classes and objects",
+      "level": "beginner",
+      "estimated_minutes": 8,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Tell classes from objects.",
+        "Recall self and __init__."
+      ],
+      "concept_explanation": "A check on classes, instances, attributes, and methods.",
+      "why_it_matters": "Object thinking organises bigger programs — this confirms the foundations.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-11-oop-004-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "A class is a blueprint; an object is made from it",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "__init__ sets up an object's data when it is created",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Methods take self as their first parameter",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "self refers to the class itself, not the object",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "You can read an attribute without ever setting it",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate the rules; two contradict them.",
+        "Recall: class is the template, __init__ initialises, self is the current object.",
+        "a, b, c are correct. d (self is the object) and e (must set before reading) are false.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Thinking self means the class.",
+        "Reading an attribute that was never assigned."
+      ],
+      "practice_set": [
+        {
+          "type": "classify",
+          "prompt": "For each, class or object: Dog, Dog(), d = Dog(), the Dog blueprint."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "Describe one real thing you would model as a class and list two attributes and one method.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}

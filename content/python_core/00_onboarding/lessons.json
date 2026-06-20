@@ -1,0 +1,293 @@
+{
+  "module": "onboarding",
+  "module_number": 0,
+  "module_title": "Course Onboarding",
+  "module_overview": "Before writing a single line of code, you get your bearings: what Python actually is, what it can and cannot do, how this course works, where your code runs, and how to read an error message without panic. These five lessons are reading and quiz only — no code editor yet. You finish onboarding knowing exactly how every later lesson will behave.",
+  "lessons": [
+    {
+      "id": "core-00-onboarding-001",
+      "module": "onboarding",
+      "module_number": 0,
+      "lesson_number": 1,
+      "title": "What Python is and what it is used for",
+      "level": "beginner",
+      "estimated_minutes": 8,
+      "source_refs": ["Python Tutorial"],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Describe Python in one plain sentence.",
+        "Recognise the kinds of tasks Python is genuinely good at.",
+        "Separate things software can automate from things it physically cannot."
+      ],
+      "concept_explanation": "Python is a programming language: a way of writing precise instructions that a computer follows step by step. It is popular because the instructions read almost like plain English, so beginners can do real work quickly. People use Python to automate boring file tasks, read and clean spreadsheets, build small websites and APIs, analyse data, and train machine-learning models. What Python cannot do is anything physical on its own — it has no hands. It can email you that a sensor reading is too high; it cannot tighten the bolt.",
+      "why_it_matters": "If you know what a tool is for, you stop trying to use it for the wrong job. Half of beginner frustration is expecting code to do something that was never a software problem in the first place.",
+      "guided_example": { "enabled": false, "description": "", "code": "", "expected_output": "" },
+      "exercise": {
+        "id": "core-00-onboarding-001-ex",
+        "type": "quiz",
+        "instructions": "Select exactly three tasks that Python can directly do. The other options describe physical actions no program can perform by itself.",
+        "starter_code": "",
+        "expected_behavior": "Three correct software tasks selected; no physical-task options selected.",
+        "options": [
+          { "id": "a", "text": "Rename 500 photo files automatically", "correct": true },
+          { "id": "b", "text": "Read totals from a sales spreadsheet", "correct": true },
+          { "id": "c", "text": "Send a daily summary email", "correct": true },
+          { "id": "d", "text": "Physically replace a cracked phone screen", "correct": false },
+          { "id": "e", "text": "Refill the office coffee machine with beans", "correct": false }
+        ],
+        "visible_tests": [
+          { "type": "quiz_multi", "value": ["a", "b", "c"] },
+          { "type": "quiz_no_extra_wrong_answers" }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Ask of each option: could a program do this with no human or robot arm involved?",
+        "The two wrong answers both need a body in the physical world. Find the verbs that touch real objects.",
+        "Renaming files, reading a spreadsheet, and sending email are all things software does every day. The other two are repairs and refills.",
+        "Pick a, b, and c. Leave d and e unchecked — no program replaces a screen or pours beans on its own."
+      ],
+      "common_mistakes": [
+        "Assuming 'Python can do anything' and selecting a physical task.",
+        "Selecting only two correct answers because the third felt too ordinary to count."
+      ],
+      "practice_set": [
+        { "type": "classify", "prompt": "Add three tasks of your own and label each 'Python can help' or 'Python cannot directly do this.'" },
+        { "type": "short_explanation", "prompt": "In one sentence, explain why 'tighten a bolt' is not a Python task but 'email an alert about a loose bolt' is." }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "This lesson is conceptual; no code editor or broken-code block should be shown." },
+      "extension_challenge": "Think of a chore you did this week. Write down which part of it a program could have handled and which part needed you in the room.",
+      "completion_criteria": ["Exactly the three software tasks selected", "No physical-task option selected"]
+    },
+    {
+      "id": "core-00-onboarding-002",
+      "module": "onboarding",
+      "module_number": 0,
+      "lesson_number": 2,
+      "title": "How this course works",
+      "level": "beginner",
+      "estimated_minutes": 7,
+      "source_refs": [],
+      "render_mode": "reading",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Identify the parts of a lesson: goals, explanation, exercise, tests, hints.",
+        "Know that the code editor appears only when a lesson asks you to write or fix code.",
+        "Understand that hints stay locked until you make a real attempt."
+      ],
+      "concept_explanation": "Every lesson follows the same shape so you never have to relearn the layout. At the top: a short list of learning goals. Then a plain explanation and why it matters. Practical lessons add a workbench — an editor where you type Python, a console that shows output, and a Run and a Submit button. Tests check your work against exact, readable rules. Hints sit locked beneath the exercise. They unlock only after you genuinely try, because a hint read before any attempt teaches nothing. Reading and quiz lessons like this one show no editor at all — there would be nothing to run.",
+      "why_it_matters": "Knowing the rules of the room lets you focus on Python instead of the interface. You will recognise instantly whether a lesson wants you to read, choose, or build.",
+      "guided_example": { "enabled": false, "description": "", "code": "", "expected_output": "" },
+      "exercise": {
+        "id": "core-00-onboarding-002-ex",
+        "type": "quiz",
+        "instructions": "When does the code editor appear in a lesson? Choose the single best answer.",
+        "starter_code": "",
+        "expected_behavior": "Correct single choice selected.",
+        "options": [
+          { "id": "a", "text": "In every lesson, always", "correct": false },
+          { "id": "b", "text": "Only when the lesson asks you to write, run, fix, or test code", "correct": true },
+          { "id": "c", "text": "Only on the last lesson of a module", "correct": false },
+          { "id": "d", "text": "Never — this course is reading only", "correct": false }
+        ],
+        "visible_tests": [
+          { "type": "quiz_multi", "value": ["b"] }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Re-read the part about reading and quiz lessons. Why would they hide the editor?",
+        "The editor exists to run code. A lesson with no code to run has no reason to show one.",
+        "Three options are too broad or too narrow. The right one ties the editor to a coding task.",
+        "Choose b: the editor shows only when there is code to write, run, fix, or test."
+      ],
+      "common_mistakes": [
+        "Picking 'always' because most coding courses force an editor on every screen.",
+        "Picking 'reading only' after seeing one quiz lesson with no editor."
+      ],
+      "practice_set": [
+        { "type": "scenario_choice", "prompt": "A lesson titled 'Predict the output of this loop' — will it show an editor? Explain your reasoning in one line." }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "This lesson is conceptual; no code editor or broken-code block should be shown." },
+      "extension_challenge": "List the five fixed parts of a lesson from memory, then scroll up and check which ones you missed.",
+      "completion_criteria": ["Answer b selected"]
+    },
+    {
+      "id": "core-00-onboarding-003",
+      "module": "onboarding",
+      "module_number": 0,
+      "lesson_number": 3,
+      "title": "Where your Python runs: browser vs. your computer",
+      "level": "beginner",
+      "estimated_minutes": 9,
+      "source_refs": ["Pyodide documentation"],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Explain that the code in this course runs inside your browser, not on a server.",
+        "Know that a real Python install on your computer is the other common option.",
+        "Match each environment to when you would use it."
+      ],
+      "concept_explanation": "Your code in this course runs inside your own browser tab using a project called Pyodide — it is real Python, compiled to run on the web, so nothing is sent to a server and nothing needs installing. The other common path is installing Python on your computer from python.org, which gives you the full language plus the ability to install any package and build larger projects. Both run the exact same Python. The browser is perfect for learning and quick experiments; a local install is what you reach for when a project grows past a single tab.",
+      "why_it_matters": "Beginners often stall for days on installation before writing any code. Running in the browser removes that wall now, while you still learn what a real install gives you for later.",
+      "guided_example": { "enabled": false, "description": "", "code": "", "expected_output": "" },
+      "exercise": {
+        "id": "core-00-onboarding-003-ex",
+        "type": "quiz",
+        "instructions": "Match the situation to the better environment. Select the two statements that are true.",
+        "starter_code": "",
+        "expected_behavior": "Both true statements selected; false ones left unselected.",
+        "options": [
+          { "id": "a", "text": "Trying a three-line idea right now, with no setup — use the browser", "correct": true },
+          { "id": "b", "text": "Building a large multi-file app that installs many packages — use a local install", "correct": true },
+          { "id": "c", "text": "The browser runs a fake, limited Python that behaves differently", "correct": false },
+          { "id": "d", "text": "A local install sends your code to a server to run", "correct": false }
+        ],
+        "visible_tests": [
+          { "type": "quiz_multi", "value": ["a", "b"] },
+          { "type": "quiz_no_extra_wrong_answers" }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Two options describe a sensible match of task to tool. Two make a false claim about how Python runs.",
+        "The lesson said browser Python is real Python, and a local install runs on your own machine. Which options contradict that?",
+        "a and b describe the right tool for each job. c and d state things the lesson explicitly denied.",
+        "Select a and b. Leave c and d — the browser Python is real, and a local install does not need a server."
+      ],
+      "common_mistakes": [
+        "Believing browser Python is a watered-down imitation.",
+        "Thinking 'local' means 'on a remote server' — it means on your own computer."
+      ],
+      "practice_set": [
+        { "type": "scenario_choice", "prompt": "You want a script that runs every morning on its own. Browser tab or local install? Why?" }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "This lesson is conceptual; no code editor or broken-code block should be shown." },
+      "extension_challenge": "Visit python.org in another tab and find the download button — you do not have to install anything, just confirm where a real install comes from.",
+      "completion_criteria": ["Statements a and b selected", "No false statement selected"]
+    },
+    {
+      "id": "core-00-onboarding-004",
+      "module": "onboarding",
+      "module_number": 0,
+      "lesson_number": 4,
+      "title": "Reading an error without panic",
+      "level": "beginner",
+      "estimated_minutes": 10,
+      "source_refs": ["Python Errors and Exceptions"],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Treat an error message as a clue, not a failure.",
+        "Find the most useful line in a traceback: the last one.",
+        "Read a SyntaxError and predict roughly where to look."
+      ],
+      "concept_explanation": "When Python cannot run your code, it stops and prints a traceback — a short report ending with the error type and a message. The last line is the headline; read it first. 'SyntaxError' means the code is written in a way Python cannot parse, often a missing quote or parenthesis. 'NameError' means you used a word Python never learned, usually a typo or a missing definition. The message points at a line number and frequently the exact spot. None of this means you failed; it means Python is telling you precisely what to fix.",
+      "why_it_matters": "The difference between a stuck beginner and a working one is rarely talent — it is whether they read the error or scroll past it. The message almost always names the problem.",
+      "guided_example": {
+        "enabled": true,
+        "description": "An example traceback shown as text only — there is no editor in this lesson. You are reading it, not running it.",
+        "code": "  File \"main.py\", line 1\n    print(\"Hello\"\n                 ^\nSyntaxError: '(' was never closed",
+        "expected_output": "SyntaxError: '(' was never closed"
+      },
+      "exercise": {
+        "id": "core-00-onboarding-004-ex",
+        "type": "quiz",
+        "instructions": "Read the traceback in the example above. Which single statement is the most useful first thing to notice?",
+        "starter_code": "",
+        "expected_behavior": "Correct single choice selected.",
+        "options": [
+          { "id": "a", "text": "The last line names the error: an opening parenthesis was never closed", "correct": true },
+          { "id": "b", "text": "The code is broken beyond repair and should be deleted", "correct": false },
+          { "id": "c", "text": "The caret ^ marks a spelling mistake in the word 'print'", "correct": false },
+          { "id": "d", "text": "Tracebacks are random and not worth reading", "correct": false }
+        ],
+        "visible_tests": [
+          { "type": "quiz_multi", "value": ["a"] }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "The lesson said to read one specific line of a traceback first. Which line, and what did this one say?",
+        "Look at the final line of the example. It states the error type and a plain-English reason.",
+        "Three options dismiss the traceback or misread it. One repeats the actual message about the parenthesis.",
+        "Choose a: the last line says '(' was never closed — that is the fix you need."
+      ],
+      "common_mistakes": [
+        "Reading the traceback top-down and giving up before reaching the useful last line.",
+        "Assuming any error means the whole approach is wrong rather than one small fix is needed."
+      ],
+      "practice_set": [
+        { "type": "short_explanation", "prompt": "In your own words, what does 'NameError: name x is not defined' most likely mean?" },
+        { "type": "scenario_choice", "prompt": "An error says line 7. Where do you look first — line 1, line 7, or the last line you typed?" }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "This lesson is conceptual; the traceback is shown as reading material, not as editable code." },
+      "extension_challenge": "Write down the two error types from this lesson and one likely cause of each, in your own words.",
+      "completion_criteria": ["Answer a selected"]
+    },
+    {
+      "id": "core-00-onboarding-005",
+      "module": "onboarding",
+      "module_number": 0,
+      "lesson_number": 5,
+      "title": "How hints and tests work here",
+      "level": "beginner",
+      "estimated_minutes": 6,
+      "source_refs": [],
+      "render_mode": "reading",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Know that hints unlock only after a real attempt.",
+        "Understand that tests are readable rules, not hidden magic.",
+        "Recognise the four-step hint ladder from gentle to near-solution."
+      ],
+      "concept_explanation": "Two systems support you on every coding lesson. Tests are plain checks you can read: 'the output contains this exact phrase', or 'add(0, 0) returns 0'. Nothing is hidden to trip you up. Hints come as a ladder of four, locked until you make a genuine attempt by running or submitting code. The first hint reframes the problem, the second points at the exact concept, the third suggests the shape of a solution, and the fourth comes close to the answer. You climb only as far as you need. Trying first, then peeking, is how the lesson is built to make the idea stick.",
+      "why_it_matters": "Hints handed out for free become a crutch and you learn nothing. Earned hints, taken one rung at a time, keep the struggle productive — which is where actual learning happens.",
+      "guided_example": { "enabled": false, "description": "", "code": "", "expected_output": "" },
+      "exercise": {
+        "id": "core-00-onboarding-005-ex",
+        "type": "quiz",
+        "instructions": "When do the hints on a coding lesson unlock? Choose the single best answer.",
+        "starter_code": "",
+        "expected_behavior": "Correct single choice selected.",
+        "options": [
+          { "id": "a", "text": "Immediately, before you try anything", "correct": false },
+          { "id": "b", "text": "After you make a real attempt by running or submitting code", "correct": true },
+          { "id": "c", "text": "Only if you pass all the tests first", "correct": false },
+          { "id": "d", "text": "Never — there are no hints", "correct": false }
+        ],
+        "visible_tests": [
+          { "type": "quiz_multi", "value": ["b"] }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "The whole point of locked hints is in the lesson. What has to happen before they open?",
+        "A hint read before any effort teaches nothing — so the unlock is tied to effort.",
+        "One option opens them too early, one too late, one denies they exist. The right one ties unlock to a real attempt.",
+        "Choose b: hints unlock after you genuinely run or submit an attempt."
+      ],
+      "common_mistakes": [
+        "Expecting to read all four hints up front like a walkthrough.",
+        "Thinking you must pass the tests before any hint appears — that would defeat the purpose."
+      ],
+      "practice_set": [
+        { "type": "short_explanation", "prompt": "Why does reading hint 4 before trying anything teach you less than reaching it after two attempts?" }
+      ],
+      "debug_task": { "type": "not_applicable", "reason": "This lesson is conceptual; no code editor or broken-code block should be shown." },
+      "extension_challenge": "Describe the four hint rungs in your own words, from gentlest to most direct.",
+      "completion_criteria": ["Answer b selected"]
+    }
+  ]
+}

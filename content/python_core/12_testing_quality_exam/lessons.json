@@ -1,0 +1,349 @@
+{
+  "module": "testing_quality_exam",
+  "module_number": 12,
+  "module_title": "Testing, Code Quality and Core Exam",
+  "module_overview": "Finishing Core means writing code you can trust and read. You learn to check work with assert, write clean and clearly named code, and combine everything into one small complete program. The module ends with a review that confirms you are ready for the Hero Paths.",
+  "lessons": [
+    {
+      "id": "core-12-test-001",
+      "module": "testing_quality_exam",
+      "module_number": 12,
+      "lesson_number": 1,
+      "title": "Checking code with assert",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Write an assert.",
+        "Verify a function's output.",
+        "Read an assertion failure."
+      ],
+      "concept_explanation": "assert checks that something is true and does nothing if it is, but raises an error if it is not. assert add(2, 3) == 5 silently passes when the function is correct and complains loudly when it is not. This is the simplest form of testing: state what you expect, and let Python flag any mismatch.",
+      "why_it_matters": "Tests catch mistakes before users do. Even one assert per function turns 'I think it works' into 'I checked'.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Asserting a correct result.",
+        "code": "def add(a, b):\n    return a + b\nassert add(2, 3) == 5\nprint(\"passed\")",
+        "expected_output": "passed"
+      },
+      "exercise": {
+        "id": "core-12-test-001-ex",
+        "type": "coding",
+        "instructions": "Write a function mul(a, b) returning a*b, then assert mul(3, 4) == 12 and print \"ok\".",
+        "starter_code": "# define mul, assert mul(3,4)==12, print \"ok\"\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "ok"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "assert"
+          }
+        ]
+      },
+      "hints": [
+        "Define mul to return a * b.",
+        "Then write assert mul(3, 4) == 12, and print after it.",
+        "def mul(a,b): return a*b; assert mul(3,4)==12; print(\"ok\").",
+        "If mul is correct the assert passes and ok prints."
+      ],
+      "common_mistakes": [
+        "Writing the function to print instead of return, so the assert can't check it.",
+        "Asserting the wrong expected value."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Add a second assert for mul(0, 9)."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What happens if the assert is false?"
+        },
+        {
+          "type": "fix_bug",
+          "prompt": "Fix a function so its assert passes."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Write three asserts covering normal, zero, and negative inputs for a function.",
+      "completion_criteria": [
+        "Output contains ok",
+        "Source uses assert"
+      ]
+    },
+    {
+      "id": "core-12-test-002",
+      "module": "testing_quality_exam",
+      "module_number": 12,
+      "lesson_number": 2,
+      "title": "Writing clean, readable code",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Name things clearly.",
+        "Keep functions focused.",
+        "Add a short comment where useful."
+      ],
+      "concept_explanation": "Readable code is correct code you can keep. Use names that say what they hold: total_price, not tp. Keep each function doing one job. Add a brief comment only where the why is not obvious. Clean code is not decoration — it is what lets you and others fix and extend it later without fear.",
+      "why_it_matters": "You spend more time reading code than writing it. Clarity now saves hours of confusion later.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A clearly named function.",
+        "code": "def average(numbers):\n    return sum(numbers) / len(numbers)\nprint(average([2, 4, 6]))",
+        "expected_output": "4.0"
+      },
+      "exercise": {
+        "id": "core-12-test-002-ex",
+        "type": "coding",
+        "instructions": "Rewrite this with a clear function name and parameter, returning the same result. It should print 5.0.",
+        "starter_code": "def f(x):\n    return sum(x) / len(x)\nprint(f([4, 6]))\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "5.0"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "def "
+          }
+        ]
+      },
+      "hints": [
+        "The logic is fine; the names are not. What does this function compute?",
+        "Rename f to something like average and x to numbers.",
+        "def average(numbers): return sum(numbers)/len(numbers); print(average([4,6])).",
+        "The result is still 5.0, now with a self-explaining name."
+      ],
+      "common_mistakes": [
+        "Keeping single-letter names that hide intent.",
+        "Renaming but changing the logic by accident."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Add a one-line comment explaining the return."
+        },
+        {
+          "type": "explain_fix",
+          "prompt": "Why is 'average' better than 'f'?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Rename a second unclear variable."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Take a messy snippet with bad names and rewrite it to read clearly without changing behaviour.",
+      "completion_criteria": [
+        "Output contains 5.0",
+        "Source defines a named function"
+      ]
+    },
+    {
+      "id": "core-12-test-003",
+      "module": "testing_quality_exam",
+      "module_number": 12,
+      "lesson_number": 3,
+      "title": "Core exam: a small complete program",
+      "level": "beginner",
+      "estimated_minutes": 18,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Combine variables, loops, and functions.",
+        "Process a list into a result.",
+        "Return and print a final value."
+      ],
+      "concept_explanation": "This exam pulls the whole Core together. You will write a function that takes a list of numbers and returns how many are above a threshold — using a parameter, a loop, a counter, a condition, and a return. It is small, but it touches everything you have learned, in one coherent piece.",
+      "why_it_matters": "Combining the pieces into one working program is the real test of learning. This is what every later project scales up from.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A count-above pattern.",
+        "code": "def count_big(nums, limit):\n    c = 0\n    for n in nums:\n        if n > limit:\n            c += 1\n    return c\nprint(count_big([3, 8, 5, 10], 5))",
+        "expected_output": "2"
+      },
+      "exercise": {
+        "id": "core-12-test-003-ex",
+        "type": "coding",
+        "instructions": "Write count_passing(scores, pass_mark) that returns how many scores are >= pass_mark. Test: count_passing([40,60,75,55], 60) should print 2.",
+        "starter_code": "# write count_passing(scores, pass_mark) and print the test call\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "2"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "def count_passing"
+          }
+        ]
+      },
+      "hints": [
+        "Start a counter at 0, loop the scores, and check each against pass_mark.",
+        "Increase the counter when a score is >= pass_mark, then return it.",
+        "def count_passing(scores, pass_mark): c=0; for s in scores: if s>=pass_mark: c+=1; return c.",
+        "60 and 75 pass the mark of 60, so the answer is 2."
+      ],
+      "common_mistakes": [
+        "Using > instead of >= and missing an exact match.",
+        "Returning inside the loop, ending too early."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Also return the highest score."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What does count_passing([], 50) return?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Count failing scores instead."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Extend the exam: also compute and print the average of the passing scores.",
+      "completion_criteria": [
+        "Output contains 2",
+        "Source defines count_passing"
+      ]
+    },
+    {
+      "id": "core-12-test-004",
+      "module": "testing_quality_exam",
+      "module_number": 12,
+      "lesson_number": 4,
+      "title": "Core review quiz",
+      "level": "beginner",
+      "estimated_minutes": 9,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Recall key Core rules across modules.",
+        "Confirm readiness for the next phase."
+      ],
+      "concept_explanation": "A final check spanning types, conditions, loops, collections, and functions.",
+      "why_it_matters": "Passing this means the Core foundation is solid and you are ready for Hero Paths.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-12-test-004-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "A function returns a value with return, not print",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "range(3) yields 0, 1, 2",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "A dictionary looks up values by key",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "10 / 2 produces the integer 5",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "assert does nothing useful for testing",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate Core rules; two contradict them.",
+        "Recall across modules: return delivers, range stops before n, dicts use keys, / gives a float, assert checks.",
+        "a, b, c are correct. d (/ gives 5.0) and e (assert verifies) are false.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Forgetting / always yields a float.",
+        "Underrating assert as a test tool."
+      ],
+      "practice_set": [
+        {
+          "type": "short_explanation",
+          "prompt": "In two sentences, summarise what you can now build with Core Python."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "List the three Core topics you feel strongest in and one you want to revisit.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}

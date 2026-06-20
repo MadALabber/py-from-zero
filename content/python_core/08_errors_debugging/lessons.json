@@ -1,0 +1,362 @@
+{
+  "module": "errors_debugging",
+  "module_number": 8,
+  "module_title": "Errors, Exceptions and Debugging",
+  "module_overview": "Errors are signposts, not failures. You learn to read NameError and TypeError, recover from anticipated failures with try/except, and debug systematically with print. By the end you can read a traceback, fix the cause, and keep a program running through bad input.",
+  "lessons": [
+    {
+      "id": "core-08-err-001",
+      "module": "errors_debugging",
+      "module_number": 8,
+      "lesson_number": 1,
+      "title": "Reading common errors",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "debug",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Recognise NameError and TypeError.",
+        "Find the error's cause from its message.",
+        "Fix the underlying mistake."
+      ],
+      "concept_explanation": "Two errors dominate early on. NameError means you used a name Python never learned — usually a typo or a variable used before it was created. TypeError means you combined incompatible types, like adding a number to a string. The message names the type and often the exact problem; read it and fix the cause.",
+      "why_it_matters": "Errors are not failure, they are directions. Mapping a message to its fix is the difference between stuck and moving.",
+      "guided_example": {
+        "enabled": true,
+        "description": "A fixed version after a TypeError.",
+        "code": "x = 5\nprint(\"count: \" + str(x))",
+        "expected_output": "count: 5"
+      },
+      "exercise": {
+        "id": "core-08-err-001-ex",
+        "type": "fix_bug",
+        "instructions": "Fix this so it prints \"count: 5\" without a TypeError.",
+        "starter_code": "x = 5\nprint(\"count: \" + x)\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "count: 5"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "str("
+          }
+        ]
+      },
+      "hints": [
+        "Run it and read the error — what two types is it refusing to add?",
+        "You cannot join text with a number directly. Convert the number to text.",
+        "Wrap x in str(): \"count: \" + str(x).",
+        "The fixed line uses str(x)."
+      ],
+      "common_mistakes": [
+        "Joining a string and an int directly.",
+        "Converting with int() instead of str()."
+      ],
+      "practice_set": [
+        {
+          "type": "fix_bug",
+          "prompt": "Fix a NameError from a misspelled variable."
+        },
+        {
+          "type": "explain_fix",
+          "prompt": "What does TypeError tell you?"
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What error does print(undefined) raise?"
+        }
+      ],
+      "debug_task": {
+        "id": "core-08-err-001-debug",
+        "title": "Fix the type mismatch",
+        "broken_code": "x = 5\nprint(\"count: \" + x)",
+        "goal": "Convert the number to text so the join works.",
+        "tests": [
+          {
+            "type": "stdout_contains",
+            "value": "count: 5"
+          }
+        ],
+        "debugging_prompts": [
+          "Read the error — which types won't add?",
+          "Convert x with str().",
+          "Use \"count: \" + str(x)."
+        ]
+      },
+      "extension_challenge": "Cause a NameError on purpose, read it, then fix it.",
+      "completion_criteria": [
+        "Output contains 'count: 5'",
+        "Source uses str()"
+      ]
+    },
+    {
+      "id": "core-08-err-002",
+      "module": "errors_debugging",
+      "module_number": 8,
+      "lesson_number": 2,
+      "title": "Catching errors with try/except",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Wrap risky code in try.",
+        "Handle the failure in except.",
+        "Keep the program running."
+      ],
+      "concept_explanation": "Some failures you can anticipate, like bad input. try: holds code that might fail; except: holds what to do if it does. If the try block raises an error, Python jumps to except instead of crashing. This lets a program recover gracefully — show a message, use a default, ask again.",
+      "why_it_matters": "Robust programs expect things to go wrong. try/except is how you keep running when a user types nonsense or a file is missing.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Surviving a bad conversion.",
+        "code": "try:\n    n = int(\"x\")\nexcept ValueError:\n    print(\"not a number\")",
+        "expected_output": "not a number"
+      },
+      "exercise": {
+        "id": "core-08-err-002-ex",
+        "type": "coding",
+        "instructions": "Wrap int(\"abc\") in try/except ValueError and print \"bad input\" when it fails.",
+        "starter_code": "# try int(\"abc\"), except ValueError print \"bad input\"\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "bad input"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "except"
+          }
+        ]
+      },
+      "hints": [
+        "Put the risky int() inside try:.",
+        "Catch ValueError in except and print the message.",
+        "try: int(\"abc\") except ValueError: print(\"bad input\").",
+        "int(\"abc\") raises ValueError, so the except branch runs."
+      ],
+      "common_mistakes": [
+        "Catching the wrong exception type.",
+        "Putting the print in try instead of except."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Add an else that runs when no error occurs."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "What if the conversion succeeds?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Catch a different error type."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Read a number from input safely, printing a friendly message on bad input.",
+      "completion_criteria": [
+        "Output contains 'bad input'",
+        "Source uses except"
+      ]
+    },
+    {
+      "id": "core-08-err-003",
+      "module": "errors_debugging",
+      "module_number": 8,
+      "lesson_number": 3,
+      "title": "Debugging with print",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Insert print to inspect values.",
+        "Locate where a value goes wrong.",
+        "Remove the prints after fixing."
+      ],
+      "concept_explanation": "The simplest debugging tool is print. When a result is wrong, print the values along the way to see where they stop matching your expectation. Print the input, print after each step, and compare to what you predicted. Once you find the bad step, fix it and remove the temporary prints.",
+      "why_it_matters": "Print-debugging is fast, universal, and needs no setup. Most professionals still reach for it first.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Tracing a calculation.",
+        "code": "a = 3\nb = 4\nprint(\"a\", a, \"b\", b)\nprint(a + b)",
+        "expected_output": "a 3 b 4\n7"
+      },
+      "exercise": {
+        "id": "core-08-err-003-ex",
+        "type": "coding",
+        "instructions": "The total below is wrong. Add a print to inspect items, then print the correct sum (it should be 6).",
+        "starter_code": "items = [1, 2, 3]\ntotal = 0\nfor x in items:\n    total = x\nprint(total)\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "6"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "+="
+          }
+        ]
+      },
+      "hints": [
+        "Print total inside the loop to watch it — it is being overwritten, not added.",
+        "total = x replaces; you want total += x to accumulate.",
+        "Change total = x to total += x.",
+        "With += the sum becomes 1+2+3 = 6."
+      ],
+      "common_mistakes": [
+        "Using = where += is needed.",
+        "Leaving debug prints in the final version."
+      ],
+      "practice_set": [
+        {
+          "type": "fix_bug",
+          "prompt": "Find why a loop total stays at the last value."
+        },
+        {
+          "type": "explain_fix",
+          "prompt": "How did print reveal the bug?"
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Print each step of the accumulation."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Take a buggy average calculation, print intermediate values, and fix it.",
+      "completion_criteria": [
+        "Output contains 6",
+        "Source uses +="
+      ]
+    },
+    {
+      "id": "core-08-err-004",
+      "module": "errors_debugging",
+      "module_number": 8,
+      "lesson_number": 4,
+      "title": "Quiz: errors and debugging",
+      "level": "beginner",
+      "estimated_minutes": 8,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Match errors to causes.",
+        "Recall the try/except shape."
+      ],
+      "concept_explanation": "A check on error types and recovery.",
+      "why_it_matters": "Reading errors and recovering from them is what keeps you unblocked.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-08-err-004-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "NameError usually means a typo or undefined variable",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "try/except lets a program survive an anticipated error",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Adding a string and an int raises TypeError",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "An error always means the whole program is unfixable",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "print cannot help with debugging",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate the rules; two contradict them.",
+        "Recall: errors name their cause, try/except recovers, print traces values.",
+        "a, b, c are correct. d and e are false — errors are fixable and print is a key tool.",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Treating an error as fatal rather than directional.",
+        "Dismissing print as a debugging aid."
+      ],
+      "practice_set": [
+        {
+          "type": "classify",
+          "prompt": "For each, name the error: print(x) with no x; \"a\"+1; int(\"z\")."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "Describe the last error you saw and what its message was telling you.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}

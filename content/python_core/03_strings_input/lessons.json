@@ -1,0 +1,430 @@
+{
+  "module": "strings_input",
+  "module_number": 3,
+  "module_title": "Strings and User Input",
+  "module_overview": "Text is the most common kind of data a beginner handles. You learn to join strings, read what the user types, clean and reshape text with methods, and format sentences cleanly with f-strings. By the end you can read input, tidy it, and build readable output.",
+  "lessons": [
+    {
+      "id": "core-03-strings-001",
+      "module": "strings_input",
+      "module_number": 3,
+      "lesson_number": 1,
+      "title": "Joining strings together",
+      "level": "beginner",
+      "estimated_minutes": 12,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Combine strings with +.",
+        "Insert a variable into a sentence.",
+        "Keep spaces correct when joining."
+      ],
+      "concept_explanation": "Strings join with the + operator, called concatenation. \"Hello \" + \"world\" gives \"Hello world\". You are responsible for the spaces — if you write \"Hello\" + \"world\" with no trailing space, you get \"Helloworld\". To put a variable into a sentence, join the text pieces around it.",
+      "why_it_matters": "Building messages from pieces is something every program does — greetings, reports, file names. Getting the spacing right is the whole skill.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Joining a greeting with a name.",
+        "code": "name = \"Sara\"\nprint(\"Hello \" + name)",
+        "expected_output": "Hello Sara"
+      },
+      "exercise": {
+        "id": "core-03-strings-001-ex",
+        "type": "coding",
+        "instructions": "Create a variable food = \"pizza\" and print the sentence: I love pizza",
+        "starter_code": "food = \"pizza\"\n# print: I love pizza\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "I love pizza"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "food"
+          }
+        ]
+      },
+      "hints": [
+        "Build the sentence from three pieces: the text \"I love \", the variable, and nothing after.",
+        "Mind the space: \"I love \" needs a trailing space before food.",
+        "Write print(\"I love \" + food).",
+        "The line is print(\"I love \" + food) — note the space inside the quotes."
+      ],
+      "common_mistakes": [
+        "Forgetting the space, producing \"I lovepizza\".",
+        "Putting food in quotes, printing the word food literally."
+      ],
+      "practice_set": [
+        {
+          "type": "modify_value",
+          "prompt": "Change food to \"pasta\" and reprint."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "Predict: print(\"a\" + \"b\" + \"c\")."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Add the person's name to the end of the sentence."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Build a sentence that uses two variables, e.g. name and food, with correct spacing throughout.",
+      "completion_criteria": [
+        "Output contains 'I love pizza'",
+        "Source uses food"
+      ]
+    },
+    {
+      "id": "core-03-strings-002",
+      "module": "strings_input",
+      "module_number": 3,
+      "lesson_number": 2,
+      "title": "Reading user input",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Use input() to read text from the user.",
+        "Store input in a variable.",
+        "Remember input is always text."
+      ],
+      "concept_explanation": "input() pauses the program and waits for the user to type a line, then hands back what they typed — always as a string. You usually store it: name = input(). If you ask for a number, remember to convert it with int() or float(), because input() never returns a number on its own.",
+      "why_it_matters": "Interactive programs start here. Every form, prompt, and menu is built on reading input.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Reading a name and greeting it. (In lessons, input is provided automatically.)",
+        "code": "name = input()\nprint(\"Hi \" + name)",
+        "expected_output": "Hi (whatever was typed)"
+      },
+      "exercise": {
+        "id": "core-03-strings-002-ex",
+        "type": "coding",
+        "instructions": "Read a line into a variable called color, then print: Your color is X (where X is what was typed).",
+        "starter_code": "# read input into color, then print the sentence\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "source_contains",
+            "value": "input("
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "color"
+          }
+        ]
+      },
+      "hints": [
+        "input() with no message reads a line and returns it. Store that in color.",
+        "Then build the sentence \"Your color is \" + color.",
+        "Two lines: color = input() then print(\"Your color is \" + color).",
+        "Use color = input() then print(\"Your color is \" + color)."
+      ],
+      "common_mistakes": [
+        "Forgetting to store input(), so the typed value is lost.",
+        "Trying to do maths on input without converting it first."
+      ],
+      "practice_set": [
+        {
+          "type": "complete_code",
+          "prompt": "Read two inputs and print both."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "If the user types 5, what type is the value from input()?"
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Change the sentence wording but keep the variable."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Read a name and a city and print a one-line introduction using both.",
+      "completion_criteria": [
+        "Source uses input()",
+        "Source uses color"
+      ]
+    },
+    {
+      "id": "core-03-strings-003",
+      "module": "strings_input",
+      "module_number": 3,
+      "lesson_number": 3,
+      "title": "Useful string methods",
+      "level": "beginner",
+      "estimated_minutes": 14,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Change case with upper() and lower().",
+        "Trim spaces with strip().",
+        "Measure length with len()."
+      ],
+      "concept_explanation": "Strings come with built-in tools called methods, written name.method(). text.upper() returns an UPPERCASE copy, text.lower() a lowercase one, and text.strip() removes spaces from both ends. Separately, len(text) returns how many characters it has. Methods return a new string; they do not change the original.",
+      "why_it_matters": "Cleaning and normalising text — trimming stray spaces, fixing case — is constant work in real programs that read messy input.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Uppercasing and measuring a word.",
+        "code": "word = \"  Hello  \"\nprint(word.strip())\nprint(len(\"Hello\"))",
+        "expected_output": "Hello\n5"
+      },
+      "exercise": {
+        "id": "core-03-strings-003-ex",
+        "type": "coding",
+        "instructions": "The variable raw holds \"  python  \" (with spaces). Print it stripped and in uppercase, e.g. PYTHON.",
+        "starter_code": "raw = \"  python  \"\n# print raw stripped and uppercased\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "PYTHON"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "strip"
+          }
+        ]
+      },
+      "hints": [
+        "You need two operations: remove the spaces, then change the case.",
+        "strip() removes the outer spaces; upper() makes it uppercase. They can be chained.",
+        "Write print(raw.strip().upper()).",
+        "raw.strip().upper() trims first, then uppercases, giving PYTHON."
+      ],
+      "common_mistakes": [
+        "Expecting upper() to change raw itself — it returns a new string.",
+        "Forgetting the parentheses after the method name."
+      ],
+      "practice_set": [
+        {
+          "type": "predict_output",
+          "prompt": "Predict: print(\"ABC\".lower())."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Print the length of raw after stripping."
+        },
+        {
+          "type": "modify_value",
+          "prompt": "Use lower() instead of upper()."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Take a messy name like \"  aNNa  \" and print it trimmed, lowercased, and its length.",
+      "completion_criteria": [
+        "Output contains PYTHON",
+        "Source uses strip"
+      ]
+    },
+    {
+      "id": "core-03-strings-004",
+      "module": "strings_input",
+      "module_number": 3,
+      "lesson_number": 4,
+      "title": "f-strings: cleaner formatting",
+      "level": "beginner",
+      "estimated_minutes": 13,
+      "source_refs": [
+        "Python Tutorial"
+      ],
+      "render_mode": "coding",
+      "show_code_editor": true,
+      "show_output_console": true,
+      "show_tests_panel": true,
+      "learning_goals": [
+        "Build sentences with f-strings.",
+        "Insert variables with {curly braces}.",
+        "Prefer f-strings over + for readability."
+      ],
+      "concept_explanation": "An f-string is a string with an f before the opening quote, where anything in {curly braces} is replaced by a variable's value. f\"Hi {name}\" is cleaner than \"Hi \" + name, and it handles numbers without conversion. This is the modern, preferred way to build text in Python.",
+      "why_it_matters": "f-strings remove the spacing and conversion headaches of +. Once you use them you rarely go back.",
+      "guided_example": {
+        "enabled": true,
+        "description": "Inserting a name and a number.",
+        "code": "name = \"Leo\"\nage = 9\nprint(f\"{name} is {age}\")",
+        "expected_output": "Leo is 9"
+      },
+      "exercise": {
+        "id": "core-03-strings-004-ex",
+        "type": "coding",
+        "instructions": "Given city = \"Turin\" and year = 2024, print: Turin in 2024 using an f-string.",
+        "starter_code": "city = \"Turin\"\nyear = 2024\n# print with an f-string\n",
+        "expected_behavior": "",
+        "visible_tests": [
+          {
+            "type": "stdout_contains",
+            "value": "Turin in 2024"
+          }
+        ],
+        "hidden_tests": [
+          {
+            "type": "source_contains",
+            "value": "f\""
+          }
+        ]
+      },
+      "hints": [
+        "An f-string starts with f before the quote. Variables go in {braces}.",
+        "You need {city} and {year} inside one f-string with the word 'in' between.",
+        "Write print(f\"{city} in {year}\").",
+        "The line is print(f\"{city} in {year}\")."
+      ],
+      "common_mistakes": [
+        "Forgetting the f before the quote, so braces print literally.",
+        "Putting the variable name in quotes inside the braces."
+      ],
+      "practice_set": [
+        {
+          "type": "modify_value",
+          "prompt": "Change year to 2025 and reprint."
+        },
+        {
+          "type": "predict_output",
+          "prompt": "Predict: print(f\"{2+2}\")."
+        },
+        {
+          "type": "complete_code",
+          "prompt": "Add the city's first letter using {city[0]}."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Coding lesson without a dedicated debug block."
+      },
+      "extension_challenge": "Rewrite an old +-based sentence from this module as an f-string.",
+      "completion_criteria": [
+        "Output contains 'Turin in 2024'",
+        "Source uses an f-string"
+      ]
+    },
+    {
+      "id": "core-03-strings-005",
+      "module": "strings_input",
+      "module_number": 3,
+      "lesson_number": 5,
+      "title": "Quiz: strings",
+      "level": "beginner",
+      "estimated_minutes": 7,
+      "source_refs": [],
+      "render_mode": "quiz",
+      "show_code_editor": false,
+      "show_output_console": false,
+      "show_tests_panel": false,
+      "learning_goals": [
+        "Recall what string methods return.",
+        "Pick the right tool for a text task."
+      ],
+      "concept_explanation": "A check on joining, methods, and f-strings.",
+      "why_it_matters": "Reading messy text correctly is a daily task — this confirms the tools.",
+      "guided_example": {
+        "enabled": false,
+        "description": "",
+        "code": "",
+        "expected_output": ""
+      },
+      "exercise": {
+        "id": "core-03-strings-005-ex",
+        "type": "quiz",
+        "instructions": "Select every TRUE statement.",
+        "starter_code": "",
+        "expected_behavior": "",
+        "options": [
+          {
+            "id": "a",
+            "text": "\"abc\".upper() returns \"ABC\"",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "len(\"hello\") is 5",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "f\"{x}\" inserts the value of x",
+            "correct": true
+          },
+          {
+            "id": "d",
+            "text": "input() returns a number when the user types digits",
+            "correct": false
+          },
+          {
+            "id": "e",
+            "text": "strip() changes the original string in place",
+            "correct": false
+          }
+        ],
+        "visible_tests": [
+          {
+            "type": "quiz_multi",
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "type": "quiz_no_extra_wrong_answers"
+          }
+        ],
+        "hidden_tests": []
+      },
+      "hints": [
+        "Three statements restate the rules; two contradict them.",
+        "Recall: methods return new strings, input() returns text, f-strings insert values.",
+        "a, b, c are correct. d is false (input is text), e is false (methods return copies).",
+        "Select a, b and c."
+      ],
+      "common_mistakes": [
+        "Believing input() converts to numbers automatically.",
+        "Thinking strip() mutates the original."
+      ],
+      "practice_set": [
+        {
+          "type": "classify",
+          "prompt": "For each, name the result: \"Hi\".lower(), len(\"\"), \"  x  \".strip()."
+        }
+      ],
+      "debug_task": {
+        "type": "not_applicable",
+        "reason": "Conceptual quiz lesson."
+      },
+      "extension_challenge": "Write one line using an f-string that includes a calculation inside the braces.",
+      "completion_criteria": [
+        "Statements a, b, c selected"
+      ]
+    }
+  ]
+}
